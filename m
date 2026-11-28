@@ -1,73 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795883503;
-	b=WQjIV0RB4xZS0+6cpV+/fT3ae+P6mHV6/S0R23Nm+WUKWG885JrKClchUkrn+T3KACxC
-	 By8398S+D0+T7NbM0s0zFOwd5inQKnUeGolIzOSq4bRuIpKMIUEyFdgSIUM6kY7xgAAk6
-	 BG9RSf/DbWXt45uF4UXlSipPvkNkaw63eRg/q4hNkNmkG7TvtrAviCMBQLoMYydrAoqfy
-	 6EDRwINlnugKxg/GwEtWafemRQzXFxQ3Yali+8xjc0zSOUqFdf9I/YFe8Me2kxJhfMyi6
-	 JEqsvlJF3TDDfN+MiXToWGORUsbD2XXUlmwtiSRzx4oFOoBXZpUGxMoVgh8/QtkHawg==
+	t=1795884981;
+	b=rVkbJmOCTJxwxmgBYjG2IIkfFUeAoZq4ibDH2IVTPkpkG0uMZoXjfIbWejTiBSh4T842
+	 0du2KH5H9X95btIHigTBf8GQ+HFdG51Op+65431buYiBm9hh0uGtZLiJWDvrXn5B5WyMt
+	 yxw9SfXQ8W7vTbl3xho0llJkab/Jbk7EIhU8apXaJzLEhHv+5pHg2qjaTPqsCufPAO7sn
+	 tnT725GEuHBFWD/8R2cuRDdTFw8xRtp/k/a53MENbGYFR3kvaqtSAf/5dTvBqVijHKxFy
+	 EJMZ/phaVN+qL2XxeP5mZ1nj6qCS9BGjvUFwzYGCRu7la2no+uE7568vvTAQPiYABrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795883503;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=tltQ4v/imjN0wEHHls/1tHC5Bg7enQWxOx3HoFH+Jfo=;
-	b=GvydcUOWQRcioTEJ3VY11p7YdBI8+0rrmEoggF6BZrOse8UvCa6HqyfTl2fBdfGaKZKQ
-	 crxyeeXgWja2oBm/dFnJvypw3JYzD6/pc6fIGTsk4tunABlasRD9VRIDy0algi4a/CflL
-	 8Xlc0iU1l6qo6L1o2qpNxM9W5dAKKOiuFh4tm9+nrle9/uh43z9uUHwjx3IBk/uWGAJPG
-	 gojgtjC9706P+lbnAN8onZxQr9LlIk/q2pIPMClZiohKhA++DQLy8cyHEFCUYjJ5qICff
-	 rI3xigS/2o76b/YWtaLskHKT6s+HcVctC/uombTPLzjQrAccfCmuDFTG4/6DTQjP1Og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795884981;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Developer-Key:
+	 X-Developer-Signature:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=2TWuhTdNMhFomWJeUOdAoUm5vSSYWtlPO8akN/rBCGE=;
+	b=z9WUshnCkUJiAAw1pKWcL59/Lot9xngRcGJWcWXRggAD8n0ne75iWGsr2XNdrvvGWHLM
+	 3b4x/KoRgw/GKD3eQMJFwVyrYK9qblOD7IFHjk2Mgz+T8N89317dur8kZitJQShLK+Hnn
+	 yqjjJmwZIzgAxrxF/B+cxSjB8hMB3cq4HHajTHV0tPw3OpyzqmFsGWVAzpDL7QDcBC596
+	 isdoKYZoKdTOPH9sAR7IiwkxLXxc3icpzdV43hPxCw0CG19fAh4fitvXxnooYtz84yxOK
+	 kOt+PQBoj21tyCPFRiGrQaXUaxv2SUrzaLuEcdZ+QUl4nAO+K0xkfrb0PxBLnyOPS5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQyxuIJD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ardb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bANhSHj4;
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA98B606A31C
-	for <linux-efi@vger.kernel.org>; Sat, 28 Nov 2026 16:31:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B448606A31C
+	for <linux-efi@vger.kernel.org>; Sat, 28 Nov 2026 16:56:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B448606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ardb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQyxuIJD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF5761F00898;
-	Sat, 28 Nov 2026 16:31:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795883503;
-	bh=tltQ4v/imjN0wEHHls/1tHC5Bg7enQWxOx3HoFH+Jfo=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=SQyxuIJD49OVzaW5EVHat5by/LNVjKpPs8s5yK7IvNjsz52omzagjvhNDKVgBl/kc
-	 mDruJKWc4C64ovn1ZpqzHMSvXatPCLqcZUcZvkULYpMH+V2ZZMk0bbUj3QU3ruycQO
-	 xIUAUXoajDQ0CazYHzrp6xbw0wpWhmzmmoL1RZgIA3QpUOtc8GTGIrRIDFAmLw4wth
-	 lyCAFz7He8S66nJYLXPWpxgOQVmyKu39Z2DPASFEfI7C5ad7IhqvW7nCek/fIVQ8W8
-	 +cWoFdImvDVKDdnQgkPx/yt0mLmALWbaKDzakX1QqAqXEAXpgLPO0X9kCB1RAJAXIA
-	 de9VcLDkyVUyQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 1171E198003A;
-	Sat, 28 Nov 2026 11:31:41 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Sat, 28 Nov 2026 11:31:41 -0500
-X-ME-Sender: <xms:6wELa-Zmua1QtXskYX7o4XusL8VUVmGMr1yByAEQh3FTvQJgugKs5w>
-    <xme:6wELa8NH-rXCVBTNPKW25sg-x3QD3Xroyx5tur6FbyU1HHbvDcUb5Ysxf8MjBNfnc
-    XhRNMTtRA_7oCqDKE2OnyO0V7MiWrpSijDb3RP0sA9QrV_0Z9gHcnZL>
-X-ME-Proxy-Cause: dmFkZTFdNkKeTW1vuClpUqvq2SsmRI/0cZQhh94rKtVoJRC/jr/DWc668MJthDoAe+JQG5
-    S3L9IeeM6PloAKvEIwz35amTceXp0Hh+0Tqefzq1O1SqY+NskN02ExQpXrXKqcRIaBBwjU
-    i2Bq6aHbMMiTXyHgys6+Xi6KzSjWaFHkg91zoDEshO00jQPnykU5dK3JKJcTRjx0AA5hsk
-    Cdk5SA2wild1r0QBivZd2v4ykAoTneuTzXB/MKv8H9Q/bSXVucioK2sa9UreklAnr0Di33
-    IBURDF8ixzoGqrqoEHExIKF/XSljQTf7/cm3ZBEYuW1XMc9IDKBzdAYCYzQlPgwAfFksAl
-    aek+dZ6xNgJwBraevfWMcKI1bUmd8wIdlcBbf+EKKWL5DQu1NnqUNgWuM20VtNhwtkQYRm
-    FziOFbsPmzJk50dUm6Ng34C7Br2QMDPosR2djxBHjN0FjeUuhoeTbEYxFT5T+b693AiR1s
-    GaaQFmuFg+p8AfBK7jJo//6ITOeea4l8iljRYcqU33HfCvqCdH0SVQfUzHuoFpaJKVi558
-    LrpU1kTYqhspqCZ6MpGOb4pTPTtYnbUkahlt0lorXCTLi1I1vN9YXRDIQCRn0nh22HjqFp
-    lWUK9xORzgF3r+fRcNyQ5XX9d3wXsQXsNqfHNyjlL5qRr8TRmQDldtjd/M+w
-X-ME-Proxy: <xmx:7QELawRum1hfShZkOYfL8sDUejK0g9taH_9B797LSBL1KC3PNBaj_g>
-    <xmx:7QELa-fdZNEXrlgivDbhf2rMNgp7YSSH3omlWu-MDxfeauJYwnWgGg>
-    <xmx:7QELa8DZ-PGzBoSZrz5Th4zw2V-d4Bjd7y7J2EarY0ptsvkWI7Pe9g>
-    <xmx:7QELa4mW5Cnhx46aXATm4f2B1w8wHlDLtOWrMIlS0LYrzEhMy0mj1g>
-    <xmx:7QELa_eJuT3Ymveci6CWsjDbMlfmaUHsWKuBxK7CIW1q4FtiwinyqxlE>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 44B27F80093; Sat, 28 Nov 2026 11:31:39 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bANhSHj4
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a35e1d2dddso73976915e9.0
+        for <linux-efi@vger.kernel.org>; Sat, 28 Nov 2026 08:56:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795884980; x=1796489780; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2TWuhTdNMhFomWJeUOdAoUm5vSSYWtlPO8akN/rBCGE=;
+        b=bANhSHj4Kb09nX/v+UT3kKKuUrYH/ML9NqoDM8zk9zQXiMSzXxSzDMQHZVybovWw2O
+         pVFpW7yB/KyRZLTMooI6QVxSE+mj391DbHiVGrawhqIxgKKG3T+Z/coIc754d8QdI39r
+         xyoFAFwyVh/vZkup1dEDr0JQJiCFZGV448p9N3OwXzxoe7DEEb2l2oEsyU9VF/owKqHR
+         BcPvpm7ge4Wttb0YQB0BzwqVoFxqUGd98ZGrjCwuF7ATqzO9dyTKTYRUK+0J9Mh4P3ie
+         qjHNDYJfHjHxDI6WyRgTezrHjmUv2d9ty3G6j6VtotOcv6uWV+aLiasHk70xf6BJcojl
+         5U7Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795884980; x=1796489780;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2TWuhTdNMhFomWJeUOdAoUm5vSSYWtlPO8akN/rBCGE=;
+        b=vgtHAqfAGKBwOpmpgLJkEcVDINokYodrZqvIny6YNVmFuWLz/q3Q9eqgKDa6QaRhYo
+         csduKr0UcLBpzyW2LdRIXV5Qpi0KPTthRanlLoPCUQ2PNp+r3dWoCh8Yt1NfCWafdaAJ
+         2akJRkN58BGXWvJccPV/QcDFmz8MyLCZnkfYGYecQkZ0QcNvE6IOM7+6ALlGPt4xHBxc
+         euwQp0sXy0rEjsc4n+djBybRwSZhtq4vDZZBHnmG4SDwL20bXQV+WMPYSLJYe2phFvop
+         BhaGcM6FE9NuGQ+qawQeUCzL1r4oVS28BlSpa+bJkQ1cVZY/GY1xXPRqn92UEBasA/sR
+         qwyg==
+X-Gm-Message-State: APuU4Z/w3IT/O5F/nw9PiM9AQE5eC83eY8oTxOA0YGH3ggwP81RIsEd8
+	TlJAOK5lWyw5cERTM1y3n4v9FZh2COAOJoZZrbit1a04MPWdxbzCfsgHOIj68Vzplh0KND4heA=
+	=
+X-Received: from wmfq8.prod.google.com ([2002:a05:600c:2e48:b0:4bb:5bb3:d156])
+ (user=ardb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:a087:b0:4a2:5267:3cd4
+ with SMTP id 5b1f17b1804b1-4bb887c9fbamr598969445e9.3.1795884979654; Sat, 28
+ Nov 2026 08:56:19 -0800 (PST)
+Date: Sat, 28 Nov 2026 17:55:34 +0100
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -76,200 +75,90 @@ List-Subscribe: <mailto:linux-efi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Sat, 28 Nov 2026 17:31:18 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Jonggeun Park" <jakejgpark@gmail.com>
-Cc: "Jeremy Kerr" <jk@ozlabs.org>, "Kees Cook" <kees@kernel.org>,
- "Tony Luck" <tony.luck@intel.com>,
- "Guilherme G. Piccoli" <gpiccoli@igalia.com>,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>, linux-efi@vger.kernel.org
-Message-Id: <d7eeb024-1073-4193-90e3-3c0fbbbe7384@app.fastmail.com>
-In-Reply-To: 
- <CANFjs8t79dAZe5szPghV=3cTgfOZnqsL2XNNudTqGwAjwm3r=w@mail.gmail.com>
-References: <20260815074844.1330-1-jakejgpark@gmail.com>
- <20260903115516.32495-1-jakejgpark@gmail.com>
- <5b13119c-105a-4197-8f5c-711acc47ac0c@app.fastmail.com>
- <20260903222830.213089de@pumpkin>
- <CANFjs8t79dAZe5szPghV=3cTgfOZnqsL2XNNudTqGwAjwm3r=w@mail.gmail.com>
-Subject: Re: [PATCH v2] efi: vars: commonize the 512-byte name buffer quirk
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+X-Developer-Key: i=ardb@kernel.org; a=openpgp; fpr=F43D03328115A198C90016883D200E9CA6329909
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2865; i=ardb@kernel.org;
+ h=from:subject; bh=t88k5/XXa+wkY+BkN2mfKpmvC6rnyTfllw24pi3vWe8=;
+ b=owGbwMvMwCVmkMcZplerG8N4Wi2JIZubve1iaLHf3ms5N8KMd8qqRbKcrWg1YG7uPdC0p3Rfd
+ bDZ16KOUhYGMS4GWTFFFoHZf9/tPD1RqtZ5lizMHFYmkCEMXJwCMJGZ2owMm1Y/uBT97MzsFT//
+ 5wsz3PV/ui5/vaFshmFp35P5/X2v4hj+yp3seb7UVZdNJqWxf7f4xZpld59E1O6UcsioeCcv2pb JDwA=
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261128165533.3285259-2-ardb+git@google.com>
+Subject: [GIT PULL] EFI fixes for v7.4 #1
+From: Ard Biesheuvel <ardb+git@google.com>
+To: torvalds@linux-foundation.org
+Cc: linux-efi@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+
+From: Ard Biesheuvel <ardb@kernel.org>
+
+Hi Linus,
+
+Please pull the EFI fixes below.
 
 
-On Sat, 28 Nov 2026, at 02:11, Jonggeun Park wrote:
-> Hi Ard,
->
-> I'd like to kindly follow up on this patch.
->
-> Could you please let me know if anything else is needed from my side?
->
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-I don't think the patch is good. And my advice actually makes it worse.
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-*name_size =3D 512;
+are available in the Git repository at:
 
-is not correct because efivar_get_next_variable() does not know the size
-of the caller's buffer, and it might be smaller, which is why I proposed
+  git://git.kernel.org/pub/scm/linux/kernel/git/efi/efi.git tags/efi-fixes-for-v7.4-1
 
- *name_size =3D min(*name_size, 512);
+for you to fetch changes up to e2b2ab0409f9725d9db4a3c1a9182329d46eeb42:
 
-but this is even worse, because the value may be the size of the
-variable name returned by the previous call, not the size of the
-caller's buffer. And the patch actually removes the only assignment
-in efi-pstore, and so efivar_get_next_variable() has no way of knowing
-the size of the actual buffer.
+  Merge efi-pstore revert into efi/urgent (2026-11-27 23:34:57 +0100)
 
-IOW, the callers must keep setting the buffer size before each call.
-That way, the min() variant is correct, and we can move the BUILD_BUG()
-into efivar_get_next_variable() too. But it does not remove a lot of
-duplication.
+----------------------------------------------------------------
+EFI fixes for v7.4 #1
 
+- Mark some EFI config table types as unusable after kexec on x86.
 
+- Revert a module parameter hack in efi-pstore.
 
+- Use the right memory attributes for MMIO runtime regions on RISC-V.
 
+- Fix a memory corruption issue when calling the Apple properties
+  protocol from the x86 EFI stub.
 
+- Other non-critical build and runtime fixes.
 
+----------------------------------------------------------------
+Ard Biesheuvel (11):
+      efi/libstub: zboot: Round up image size to section alignment
+      efi: Avoid weak references to arch-specific objects
+      x86/efi: Disregard the INITRD and MEMATTR config tables after kexec
+      efi/tpm: Allocate the event log from EFI loader data again
+      efi/zboot: arm64: Add missing barrier after cache maintenance
+      efi: Don't destroy runtime workqueue on efisubsys_init() failure
+      efi: efivars: Don't dereference NULL __efivars in efivar_lock()
+      efi: Statically initialize efivar_ops_nh
+      efi/libstub: loongarch: Provide 64-bit integer shift helpers for 32-bit
+      efi: pstore: Make pstore_disable parameter read-only again
+      Merge efi-pstore revert into efi/urgent
 
+Han Gao (1):
+      riscv: efi: Map runtime MMIO with device attributes
 
-> 2026=EB=85=84 9=EC=9B=94 4=EC=9D=BC (=EA=B8=88) =EC=98=A4=EC=A0=84 6:2=
-8, David Laight <david.laight.linux@gmail.com>=EB=8B=98=EC=9D=B4 =EC=9E=91=
-=EC=84=B1:
->>
->> On Thu, 03 Sep 2026 22:03:18 +0200
->> "Ard Biesheuvel" <ardb@kernel.org> wrote:
->>
->> > Thanks for respinning this.
->> >
->> > Some additional thoughts below.
->> >
->> > On Thu, 3 Sep 2026, at 13:55, Jonggeun Park wrote:
->> > > Some old UEFI implementations reject GetNextVariableName() calls =
-with
->> > > a name buffer size larger than 512 bytes. Both efivar_init() and
->> > > efi_pstore_read() open-code the same workaround of resetting the =
-size
->> > > to 512 on every iteration.
->> > >
->> > > Move this workaround into efivar_get_next_variable(), which keeps=
- this
->> > > quirk in one place, resolving the TODO in efi-pstore.c.
->> > >
->> > > No functional change intended.
->> > >
->> > > Signed-off-by: Jonggeun Park <jakejgpark@gmail.com>
->> > > ---
->> > > v2:
->> > > - Move the workaround into the existing efivar_get_next_variable(=
-).
->> > > ---
->> > >  drivers/firmware/efi/efi-pstore.c | 10 ----------
->> > >  drivers/firmware/efi/vars.c       |  7 +++++++
->> > >  fs/efivarfs/vars.c                | 12 +-----------
->> > >  3 files changed, 8 insertions(+), 21 deletions(-)
->> > >
->> > > diff --git a/drivers/firmware/efi/efi-pstore.c
->> > > b/drivers/firmware/efi/efi-pstore.c
->> > > index a5db3534f..4f2594d08 100644
->> > > --- a/drivers/firmware/efi/efi-pstore.c
->> > > +++ b/drivers/firmware/efi/efi-pstore.c
->> > > @@ -164,16 +164,6 @@ static ssize_t efi_pstore_read(struct
->> > > pstore_record *record)
->> > >     efi_status_t status;
->> > >
->> > >     for (;;) {
->> > > -           /*
->> > > -            * A small set of old UEFI implementations reject siz=
-es
->> > > -            * above a certain threshold, the lowest seen in the =
-wild
->> > > -            * is 512.
->> > > -            *
->> > > -            * TODO: Commonize with the iteration implementation =
-in
->> > > -            *       fs/efivarfs to keep all the quirks in one pl=
-ace.
->> > > -            */
->> > > -           varname_size =3D 512;
->> > > -
->> > >             /*
->> > >              * If this is the first read() call in the pstore enu=
-meration,
->> > >              * varname will be the empty string, and the GetNextV=
-ariable()
->> > > diff --git a/drivers/firmware/efi/vars.c b/drivers/firmware/efi/v=
-ars.c
->> > > index 3700e9869..0f95fc60d 100644
->> > > --- a/drivers/firmware/efi/vars.c
->> > > +++ b/drivers/firmware/efi/vars.c
->> > > @@ -191,11 +191,18 @@ EXPORT_SYMBOL_NS_GPL(efivar_get_variable,
->> > > "EFIVAR");
->> > >  /*
->> > >   * efivar_get_next_variable() - enumerate the next name/vendor p=
-air
->> > >   *
->> > > + * A small set of old UEFI implementations reject sizes above a =
-certain
->> > > + * threshold, the lowest seen in the wild is 512. Set the name b=
-uffer
->> > > size
->> > > + * to 512 on each call.
->> > > + *
->> > >   * Must be called with efivars_lock held.
->> > >   */
->> > >  efi_status_t efivar_get_next_variable(unsigned long *name_size,
->> > >                                   efi_char16_t *name, efi_guid_t =
-*vendor)
->> > >  {
->> > > +   BUILD_BUG_ON(EFI_VAR_NAME_LEN < 512);
->> > > +   *name_size =3D 512;
->> > > +
->> >
->> > This should really be
->> >
->> >   *name_size =3D min(*name_size, 512UL);
->>
->> You don't need the UL suffix.
->>
->> >
->> > so that a smaller buffer size provided by the caller is respected.
->> >
->> > That also removes the need for the BUILD_BUG_ON().
->> >
->> > No need to send a v3, I can fix that up when applying.
->> >
->> > >     return __efivars->ops->get_next_variable(name_size, name, ven=
-dor);
->> > >  }
->> > >  EXPORT_SYMBOL_NS_GPL(efivar_get_next_variable, "EFIVAR");
->> > > diff --git a/fs/efivarfs/vars.c b/fs/efivarfs/vars.c
->> > > index 6833c3d24..5a01833a6 100644
->> > > --- a/fs/efivarfs/vars.c
->> > > +++ b/fs/efivarfs/vars.c
->> > > @@ -391,18 +391,8 @@ int efivar_init(int (*func)(efi_char16_t *,
->> > > efi_guid_t, unsigned long, void *),
->> > >     if (err)
->> > >             goto free;
->> > >
->> > > -   /*
->> > > -    * A small set of old UEFI implementations reject sizes
->> > > -    * above a certain threshold, the lowest seen in the wild
->> > > -    * is 512.
->> > > -    */
->> > > -
->> > >     do {
->> > > -           variable_name_size =3D 512;
->> > > -           BUILD_BUG_ON(EFI_VAR_NAME_LEN < 512);
->> > > -
->> > > -           status =3D efivar_get_next_variable(&variable_name_si=
-ze,
->> > > -                                             variable_name,
->> > > +           status =3D efivar_get_next_variable(&variable_name_si=
-ze, variable_name,
->> > >                                               &vendor_guid);
->> > >             switch (status) {
->> > >             case EFI_SUCCESS:
->> > > --
->> > > 2.43.0
->> >
->>
+Nicolas Brainez (1):
+      efistub/x86: Fix the size type of the Apple properties protocol
+
+zhangchujun (1):
+      efivarfs: fix off-by-one in efivar_validate() variable name matching
+
+ arch/riscv/kernel/efi.c                 |  2 +-
+ arch/x86/platform/efi/efi.c             | 34 ++++++++++++++++++++++++++++
+ arch/x86/platform/efi/quirks.c          |  4 ----
+ drivers/firmware/efi/efi-init.c         |  5 +++--
+ drivers/firmware/efi/efi-pstore.c       | 39 +++++----------------------------
+ drivers/firmware/efi/efi.c              | 18 ++++++---------
+ drivers/firmware/efi/libstub/Makefile   |  7 +++---
+ drivers/firmware/efi/libstub/arm64.c    |  1 +
+ drivers/firmware/efi/libstub/efistub.h  |  8 ++++---
+ drivers/firmware/efi/libstub/tpm.c      |  2 +-
+ drivers/firmware/efi/libstub/x86-stub.c |  4 ++--
+ drivers/firmware/efi/libstub/zboot.lds  |  2 +-
+ drivers/firmware/efi/vars.c             |  4 ++--
+ fs/efivarfs/vars.c                      |  2 +-
+ include/linux/efi.h                     |  3 +++
+ 15 files changed, 71 insertions(+), 64 deletions(-)
