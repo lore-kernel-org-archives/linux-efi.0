@@ -1,64 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795886780;
-	b=2rPEkLOYmsxHHJC1reIwBTZF4rDjZ6QYF+4DcfJYCOGK7ITg2GIqQNN70rNJDa+5+MCG
-	 +lyiVKWJH8sXFXyE1qc1Uz2ucgpnGfdyGR+3ow4RnY417VmuAoMWvMFvv+BYod1WdbBrX
-	 r01zwSr5XcaOxb1PQFdj/VYOhpqngylGIk+NkS68b6FU4iKitLTfDzJxPwIlQhx6JWKrz
-	 sHW10d7XhN2i8wkGdLfPnbp7/szVx11v7u/svV6FZ9zp7s6w1EvAv7Ds7faKtwx7VVU0C
-	 8pK4J5pvc1arQwLhRiy6jCKRw+a+t4HtLhUsmrTWvL0xDWm3wd3aH+hS0lzYcJZLueQ==
+	t=1795896854;
+	b=fE+nhrZhz2Bne5R6bLyJ0jCXV8Z/AeUP7u1omlBlFWRXorqEFphztGWw8YJK/gOSVRgV
+	 e5/ZioEJvIHiQmBwlIBoMrOmoDN/zzTbS6uPpKnsaA8GAcjW1jdefMfvY0tCRncGEcCR7
+	 l4s51x5+ocqfIn5nyfUdibKCLsvvhecX7uH15GmFvT/4wO7Y4bsV1GIAu2p+bHjDi3KoB
+	 lsHczfdEFZIjfd1VEJneZFnaWu+xxjM7Myd9HnRSYiFo5TOtCGER5pB9pOwxZQX3aFWup
+	 8rdnUTB9DH2MoCcd7s3Cb+0n+ILr8VpPezHiEbjYNCjFC1BJwr68H/6S+Z6QznbeYRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795886780;
-	h=Received:DKIM-Signature:Received:Subject:From:In-Reply-To:References:
-	 X-PR-Tracked-List-Id:X-PR-Tracked-Message-Id:X-PR-Tracked-Remote:
-	 X-PR-Tracked-Commit-Id:X-PR-Merge-Tree:X-PR-Merge-Refname:
-	 X-PR-Merge-Commit-Id:Message-Id:Date:To:Cc;
-	bh=HeDS99AYlTUgdih8QWg2gCi83rJB60cT8OtRNoAObP4=;
-	b=i6JBz6cYQZjMHuYj8t75H3hz+/qnjS86DuPj02AXx0W3hFWtdYrr/fSlg8xatEWMTamL
-	 rXF4DZ2DyMVbgF77dpL5WtI2g272o7fxdNsKYq5TUAfb+qGfC1VtIYhJoGgwFNBHI6NjN
-	 g0xEUypYJeSHwJb+wbsgQlwYB0mQCP0t8z0TDxWHH8lt+Uy1yAJmfhRpMFZqZYHosgd9p
-	 zHqgbwj1UYZoJAZSUdToxde4QdA+XeCjcHdCLQmJoEAxfNb0ABV2uEKiFy93I2LQl0BFk
-	 MhiW2ev+L3nFG7EnpOd54qoMWsX4mopAGja90HfZeg/02VWOnU7Z+O+CoCKyPRAtOpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795896854;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kT4GoZRBN05sOZdDNPq9mz2vUNXyIT5F+V6ulRZhwPQ=;
+	b=zELAcQ42DwUC3G0JF9wd5oVDtrFzahG4XpNYgyCQDjOxCERZfxpQBVa3NkfKXwIXIe0v
+	 uGbmTTGAsjzH21UYGd5GIuaHIrd3fGOzO+nLcMJixUWidArWVRMcesrktOpd6DnzL5odn
+	 PnWgmK8MZ0KdNCfXctyqaU0oizv0y3ogzZmbjiDkwZ5xHXOJyKj3pIZmG57kKI3v4IIsx
+	 Smf6ptaCSWdZ8GmAlKC2BqzaQEdt5NFRZpzZ1fSorzU7GdXwoqfFOwTR/9QoHVIxifzeU
+	 SD0T8X6xffEe2xSA/LE/3lOdUQGqqeoWTcdrxAYroZcc19BFn4MxN/bRIYf9IdwvdjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ajK/ZRo1";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cz17YR+q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B32C606A321
-	for <linux-efi@vger.kernel.org>; Sat, 28 Nov 2026 17:26:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45566606A31C;
+	Sat, 28 Nov 2026 20:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ajK/ZRo1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0316F1F0089A;
-	Sat, 28 Nov 2026 17:26:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cz17YR+q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01BC01F00897;
+	Sat, 28 Nov 2026 20:14:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795886780;
-	bh=HeDS99AYlTUgdih8QWg2gCi83rJB60cT8OtRNoAObP4=;
-	h=Subject:From:In-Reply-To:References:Date:To:Cc;
-	b=ajK/ZRo1LqX5pOH+MtSFn7Cz6Ndt4LTh0ZSCdIpTHwj90rpALRxhd72Q0fXlq0HCa
-	 2dVaFdvapDDd36vGJA8Dcf4gyLvS2NytNfmLGPOV9v8TWCvRHzk7HSv20Wg+kFyya4
-	 aIge5vtjFhzTZZ1GnxmZ8QzqBBx/NaQdOXnatZ/X8RTXNcSRNWPE+phEt/KYrLCkCG
-	 jWuiB7pXNhcwS6PNeY8cnav6oEtDYWGowFn04V41hPwtvnaROEwVHOj1fLHpHrVM31
-	 pVl9tsKH/11EYIVBn8p6pBC9Q3Cog93/lWbNvHb8b7kz2MXk/RyPa888cGRU25YpC8
-	 Z/86wrM8sQxiA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB8D6392B1C5;
-	Sat, 28 Nov 2026 17:26:19 +0000 (UTC)
-Subject: Re: [GIT PULL] EFI fixes for v7.4 #1
-From: pr-tracker-bot@kernel.org
-In-Reply-To: <20261128165533.3285259-2-ardb+git@google.com>
-References: <20261128165533.3285259-2-ardb+git@google.com>
-X-PR-Tracked-List-Id: <linux-efi.vger.kernel.org>
-X-PR-Tracked-Message-Id: <20261128165533.3285259-2-ardb+git@google.com>
-X-PR-Tracked-Remote: git://git.kernel.org/pub/scm/linux/kernel/git/efi/efi.git tags/efi-fixes-for-v7.4-1
-X-PR-Tracked-Commit-Id: e2b2ab0409f9725d9db4a3c1a9182329d46eeb42
-X-PR-Merge-Tree: torvalds/linux.git
-X-PR-Merge-Refname: refs/heads/master
-X-PR-Merge-Commit-Id: f93eb7cfc4bfa5d46340f360873726e3e77f2365
-Message-Id: <179588677853.1993961.1894456524056764588.pr-tracker-bot@kernel.org>
-Date: Sat, 28 Nov 2026 17:26:18 +0000
-To: Ard Biesheuvel <ardb+git@google.com>
-Cc: torvalds@linux-foundation.org, linux-efi@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>
+	s=k20260515; t=1795896854;
+	bh=kT4GoZRBN05sOZdDNPq9mz2vUNXyIT5F+V6ulRZhwPQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Cz17YR+q8HGUa+9/TNmNQyrUK+voPswnFmYHPbrkX0wOHW6RTavdcjgIB0hNIDJId
+	 6Luro06G1XVso8x5fITU1jRcIkkzN952kovhWTdmxTZ6XWxx9XwMjr6pyi2/jaH2Ba
+	 2LcOCMQEU5QtIPIqrF/FMOrkSALFiFnUtd96md0I7/VlwWxPeBqlkhL0u6bFpufr1k
+	 OBdrgMFGFWZAax77LYvkFVbivM9N9G8EaOaLPuRsENFimqJWroMNQknXJqMG5uNO+n
+	 nETpYKmkHgAY02RmyA5SGqQ79lC1yoptsFf9vbFtOgX8rXlnBXoLSjlHh8MdOEUnGs
+	 MN2Gqb+VQDQqg==
+Date: Sat, 28 Nov 2026 13:14:10 -0700
+From: Nathan Chancellor <nathan@kernel.org>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: linux-efi@vger.kernel.org, Nicolas Schier <nsc@kernel.org>,
+	linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH 1/2] scripts/Makefile.lib: Capture decompressed size in
+ ZSTD22 metadata
+Message-ID: <20261128201410.GA2897137@ax162>
+References: <20261126224400.10147-4-ardb@kernel.org>
+ <20261126224400.10147-5-ardb@kernel.org>
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -67,16 +57,64 @@ List-Subscribe: <mailto:linux-efi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126224400.10147-5-ardb@kernel.org>
 
-The pull request you sent on Sat, 28 Nov 2026 17:55:34 +0100:
+On Thu, Nov 26, 2026 at 11:44:02PM +0100, Ard Biesheuvel wrote:
+> Tweak the [unused] ZSTD22 compression rule so that the combined size of
+> the uncompressed input is recorded in the ZSTD metadata. This allows
+> ZSTD standard tooling to query it.
+> 
+> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 
-> git://git.kernel.org/pub/scm/linux/kernel/git/efi/efi.git tags/efi-fixes-for-v7.4-1
+Unless Nicolas has any objections, I think you can take this via the EFI
+tree. I doubt there will be conflicts in this area.
 
-has been merged into torvalds/linux.git:
-https://git.kernel.org/torvalds/c/f93eb7cfc4bfa5d46340f360873726e3e77f2365
+Acked-by: Nathan Chancellor <nathan@kernel.org>
 
-Thank you!
+> ---
+>  scripts/Makefile.lib | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/scripts/Makefile.lib b/scripts/Makefile.lib
+> index 19e96b30a122f..5b58577b158af 100644
+> --- a/scripts/Makefile.lib
+> +++ b/scripts/Makefile.lib
+> @@ -344,13 +344,17 @@ quiet_cmd_gzip = GZIP    $@
+>  
+>  # Bzip2 and LZMA do not include size in file... so we have to fake that;
+>  # append the size as a 32-bit littleendian number as gzip does.
+> -size_append = printf $(shell						\
+> +total_file_size = $(shell						\
+>  dec_size=0;								\
+>  for F in $(real-prereqs); do					\
+>  	fsize=$$($(CONFIG_SHELL) $(srctree)/scripts/file-size.sh $$F);	\
+>  	dec_size=$$(expr $$dec_size + $$fsize);				\
+>  done;									\
+> -printf "%08x\n" $$dec_size |						\
+> +printf "%d\n" $$dec_size						\
+> +)
+> +
+> +size_append = printf $(shell						\
+> +printf "%08x\n" $(total_file_size) |					\
+>  	sed 's/\(..\)/\1 /g' | {					\
+>  		read ch0 ch1 ch2 ch3;					\
+>  		for ch in $$ch3 $$ch2 $$ch1 $$ch0; do			\
+> @@ -479,7 +483,7 @@ quiet_cmd_zstd = ZSTD    $@
+>        cmd_zstd = cat $(real-prereqs) | $(ZSTD) -19 > $@
+>  
+>  quiet_cmd_zstd22 = ZSTD22  $@
+> -      cmd_zstd22 = cat $(real-prereqs) | $(ZSTD) -22 --ultra > $@
+> +      cmd_zstd22 = cat $(real-prereqs) | $(ZSTD) -22 --ultra --stream-size=$(total_file_size) > $@
+>  
+>  quiet_cmd_zstd22_with_size = ZSTD22  $@
+>        cmd_zstd22_with_size = { cat $(real-prereqs) | $(ZSTD) -22 --ultra; $(size_append); } > $@
+> -- 
+> 2.47.3
+> 
 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/prtracker.html
+Cheers,
+Nathan
