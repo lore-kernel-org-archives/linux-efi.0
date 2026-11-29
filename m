@@ -1,63 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.153.89.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795907872;
-	b=iCNryrG/YYHfazPfeV1P5kkeqEK+l5QhG4wI/ZDGDtu7XDySMwdtz8X5eYBfihajkL5r
-	 ha+jCMdEC2DYc4nlYr2rkyNYAlvtCgNeptXIeGdMS7tvVTd0maM/8K5fx++Vudi873pi3
-	 RuKU/NaCgfqrDLoVJqocTJW23CTtbeRq9SP5QRI7dYomURDXPktyDs1MHez5asMngIPyv
-	 SWkMdTNy9EfgchRV9vYkJnJA5ZPkLAf/zmVlyonPbDKJTRWpTAmM++IL3oSTF8bzzMCpN
-	 njG62SZWefEypHLkKDphqtWL6Yf70EEP4ODKXnHx5wpz/JUubsYj+an2c1Tm3JU2TkA==
+	t=1795959961;
+	b=BV8dOqxZFhqXyWmCb6AxuQKRp2CDhWYTOhadCiNKevf+/3wVFFub5itcbSiJXKUjPuYI
+	 SN8N4H+GAkOXXB9Xm/kbaEzU5LZ5VgotEsgV19+EKSUgar0SeoB5e02C8QhxYBw3CcItm
+	 xMVWx0qkJFAiL6bE7hCFKxje/6av29EoKYxK92gztES+Qnxw3LX6n0oDsntp7Os4bLnfI
+	 chfhJJ+GFNDylZT6zplB5ldZivam5H3hx+VPPcF6pmswKe+VfiOrw5FLnc1FSdEG4vuPs
+	 sU9vh8W+mt4lcBIhUUl5dtIhhGwxymSIOQQkQktxffyQYlhNgxITUweIBpuWw6V/FHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795907872;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ElKdXgy1lJ/8cntgfZ/saD53Q4BIScGrIXeesnZ4EcA=;
-	b=XTzNpvjwvuY1+5U4/jg9xZZVipmN+gyx23hN9YxzY9sCTNHYI0np6hRdB0vOpgduz2FF
-	 4vrzpfQg7ARZhbb3NGj+HpVdkiArpCM86c04tlEFqEkLs/0N3cfbSFHV4A/tz6n0IODIm
-	 cYE/g3ETDkJavXTSOljAwW3bbAY7Zec2gzPyNk249ee7+Ux9bJip9/izVSbdq5v7a0R53
-	 Jsy1ac+rWJ5U3yo89ytNWpj8Bv6MwnX9cNFFh/x+87vTpj6WaH+VhiB0jvawwcH7LyMgm
-	 Y2nxqV15MYQB4KR09u0AYz0arDJ0b1p3pzPxyV4ZqGod6FIZnaw5NNgiHO8Nqjl3IZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795959961;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Developer-Key:
+	 X-Developer-Signature:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=zy8Y/Nx1/u7XePzYwDeNkPZRKGtThkxqXWUMGkY+y68=;
+	b=Mta/YlY+Kb38T1nao+YbPhBe/oYukQ2AI4/hhHjAiBmAlWIlvctHr/hhzr7axLSRLm1P
+	 NFQTYruV19yXDfr5xqD6gQk4I87H+MIQ7CV6tovumrmeVQW/xwsQwEzkUT0J+ICiAj1m2
+	 KEWq2WtDJzOZzahdEPvL7JphFuW+937pXasLqwxc8/JCe/p+BPSrBk1xk9PU44mufra6k
+	 uAsAxvv1po/rLXx2dY6rppoRJaJR9dwl+CcxtnHP6aXbpGuFuyeNxbQt3YsHPGxYvoWMy
+	 6O/duvmKiBcjiK84qEp4VZQKDbhFX2CXr5csP9QG1IOB/amLrFKWLOkdHjF3rYd9L0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=smayr.name;
-	spf=pass smtp.mailfrom=smayr.name;
-	dkim=pass header.d=smayr.name header.i=@smayr.name header.a=rsa-sha256 header.s=gm1 header.b=LEbz+uZ3;
-	arc=none smtp.remote-ip=45.153.89.173
-Received: from o1.gomailify.com (rad.o1.gomailify.com [45.153.89.173])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ardb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="YThw/oZU";
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 130F1606A323
-	for <linux-efi@vger.kernel.org>; Sat, 28 Nov 2026 23:17:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 130F1606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smayr.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smayr.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FB14606A339
+	for <linux-efi@vger.kernel.org>; Sun, 29 Nov 2026 13:46:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FB14606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ardb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=smayr.name header.i=@smayr.name header.a=rsa-sha256 header.s=gm1 header.b=LEbz+uZ3
-X-Envelope-To: linux-efi@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=LpSnZz2T8XuTjxhwiCx8eqqp8sA38fqLPGtPe+dQKX8=;
- c=simple/simple; d=smayr.name;
- h=from:to:subject:date:message-id:mime-version:content-type; s=gm1;
- t=1795907862; v=1; x=1796512662;
- b=LEbz+uZ3UQGDfdnxFTidtyYFQQnpJ5B8Yo5NvJhq7dJKYX/0FEcca++RzmYM0DFqWh8ku3V2
- QI8TPOkGlh9mI2YyGuLAGRiCh8AIVPkb1s6bCdRmZ+UYQKZurPkmS8OOBEVvoAEoamFiaRxH+aD
- xNMw8HItXGVRSVyvziitT2aFv7VETA9o01scxLXpdimIDZaF96lQlf+91rzUn++F8ZwyBBcRpRI
- Fjv+I1LzMOz565khTIrB5V2xvq0Q4l6DqmAtcXnAaWC+ig2HFKlZ4v+0/czWt79fk1/WNpNWDoC
- UG5ZAW6Sex0NBFTh5xkEi7kABoMHkcooXGJM+aeIe+Ahg==
-Received: from localhost.localdomain (2600:4041:550f:5f00:ad76:d270:54d:5da2)
-	by mx.gomailify.com with ESMTPS id ea7d3deb10b7b636;
-	Sat, 28 Nov 2026 23:17:39 +0000
-From: Sebastian Mayr <me@smayr.name>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	x86@kernel.org,
-	Kees Cook <kees@kernel.org>,
-	linux-efi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Sebastian Mayr <me@smayr.name>
-Subject: [PATCH] x86/efistub: Avoid placing the kernel in MTRR-uncached RAM
-Date: Sat, 28 Nov 2026 18:16:50 -0500
-Message-Id: <20261128231650.20941-1-me@smayr.name>
-X-Mailer: git-send-email 2.39.3 (Apple Git-145)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YThw/oZU
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a1fdde384cso68307575e9.3
+        for <linux-efi@vger.kernel.org>; Sun, 29 Nov 2026 05:46:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1795959959; x=1796564759; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zy8Y/Nx1/u7XePzYwDeNkPZRKGtThkxqXWUMGkY+y68=;
+        b=YThw/oZUz/+HbfmCMI2v99pB/Ggjt1le8oSF434fHeoVuL65zScM6W+u9J+yoqFlLD
+         xJD/N8aCaC8KHN0Fd1dPKeb1CW1LBC1cREVGfqPt2mWie5SMuvNdb/kks47lin9pLH2y
+         Uxmc8E8JrrXtub/psSwIKbwoEp/l3RkaC8e9PNUWn5ZugN6lUY8GyzqC81h+zxQ26w5b
+         uf0r/ShB/wgUWkqxUPhK52TvPbMjXEMLKNNxPIHxH43LLzpQw56xeWcZb3UgkCPLdqLQ
+         pdHaLrJ4JE30B1Mp0kyL1OhlEw+W2lEaCbo7hS5JO2FjVEvkCUb2cXkjLpTfaLeB16Jd
+         2jJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795959959; x=1796564759;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zy8Y/Nx1/u7XePzYwDeNkPZRKGtThkxqXWUMGkY+y68=;
+        b=Wi9IVMGI8UpVUezIYKfpwWwnF4c7hHiqM8NjnqVaMq77gwt8R4vzYfqNeWarSQvYl+
+         2D/1bmiI5kh8cpsR6TjSp6BEs3sFVxAt88gAHBw7EuHeSDZESQC/q0EGJN3AT436Hwfs
+         YqkCCewic0JZRMcIS7t0v7GiKCIUaWBlmGCh+f28OSyQt8FzLxN7qVrEFk+f+tLh5FTX
+         q84tOJQD+5hs0GH7FuecxqHAJ/h4RZ2ss6AQ3jwdruRWd6lPnuNfua8tCrmsCUftv1a6
+         9OWQzhH7Gdq95P83gDMnt6UZ59/IxIRkXYi5TGQtVwh/IZ7Qk7NZeeaS6UxCTT5+/STl
+         FLYw==
+X-Gm-Message-State: APuU4Z8UzjTYUp2itNcXH9ZZd0a+/3UI6s+0MpTB8x+GJDWTpIZlFAxz
+	VARzDqs22pttsQYP0uWmIVGiyz6O8GstvPjO9AyAOlRjV6GRLmBRqTqauhyvUS55K9A5yb5FVqZ
+	LYK544VfBRoZzRCvkyWBtPj+w2Re++D1MEd53Vvs3liWrwQ50Bbb9wvC6cdMtqxqdzLkozI+9e+
+	ImmCU0tZDFSgfBQm1TX3zjrXYajtguRQ==
+X-Received: from wrth5.prod.google.com ([2002:a5d:5045:0:b0:48e:3c17:c059])
+ (user=ardb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:4584:b0:4a7:c366:d791
+ with SMTP id 5b1f17b1804b1-4bb887e266amr595538225e9.1.1795959959245; Sun, 29
+ Nov 2026 05:45:59 -0800 (PST)
+Date: Sun, 29 Nov 2026 14:45:56 +0100
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -66,286 +76,178 @@ List-Subscribe: <mailto:linux-efi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Developer-Key: i=ardb@kernel.org; a=openpgp; fpr=F43D03328115A198C90016883D200E9CA6329909
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6677; i=ardb@kernel.org;
+ h=from:subject; bh=GtcgoqFNJKtyatiJ0aL+AfBqZg4Ft7bzWUNrx8O8zwg=;
+ b=owGbwMvMwCVmkMcZplerG8N4Wi2JIZtHZ8qDU+1JU89ZR5tfu9f7+YDCpi97Hm+bc6eqsXXZh
+ Kj1+mWlHaUsDGJcDLJiiiwCs/++23l6olSt8yxZmDmsTCBDGLg4BWAitokM//OXTTX1b3Uo5927
+ 24X7sP+Fwuwqji0Gz047uz3uqWx6nMzIsG7q5pXlKU+SXK98Epu2Yg5jBduFR+mKR20snE+t4mb XZQUA
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261129134555.1713362-2-ardb+git@google.com>
+Subject: [PATCH] efi/zboot: Expose in-memory payload size in header
+From: Ard Biesheuvel <ardb+git@google.com>
+To: linux-efi@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-On systems whose firmware leaves part of RAM uncovered by variable MTRRs
-(with a UC default type), physical KASLR in the EFI stub can decompress
-the kernel into that uncached range, causing a silent early-boot hang
-when mtrr_trim_uncached_memory() later trims it out of the direct map.
+From: Ard Biesheuvel <ardb@kernel.org>
 
-For example, on a Dell Wyse 5070 with 32 GiB, 0x800000000-0x87fffffff
-(the RAM remapped from under the PCI hole) is left uncovered (/proc/mtrr):
+Record the uncompressed kernel payload's full in-memory size (_end - _text,
+including .bss and any trailing uninitialized regions) as a 64-bit
+little-endian integer in the two reserved words at byte offset 0x10 of
+the EFI zboot header, and expose it to the zboot stub via .rodata so it
+allocates the full in-memory footprint and zeroes the trailing
+[payload_size, load_size) region after decompression.
 
-  reg00: base=0x000000000 (    0MB), size= 2048MB, count=1: write-back
-  reg01: base=0x07a000000 ( 1952MB), size=   32MB, count=1: uncachable
-  reg02: base=0x07c000000 ( 1984MB), size=   64MB, count=1: uncachable
-  reg03: base=0x100000000 ( 4096MB), size= 4096MB, count=1: write-back
-  reg04: base=0x200000000 ( 8192MB), size= 8192MB, count=1: write-back
-  reg05: base=0x400000000 (16384MB), size=16384MB, count=1: write-back
+This allows loaders and kexec implementations to determine the required
+destination memory footprint directly from the outer zboot header before
+decompressing the payload stream, and eliminates the build-time
+copy_and_pad step that previously zero-padded vmlinux.bin to include
+.bss.
 
-  WARNING: BIOS bug: CPU MTRRs don't cover all of memory, losing 2048MB of RAM.
-
-The EFI stub's physical KASLR considers every EFI_CONVENTIONAL_MEMORY
-slot, so it sometimes decompresses the kernel into that range (about 6%
-of boots on that machine). mtrr_trim_uncached_memory() then turns the
-range the kernel is running from into E820_TYPE_RESERVED, so
-init_mem_mapping() doesn't direct-map the kernel image, and the first
-__va() of a kernel page after that faults. In practice that is
-set_pte_vaddr() while early_acpi_boot_init() sets the APIC fixmap:
-
-  BUG: unable to handle page fault for address: ff4896d3e8e32ff8
-  RIP: 0010:fill_pud+0x6/0xc0
-   set_pte_vaddr_p4d+0x28/0x50
-   native_set_fixmap+0x46/0xa0
-   apic_set_fixmap+0x35/0x80
-   early_acpi_boot_init+0xbf/0x150
-   setup_arch+0x7c3/0xcc0
-
-This happens before any console is up, so the machine just hangs.
-
-Setting mem= allows working around this issue by implicitly disabling
-physical KASLR. This ensures the kernel can never end up in an area
-which is trimmed later and also silences the BIOS bug warning.
-
-Apply the same test as mtrr_trim_uncached_memory() before randomizing:
-if MTRRs are enabled, the default type is UC and the variable ranges are
-WB/UC only, cap the allocation at the highest WB-covered address. If
-nothing fits below that cap, fall back to the old limit, so no system
-that booted before can fail to boot now.
-
-Known limitations:
-- AMD/Hygon are skipped, since TOP_MEM2 can make RAM WB without any
-  variable MTRR.
-- Only the top of RAM is handled; holes, or a UC range carved out of
-  the top of a WB range, are not.
-- This does not fix the same issue in the legacy boot path
-  (arch/x86/boot/compressed/kaslr.c).
-
-Fixes: a1b87d54f4e4 ("x86/efistub: Avoid legacy decompressor when doing EFI boot")
-Signed-off-by: Sebastian Mayr <me@smayr.name>
+Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 ---
-Not tagged for stable; happy to add Cc: stable if you think it qualifies.
+ drivers/firmware/efi/libstub/Makefile.zboot | 28 ++++++++-------------
+ drivers/firmware/efi/libstub/zboot-header.S |  6 ++++-
+ drivers/firmware/efi/libstub/zboot.c        | 15 ++++++++---
+ drivers/firmware/efi/libstub/zboot.lds      |  4 ++-
+ 4 files changed, 31 insertions(+), 22 deletions(-)
 
-Testing:
-
-I started this off by creating a QEMU-based repro. No changes on QEMU/kernel,
-just a small EFI app which sets up the UC-default MTRR layout and leaves the top
-2 GiB of a 6 GiB guest uncovered, then chainloads bzImage. It's available at
-https://gist.github.com/Sebmaster/fd494b4cf65eec9e1fd27dc419112e3f.
-
-  forced placement into the uncovered range:  hangs every time
-  normal KASLR, unpatched:                    4 of 12 boots hang
-  normal KASLR, patched:                      all boots OK
-  forced placement, patched:                  falls back to the old limit
-                                              (no WB RAM left free), so hangs
-
-I also applied this patch to the Fedora kernel on the Dell Wyse 5070 and
-ran 20 consecutive reboots without hangs (vs. ~6% hang rate unpatched).
-
-Open questions:
-- I'd love to keep this initial patch small, but this same issue looks to be
-  present in the boot/compressed x86 codepath as well. If you think this should
-  be done in a single series, I can give that a shot, but would love some
-  guidance on where to put shared helpers.
-- I've tried to keep this codepath very defensive (Intel-only, TDX check), but
-  are there other environments which could cause any issues here?
-
-This is my first kernel submission; would appreciate any feedback on the
-approach and process.
-
-Disclosure:
-The repros and an initial draft of the patch were developed with Opus/Neon. I
-refined the code, ran the repros myself and verified the fixes on real hardware.
-
- drivers/firmware/efi/libstub/x86-stub.c | 144 ++++++++++++++++++++----
- 1 file changed, 123 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/firmware/efi/libstub/x86-stub.c b/drivers/firmware/efi/libstub/x86-stub.c
-index 253dd3ba8fab..705f75e7ffe6 100644
---- a/drivers/firmware/efi/libstub/x86-stub.c
-+++ b/drivers/firmware/efi/libstub/x86-stub.c
-@@ -16,7 +16,11 @@
- #include <asm/setup.h>
- #include <asm/desc.h>
- #include <asm/boot.h>
-+#include <asm/cpufeatures.h>
- #include <asm/kaslr.h>
-+#include <asm/msr-index.h>
-+#include <asm/mtrr.h>
-+#include <asm/shared/msr.h>
- #include <asm/sev.h>
- #include <asm/shared/tdx.h>
-
-@@ -835,13 +839,117 @@ static efi_status_t parse_options(const char *cmdline)
- 	return efi_parse_options(cmdline);
- }
-
-+static bool early_is_tdx_guest(void)
-+{
-+	static bool once;
-+	static bool is_tdx;
-+
-+	if (!IS_ENABLED(CONFIG_INTEL_TDX_GUEST))
-+		return false;
-+
-+	if (!once) {
-+		u32 eax = TDX_CPUID_LEAF_ID, sig[3] = {};
-+
-+		native_cpuid(&eax, &sig[0], &sig[2], &sig[1]);
-+		is_tdx = !memcmp(TDX_IDENT, sig, sizeof(sig));
-+		once = true;
-+	}
-+
-+	return is_tdx;
-+}
-+
-+/*
-+ * If the variable MTRRs leave the top of RAM uncached (default type UC and
-+ * no WB range covering it), mtrr_trim_uncached_memory() will later turn that
-+ * memory into E820_TYPE_RESERVED. A kernel image placed there loses its
-+ * direct mapping and dies in early boot, so keep the randomized placement
-+ * below the highest address covered by a WB variable MTRR, applying the
-+ * same preconditions as the trim code.
-+ */
-+static u64 efi_mtrr_wb_limit(void)
-+{
-+	u32 eax = 0, vendor[3] = {};
-+	u64 highest = 0;
-+	struct msr m;
-+	int i, nvar;
-+
-+	if (!IS_ENABLED(CONFIG_MTRR))
-+		return U64_MAX;
-+
-+	/*
-+	 * Only handle Intel: on AMD/Hygon, TOP_MEM2 may make RAM above 4 GiB
-+	 * WB regardless of the variable MTRRs, and that cannot be checked
-+	 * safely from here.
-+	 */
-+	native_cpuid(&eax, &vendor[0], &vendor[2], &vendor[1]);
-+	if (memcmp(vendor, "GenuineIntel", 12))
-+		return U64_MAX;
-+
-+	if (!(native_cpuid_edx(1) & BIT(X86_FEATURE_MTRR & 31)))
-+		return U64_MAX;
-+
-+	/*
-+	 * TDX guests read the MTRRs from the untrusted VMM (via #VE), and
-+	 * the kernel replaces them with WB and never trims, so skip them.
-+	 */
-+	if (early_is_tdx_guest())
-+		return U64_MAX;
-+
-+	raw_rdmsr(MSR_MTRRdefType, &m);
-+	if (!(m.q & MTRR_DEF_TYPE_E) ||
-+	    (m.q & MTRR_DEF_TYPE_TYPE) != MTRR_TYPE_UNCACHABLE)
-+		return U64_MAX;
-+
-+	raw_rdmsr(MSR_MTRRcap, &m);
-+	nvar = m.q & MTRR_CAP_VCNT;
-+
-+	for (i = 0; i < nvar; i++) {
-+		struct msr base, mask;
-+		u64 addr_mask, size, top;
-+
-+		raw_rdmsr(MTRRphysMask_MSR(i), &mask);
-+		if (!(mask.q & MTRR_PHYSMASK_V))
-+			continue;
-+		raw_rdmsr(MTRRphysBase_MSR(i), &base);
-+
-+		switch (base.q & MTRR_PHYSBASE_TYPE) {
-+		case MTRR_TYPE_WRBACK:
-+			/* size is the lowest set bit of the (contiguous) mask */
-+			addr_mask = mask.q & PAGE_MASK;
-+			size = addr_mask & -addr_mask;
-+			/*
-+			 * Empty or non-contiguous mask: don't guess. A contiguous
-+			 * mask plus its lowest bit is a single bit (open-coded,
-+			 * as is_power_of_2() takes an unsigned long).
-+			 */
-+			top = addr_mask + size;
-+			if (!top || (top & (top - 1)))
-+				return U64_MAX;
-+			highest = max(highest, (base.q & addr_mask) + size);
-+			break;
-+		case MTRR_TYPE_UNCACHABLE:
-+			break;
-+		default:
-+			/* the trim code only acts on WB/UC-only layouts */
-+			return U64_MAX;
-+		}
-+	}
-+
-+	if (!highest)
-+		return U64_MAX;
-+
-+	return highest - 1;
-+}
-+
- static efi_status_t efi_decompress_kernel(unsigned long *kernel_entry,
- 					  struct boot_params *boot_params)
+diff --git a/drivers/firmware/efi/libstub/Makefile.zboot b/drivers/firmware/efi/libstub/Makefile.zboot
+index 846ca323435a..f5dc07c5a65a 100644
+--- a/drivers/firmware/efi/libstub/Makefile.zboot
++++ b/drivers/firmware/efi/libstub/Makefile.zboot
+@@ -4,34 +4,28 @@
+ # EFI_ZBOOT_PAYLOAD, EFI_ZBOOT_BFD_TARGET, EFI_ZBOOT_MACH_TYPE and
+ # EFI_ZBOOT_FORWARD_CFI
+ 
+-quiet_cmd_copy_and_pad = PAD     $@
+-      cmd_copy_and_pad = cp $< $@; \
+-			 truncate -s $$(hexdump -s16 -n4 -e '"%u"' $<) $@
+-
+-# Pad the file to the size of the uncompressed image in memory, including BSS
+-$(obj)/vmlinux.bin: $(obj)/$(EFI_ZBOOT_PAYLOAD) FORCE
+-	$(call if_changed,copy_and_pad)
+-
+ comp-type-y				:= gzip
+ zboot-method-y				:= gzip
+ 
+ comp-type-$(CONFIG_KERNEL_ZSTD)		:= zstd
+ zboot-method-$(CONFIG_KERNEL_ZSTD)	:= zstd22
+ 
+-$(obj)/vmlinuz: $(obj)/vmlinux.bin FORCE
++$(obj)/vmlinuz: $(obj)/$(EFI_ZBOOT_PAYLOAD) FORCE
+ 	+$(call if_changed,$(zboot-method-y))
+ 
+-# subtract the two symbol values to obtain the offset of struct efi_image_info
+-get_image_info_offset = $(shell $(NM) -n $(objtree)/vmlinux |\
+-			grep -E ' _text$$| __efistub_efistub_image_info$$' |\
+-			awk 'NR == 1 { a = toupper($$1) } \
+-			     NR == 2 { print "obase=16; ibase=16; " toupper($$1) "-" a }' |\
+-			bc)
++# subtract two vmlinux symbol values to obtain a relative offset or size
++vmlinux_sym_diff = $(shell $(NM) -n $(objtree)/vmlinux |\
++		   grep -E ' $(1)$$| $(2)$$' |\
++		   awk 'NR == 1 { a = toupper($$1) } \
++			NR == 2 { print "obase=16; ibase=16; " toupper($$1) "-" a }' |\
++		   bc)
+ 
+ # avoid eager evaluation to prevent references to non-existent build artifacts
+ OBJCOPYFLAGS_vmlinuz.o = -I binary -O $(EFI_ZBOOT_BFD_TARGET) $(EFI_ZBOOT_OBJCOPY_FLAGS) \
+ 			 --rename-section .data=.gzdata,load,alloc,readonly,contents \
+-			 --add-symbol efistub_image_info_offset=0x$(get_image_info_offset)
++			 --add-symbol efistub_image_info_offset=0x$(call \
++					vmlinux_sym_diff,_text,__efistub_efistub_image_info) \
++			 --add-symbol zboot_load_size=0x$(call vmlinux_sym_diff,_text,_end)
+ 
+ $(obj)/vmlinuz.o: $(obj)/vmlinuz FORCE
+ 	$(call if_changed,objcopy)
+@@ -62,4 +56,4 @@ OBJCOPYFLAGS_vmlinuz.efi := -O binary
+ $(obj)/vmlinuz.efi: $(obj)/vmlinuz.efi.elf FORCE
+ 	$(call if_changed,objcopy)
+ 
+-targets += zboot-header.o vmlinux.bin vmlinuz vmlinuz.o vmlinuz.efi.elf vmlinuz.efi
++targets += zboot-header.o vmlinuz vmlinuz.o vmlinuz.efi.elf vmlinuz.efi
+diff --git a/drivers/firmware/efi/libstub/zboot-header.S b/drivers/firmware/efi/libstub/zboot-header.S
+index e8da65faf8b7..ba8af9251bf7 100644
+--- a/drivers/firmware/efi/libstub/zboot-header.S
++++ b/drivers/firmware/efi/libstub/zboot-header.S
+@@ -18,7 +18,11 @@ __efistub_efi_zboot_header:
+ 	.ascii		"zimg"					// image type
+ 	.long		__efistub__gzdata_start - .Ldoshdr	// payload offset
+ 	.long		__efistub__gzdata_size			// payload size
+-	.long		0, 0					// reserved
++#ifdef CONFIG_64BIT
++	.quad		zboot_load_size				// load size
++#else
++	.long		zboot_load_size, 0x0			// load size
++#endif
+ 	.asciz		COMP_TYPE				// compression type
+ 	.org		.Ldoshdr + 0x38
+ 	.long		LINUX_PE_MAGIC
+diff --git a/drivers/firmware/efi/libstub/zboot.c b/drivers/firmware/efi/libstub/zboot.c
+index 4089a29068ca..fc37f843557d 100644
+--- a/drivers/firmware/efi/libstub/zboot.c
++++ b/drivers/firmware/efi/libstub/zboot.c
+@@ -48,9 +48,10 @@ static efi_status_t efi_zboot_remap_image(const struct efi_image_info *image_inf
+ asmlinkage efi_status_t __efiapi
+ efi_zboot_entry(efi_handle_t handle, efi_system_table_t *systab)
  {
- 	unsigned long virt_addr = LOAD_PHYSICAL_ADDR;
- 	unsigned long addr, alloc_size, entry;
++	extern const u64 zboot_load_size;
+ 	static efi_guid_t loaded_image_guid = LOADED_IMAGE_PROTOCOL_GUID;
++	unsigned long image_base, payload_size, alloc_size;
+ 	char *cmdline_ptr __free(efi_pool) = NULL;
+-	unsigned long image_base, alloc_size;
+ 	efi_loaded_image_t *image;
  	efi_status_t status;
-+	unsigned long alloc_max = EFI_X86_KERNEL_ALLOC_LIMIT;
- 	u32 seed[2] = {};
-+	u64 wb_limit;
-
- 	boot_params_ptr	= boot_params;
-
-@@ -878,10 +986,23 @@ static efi_status_t efi_decompress_kernel(unsigned long *kernel_entry,
- 		boot_params->hdr.loadflags |= KASLR_FLAG;
- 	}
-
-+	wb_limit = efi_mtrr_wb_limit();
-+	if (wb_limit < alloc_max) {
-+		efi_debug("Limiting kernel placement to the MTRR WB range below 0x%llx\n",
-+			  wb_limit + 1);
-+		alloc_max = wb_limit;
-+	}
+ 
+@@ -69,9 +70,15 @@ efi_zboot_entry(efi_handle_t handle, efi_system_table_t *systab)
+ 
+ 	efi_info("Decompressing Linux Kernel...\n");
+ 
+-	status = efi_zboot_decompress_init(&alloc_size);
++	if (zboot_load_size != (unsigned long)zboot_load_size)
++		return EFI_LOAD_ERROR;
++	alloc_size = zboot_load_size;
 +
- 	status = efi_random_alloc(alloc_size, CONFIG_PHYSICAL_ALIGN, &addr,
- 				  seed[0], EFI_LOADER_CODE,
--				  LOAD_PHYSICAL_ADDR,
--				  EFI_X86_KERNEL_ALLOC_LIMIT);
-+				  LOAD_PHYSICAL_ADDR, alloc_max);
-+	if (status != EFI_SUCCESS && alloc_max != EFI_X86_KERNEL_ALLOC_LIMIT) {
-+		efi_warn("No room below the MTRR WB limit - ignoring it\n");
-+		status = efi_random_alloc(alloc_size, CONFIG_PHYSICAL_ALIGN, &addr,
-+					  seed[0], EFI_LOADER_CODE,
-+					  LOAD_PHYSICAL_ADDR,
-+					  EFI_X86_KERNEL_ALLOC_LIMIT);
-+	}
++	status = efi_zboot_decompress_init(&payload_size);
  	if (status != EFI_SUCCESS)
  		return status;
++	if (payload_size > alloc_size)
++		return EFI_LOAD_ERROR;
+ 
+ 	 // If the architecture has a preferred address for the image,
+ 	 // try that first.
+@@ -107,10 +114,12 @@ efi_zboot_entry(efi_handle_t handle, efi_system_table_t *systab)
+ 	}
+ 
+ 	// Decompress the payload into the newly allocated buffer
+-	status = efi_zboot_decompress((void *)image_base, alloc_size);
++	status = efi_zboot_decompress((void *)image_base, payload_size);
+ 	if (status != EFI_SUCCESS)
+ 		goto error;
+ 
++	memset((void *)image_base + payload_size, 0, alloc_size - payload_size);
++
+ 	auto image_info = zboot_get_image_info(image_base);
+ 	status = efi_zboot_remap_image(image_info, image_base, alloc_size) ?:
+ 		 efi_stub_common(handle, image, image_info, cmdline_ptr);
+diff --git a/drivers/firmware/efi/libstub/zboot.lds b/drivers/firmware/efi/libstub/zboot.lds
+index 17d1735472d6..975db6253347 100644
+--- a/drivers/firmware/efi/libstub/zboot.lds
++++ b/drivers/firmware/efi/libstub/zboot.lds
+@@ -18,7 +18,9 @@ SECTIONS
+ 		__efistub__gzdata_end = .;
+ 		*(.rodata* .init.rodata* .srodata*)
+ 
+-		. = ALIGN(4);
++		. = ALIGN(8);
++		__efistub_zboot_load_size = .;
++		QUAD(zboot_load_size);
+ 		__efistub_efistub_image_info_offset = .;
+ 		LONG(efistub_image_info_offset);
+ 
+-- 
+2.56.1.839.g22a8290db9-goog
 
-@@ -1082,25 +1203,6 @@ void efi64_stub_entry(efi_handle_t handle, efi_system_table_t *sys_table_arg,
-  * presence of TDX or SEV-SNP, or emit any kind of output if any error
-  * conditions are detected.
-  */
--static bool early_is_tdx_guest(void)
--{
--	static bool once;
--	static bool is_tdx;
--
--	if (!IS_ENABLED(CONFIG_INTEL_TDX_GUEST))
--		return false;
--
--	if (!once) {
--		u32 eax = TDX_CPUID_LEAF_ID, sig[3] = {};
--
--		native_cpuid(&eax, &sig[0], &sig[2], &sig[1]);
--		is_tdx = !memcmp(TDX_IDENT, sig, sizeof(sig));
--		once = true;
--	}
--
--	return is_tdx;
--}
--
- void arch_accept_memory(phys_addr_t start, phys_addr_t end)
- {
- 	if (early_is_tdx_guest()) {
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
