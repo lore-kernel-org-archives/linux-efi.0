@@ -1,73 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055617;
-	b=cNcCtIZuwQlV8o2Er+0KjxEmaRDTINaDJDxxXBOA+V6BEBOyItbTaW6A9gI8BOd521eE
-	 7s3ixnH3bYjsQFY5bkM79GCGKmUG9UHw9nEa+MAYy8m/DzcR204+uynWx7oXSE4LPRzaV
-	 YS9Y4JqEw1XNjm1LwalxXukEdauGsEP0ZSDb5xBR8tUrGHvfaXGUtow5Gh0+6PPoBxx+h
-	 0i678lSEaUgevZGeUl3eCV1SHgjCF7qEH7HUVkI9NUso1b4BMKib7CCApZJbIzIfxLIdN
-	 R1GXwsJW1ogYOx4EJm1ygG+XgCzWcVsZpHwGdOgv3mGO9tp4DFv7u6uGzQRRb65Gphg==
+	t=1796060907;
+	b=nIPpcYjIFkO1LCE8DBy0ML9nzD856Gg+Qpyab1BB40fBcpOdAuaMIPOlPSIp26MQsn8c
+	 9Z8TILSgXrl/Qlhl9dCJTNk918S0QW3kZuWJSXbwmFP+0bCylLjKSnv4FMeUqMC7ok0bQ
+	 UIMvztkKnMU8WwjdSBmU5TKpqA7obWuTYBNV5ioMi4tkH0d0hwgNwUP/ZyM9YbfEuKo5m
+	 zCSdrhfV8dWHU4TG0tRvmI0THbOFlc7N0BauDdATRRz6IkomI9y5GAlKD2YUm5H5lWya2
+	 ioHFHSBN55/PRSHHgBT3YYUBUishxlnuw4MXXlHXmHjN4zRDW8elCThG5Dh9Uuic6+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055617;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=UuEdgq1wCZJlhA9bS9WiiQO89ORj8kNHq6ie5J+9gjI=;
-	b=zS5sW23rDglCeN0GwytAXcKnZ9SnXb4fW1XD1ULRLHZNecDx69WBCT62LzlaMitGqomN
-	 KGdEFWhXRBGxAEGn+xmRKYxqJSyyol0rtEoN/MZL+gkglleCFf843LGQHJRxd/YLSlXnx
-	 JzZjcgKDG0cRh1QGZhVTcrWz9AuHMFDiXVuXFgS1CJTWqNo87weHMQueysKmxIgIRU9+s
-	 7vs/JJshoB9l3kVcLbID1AHgzkfRDK+mDr2572EoWpHhF0UdlH5Mj3q8zMzqqgFP83JTA
-	 knYGo0ilcKD5957zbSR1Wo5+/L6XidS5bQX+x2h0hpBSJelS8+9dWhW59Ki/JnFYTwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796060907;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:Organization:MIME-Version:
+	 Content-Type;
+	bh=krC135f6SiXqzX15NuI/A+FtjQc5ynCeDjs71b9lYio=;
+	b=ce07pcWdOLoy0OI9HIT+/28951OriAt2nyinSQFRt/6RIH6jpQ2kRSgLz2rwttXZNj5X
+	 7FuDh/KTYrxLUXn4FZGHuMdWAn05rPukNPEhCiRPV0n5aWLpxqLB7bbec/w/KgneczIKM
+	 FcAWHQcmmN8xsMgrydUjwI2NdwpPJnlBXn7RndwV5tvY0xTad9QD6eX5sMz8T+fPT6GVh
+	 P4ydeCo+VkDEsXnFX4EAofHvVC31ZzyAAj+PrK+eV1uGUigg33+/XrnEnCfPFt+jwOPbm
+	 AS4sXQw5gfZ2snzN2TZ9BIG9yGxEIFQGbGB31SROw7mwMgqHGtSWgq+8rrWGP9Qc2tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRPPzbuW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="N/gI5SgB";
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E4E6606A31C
-	for <linux-efi@vger.kernel.org>; Mon, 30 Nov 2026 16:20:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDC1606A31C
+	for <linux-efi@vger.kernel.org>; Mon, 30 Nov 2026 17:48:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBDC1606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gRPPzbuW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CCB71F0092B
-	for <linux-efi@vger.kernel.org>; Mon, 30 Nov 2026 16:20:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055617;
-	bh=UuEdgq1wCZJlhA9bS9WiiQO89ORj8kNHq6ie5J+9gjI=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=gRPPzbuW1tnH+s3hEKkHPGZpFJhGJ/5jagS9HQ798/soxP1AaG6JzVYHihG4Y1Sqk
-	 nwfqZtzVfMNDtG7XpwOvyGCxkDaRhWSENM2odGseXaGqsy+4x+yZELnTFKgqxw8UHN
-	 LXdJkZxMMMgtsBlzINDGmo09/2N5rI9jd1J/O557REdJcLdO0G0ohxtI/tc+O1oZrJ
-	 R3jUct/2QnGVgO3hZJkaIVKZ0Qbb8ldYUnOwI20ehBe1E4LaA8YTQ6UsKFrysUCxnN
-	 bE0F7vNJWh6vvgHHYT057aIPGOqXLO84Z6VShw6X6eTiXqdjTCNpzOkTmGIdT+Urer
-	 y0+seDhWUgpKQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 83FE81980047;
-	Mon, 30 Nov 2026 11:20:14 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 30 Nov 2026 11:20:14 -0500
-X-ME-Sender: <xms:PaINa60tE0n0YRGTqhC6wzBHFT_H6xDvCLARPF7AO7OaeNme4e9DlA>
-    <xme:PaINa360PlU3BTTUYAvD3kzt36g7vgkhTNhX_UbQbZar0HKxNRZE9dlytcTHdqVAg
-    bvwcEJwy-q-ddSbFIxBYWltzH5VUt9nwt92WrwWWjNmBEeUCGSc9dnu>
-X-ME-Proxy-Cause: dmFkZTGUbn7H1VOeb1rQaNjdCjXN9n4SE4GIZkQA23eHva8UH3VNiA52GuboUgndLXUQ6Q
-    7P4ASiXDiC2vW192F3U2tqsM/o4fqq1WzLlqZVl3oeL+A//8X9gPWMsT6DuQmUp7QYON5D
-    6Mkx+zMPia1+/7aGEng9ZloeIEpiQN9KFMICERJdH5nPVksNdSMRHw4VBLm7Fv8aIdGhmb
-    bTguTZRwNpPy+NpgbeNi0V1sekY1lQzcaRgyZNShuiVXLaqOul19YB6O9L1RcAV8TFOEiP
-    9rKixwyYP0HWAHugRWKkfnMNA6qGSivi5hiLvI+0/N/XMlipoK+zdwcZqWS1iXm9hbBmgf
-    Y10TMGboMa+lc+tA5X8pkj/Q+iv/5Et6Mk4NzRJtkHTA/vmhPQz9frZrXddeR/soQ5Ckho
-    GY0NKCY9Jz7F9HzaR9bRPba6ZFdVF84i9kPOWtifcCO86wp5Oh2dEfn+Ds3aLXBdBDhsI0
-    J5QNj7RIQiKjX8xBN2XVHMKhkB+GbmGOrhxCuvL9ue2yrQno/OtQohStmdMakdwu7x5nMR
-    IcWF2VlWuWI451xrrL7R6s+BDQ53B6MalTZJrSNSKvTj4reS93PntL/FtzQNYbZMoJuqKl
-    mGRYMqpOg4k93XxYLb7u/pTBvjyK3e8/zQmXki1sxtJEjFtu/3y66UPyKyqA
-X-ME-Proxy: <xmx:PqINa7_h2re7mgZAxdeffhf4ku65A3fkfBSIycGexn26vxZLfTPFSw>
-    <xmx:PqINazIGrvtBkbHHQYpspU_MeDlo44D4Za7bFL-7JB74CCUs6rWR_Q>
-    <xmx:PqINa8iirBxqE_oFXGfhhQiCYp-yvHl3HiQn49AsI8TzjbJiTGwFrQ>
-    <xmx:PqINa77lTes7XlfDau2cvXfsjkjDvKKluIY_vuCclPd49OYevrbXUA>
-    <xmx:PqINa8YYzl5mN05YPfN08Z6pjl87DmCBafi6CvqlfGCRDhqYn5E1DXSb>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 4FE1BF80093; Mon, 30 Nov 2026 11:20:13 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=N/gI5SgB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796060907; x=1827596907;
+  h=from:to:cc:subject:in-reply-to:references:date:
+   message-id:mime-version;
+  bh=krC135f6SiXqzX15NuI/A+FtjQc5ynCeDjs71b9lYio=;
+  b=N/gI5SgBxFNP1kwdeASqql92IQgJ3jzgvS2k5/rJVukKLx1xJK7TRGH9
+   8BubiCcNURccQzT7/WjqOh3iwnwGpUZuqbnB6a8wo/3NHNN8oDYnhLzcp
+   NyI72mzp0pcb214y/QdFwtsDUgdzoh+8HeiuepXUVKK347lybhyEYwMHS
+   lxGjxtpvJRfxu9Go3WChjLuSZVqi14jO03cZ9CVPJdosF73wJN+yWrBfa
+   CM/fbIT2rp1P1ZowuuJoHNjiJhpNGLYko7S3KU8me0J/BFJ4RJVGGqVa8
+   1oQBLrrkK10WG0l56Vm5mPhsPki7dzFFWIXTl/jO+oASAc9KZFR6ETQe1
+   Q==;
+X-CSE-ConnectionGUID: KmW2xbFMTki4yZ0gidaTYw==
+X-CSE-MsgGUID: YEOuuuNgS0m2UPBH+rinew==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4810988"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4810988"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:48:25 -0800
+X-CSE-ConnectionGUID: IKN0HB3MQsSpfscFPS8hRw==
+X-CSE-MsgGUID: uy0SLWHFSVG1ZHrSc5Zb1A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="15001092"
+Received: from aschofie-mobl2.amr.corp.intel.com (HELO jcompost-mobl.amr.corp.intel.com) ([10.125.110.223])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 09:48:24 -0800
+From: Jeremy Compostella <jeremy.compostella@intel.com>
+To: "Guilherme G. Piccoli" <gpiccoli@igalia.com>, ardb@kernel.org,
+Cc: ilias.apalodimas@linaro.org,  linux-efi@vger.kernel.org,
+  matthew.k.gumbel@intel.com,  kernel-dev@igalia.com,  kernel@gpiccoli.net,
+  kexec mailing list <kexec@lists.infradead.org>
+Subject: Re: [PATCH] efi: efibc: Optionally report panic as a reboot reason
+In-Reply-To: <e27e23c5-bccc-70c1-e085-801ba75be394@igalia.com> (Guilherme
+	G. Piccoli's message of "Mon, 30 Nov 2026 11:18:10 -0300")
+References: <20261108003549.745697-1-gpiccoli@igalia.com>
+	<87pkw9g4ol.fsf@jcompost-mobl.amr.corp.intel.com>
+	<e27e23c5-bccc-70c1-e085-801ba75be394@igalia.com>
+Date: Mon, 30 Nov 2026 10:48:23 -0700
+Message-ID: <87h5gyrz14.fsf@jcompost-mobl.amr.corp.intel.com>
+Organization: Intel Corporation - 2200 Mission College Blvd. Santa Clara,
+	CA 95052. USA
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -77,33 +85,33 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 30 Nov 2026 17:19:53 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Nathan Chancellor" <nathan@kernel.org>
-Cc: linux-efi@vger.kernel.org, "Nicolas Schier" <nsc@kernel.org>,
- linux-kbuild@vger.kernel.org
-Message-Id: <885fa483-83b2-4296-84a1-3fded5ebb5c6@app.fastmail.com>
-In-Reply-To: <20261128201410.GA2897137@ax162>
-References: <20261126224400.10147-4-ardb@kernel.org>
- <20261126224400.10147-5-ardb@kernel.org> <20261128201410.GA2897137@ax162>
-Subject: Re: [PATCH 1/2] scripts/Makefile.lib: Capture decompressed size in ZSTD22
- metadata
+Content-Type: multipart/mixed; boundary="=-=-="
+
+--=-=-=
 Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
+"Guilherme G. Piccoli" <gpiccoli@igalia.com> writes:
 
-On Sat, 28 Nov 2026, at 21:14, Nathan Chancellor wrote:
-> On Thu, Nov 26, 2026 at 11:44:02PM +0100, Ard Biesheuvel wrote:
->> Tweak the [unused] ZSTD22 compression rule so that the combined size of
->> the uncompressed input is recorded in the ZSTD metadata. This allows
->> ZSTD standard tooling to query it.
+> On 12/11/2026 17:44, Jeremy Compostella wrote:
+>> It looks good to me.
 >> 
->> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+>> "Guilherme G. Piccoli" <gpiccoli@igalia.com> writes:
 >
-> Unless Nicolas has any objections, I think you can take this via the EFI
-> tree. I doubt there will be conflicts in this area.
->
-> Acked-by: Nathan Chancellor <nathan@kernel.org>
->
+> Thanks Jeremy! Do you agree if we add an Acked-by from you? Or maybe
+> other tag if you prefer?
+Acked-by works for me.
 
-I'll do that, thanks.
+> Ard, WDYT about this one? Very minimal compared to the previous approach heh
+> Is it OK from your perspective?
+>
+> Thanks,
+>
+>
+> Guilherme
+
+-- 
+Jeremy
+One Emacs to rule them all
+
+--=-=-=--
