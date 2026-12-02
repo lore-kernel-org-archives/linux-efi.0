@@ -1,69 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796138265;
-	b=kNG8FXSryNUhDrpOC6kVxZhn81E0EqJ6I6oVATsxlko3KBFOrnW/vETUkSTjWPvKmz0S
-	 ozaSRlHTalP6UGeJQ4S29lDKiX8y+ZEP3h2raY1T/p4XO2yfIIJASiDVW5+Pw6ELydDKO
-	 2B1aOHQUpQ+oSN8KAVbLO6o8MuFDbuid1BMSYuOQDcCE+26hmzJPn4M4Uz7Y0f6c1o6dR
-	 i59pxCvuVodRXGbVIYt27d7pFhY4YtKAjBQIQ5EUsoOrsJIY0UKGlFLgXxmDZg/5nAkvl
-	 tLJkkdXpCIKV8mmwdd4f4SyP0i/7TZOxnwF4d9nsiABzmOGAFSiU5zTGTSpfMRAHQlQ==
+	t=1796178896;
+	b=i0aH6Vk0S/GaVUg5z0096GoRLXXZ4GActK7TPyJjzuItFWive9Oaeubr8N6f3nZHjiEi
+	 tcpKaGrh1UCTfHOvyPtYNOaktViotNkwMOudVZlVxnQHiqBCZOYqTqMgmklA4GQv2B6e9
+	 MY1HV8Bhk8a2CD3UdqhPQMW/B+eXEDVjd168Z0PCaNp+i3czSdfZ6ZhH9fb54BfQOA9Y9
+	 FQcY6EPqcJV5XxQxgxebmGPWJOzCc5k5bbD6XmA0yuZ8LmbDrnyUD9GrI2r3ZiU1cpEvZ
+	 pIc3qX0JYWPaZrfCEnbdnhMviN6CiodD2PY3iM85ZUx2YV3CU0fwXROvDpaEWigso4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796138265;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ZdFlGDxApN0liUNs5DvJ+qXP9tud51+KhWy7uRa83JY=;
-	b=LxBrqmVg9yKQ9MyYUV4vBJmT+yi+1w3GLFO1T4pU8iiJ6k+nSjlNZhBcsq7ZahQIr5aa
-	 O2xXP2/d7Lae13qY8/7D74yxn9BhBaJ9dS3eQi4qPzJp6T1N5cj/DIW7DNaQlnXTG77R7
-	 TvCmks9MNS3NK8x0Ncjefqo8q00Fjh8NZSbRFrt3KFTSTtb/qRVUqOnVlan9aWN0TZ4Nr
-	 fgdmi5hRZQWuDxTQiQpeVikl/xQd92lRTXvjWUbQEdXdolJiH8ZXCb0BU5D/xFjugCcAy
-	 q4UmkuaYx8XHjaBrFj7mzMXS4lHhI7Rba8SrmrOkm88hzO9ItvHVFBEDIfiv6tUGQ4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178896;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=16VpngLhEsz69ovQowqdSn4pRunRiERgwCWLqNgtzhM=;
+	b=zXXPOo6kCO16pSufc2w2OrBCD8v5p+Dh2Ad4Azx0LHd/2ajFNpsQbPT5E+X5HTfg6Dqy
+	 vwcBfj9lpVJ/g7qvmD5/XabdeJi/rQjIik9dUS+dc1pzGNbl0OE5OAtHq/49Qq2GN084d
+	 vkrf1h+EkKVGxbbkzJ5BuZwXzS4HHL4noboeY0Av6J3+kfGAe96H0gLbYhuxyAkY/2dQ4
+	 fUKXDXDU0dGy7ar4E14v6UYS1mYpsy1s35k0iGMoCQTtJJvbdppowR/rvKVmuGcYcugVh
+	 sY49ACji/mSBxVsTRXoaKGhEDmLLRrSt45zn5pFqXIaazodDMdhNFSwvmDYWahpn/5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="fZwf/Uoe";
-	arc=none smtp.remote-ip=198.175.65.13
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JbLCfqbK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 154F3606A329;
-	Tue,  1 Dec 2026 15:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 154F3606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F094D606A31A;
+	Wed,  2 Dec 2026 02:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fZwf/Uoe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796138264; x=1827674264;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=ZdFlGDxApN0liUNs5DvJ+qXP9tud51+KhWy7uRa83JY=;
-  b=fZwf/UoehILRpAZvPh2c4SLH1RQQ+UcC7rAoKbgfZCOA499HAMUuFPi9
-   mBEK6u1UczC81ZSmeR3KcaFd6ifBeo8Ne5jOHcWAAb4NjVsXFk8CYuVzQ
-   Wwkd7mxXqVfCFg3+nLn79R4y2mWXDbA1BwXG0nwMiJId4naz1IDmII2ZY
-   abYsts2gkFKuFcyzr9e0WUuQlTCu03VtHrbR4bPApHorrvSLVhSRUIEhy
-   AbZjW2u+N+qkOt7tv2Izbn1KYzEnLk8f0sbt0PQbzrZJFVDowDMwJ/XLY
-   JFrsRfg26De0tiL111Gnj4Ryt5V/2ZSF/4jcXh6f5ArCoQx3mLwAYGNTU
-   w==;
-X-CSE-ConnectionGUID: vQc9JiIESqul+2/AZhhWMA==
-X-CSE-MsgGUID: Tf6U1KSNTWa9F9peFk4G3A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4924356"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4924356"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 07:16:51 -0800
-X-CSE-ConnectionGUID: hzDyYv0mSf2UVhNfP1KMng==
-X-CSE-MsgGUID: jGyTf23CReC0DfzjTaSdvQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13048305"
-Received: from jjgreens-desk24.amr.corp.intel.com (HELO [10.125.111.28]) ([10.125.111.28])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 07:16:49 -0800
-Message-ID: <f38d7a0c-0d74-47c8-bdd3-cf5d86030f2e@intel.com>
-Date: Tue, 1 Dec 2026 07:16:48 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JbLCfqbK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1A51F0089F;
+	Wed,  2 Dec 2026 02:34:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796178895;
+	bh=16VpngLhEsz69ovQowqdSn4pRunRiERgwCWLqNgtzhM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JbLCfqbK6sZ1QAJG3NO5HAYq6cgwXZIhG9ptoKD4kXLZKWUWB/nX2DhNe2PcTZh5e
+	 QT/qhvk2LTUei0KksSM3clAhHZGU+iUIaNR7/ngoBGEI7FV4ELhC2j6AmpMKDJKOEo
+	 NUXLbTxmfINQLPQG+p7rpgCMVIiW6UvJpamza7uUccGd/9aaTNsGHt802WRcV+k7Z2
+	 mb+AgkAeXcRsSE5WhumYYg2bHNNaAHbArcSfqgcfiN+sQ/4Tmk3yXOmjUFmAsMiggK
+	 f1gNnh30N2CTUGntlZQikQfaUntMNZmKV2su2IVSeKCURMmM99g5cC1IBgb7SOvBhU
+	 YrJSJn2BMxTVg==
+Message-ID: <sashiko-outbox-244703@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v2 43/43] arm64: Enable boot-time page size
+ selection
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Eric Curtin" <ericcurtin17@gmail.com>
+Cc: "Ryan Roberts" <ryan.roberts@arm.com>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, "Marc Zyngier" <maz@kernel.org>, "Oliver
+ Upton" <oupton@kernel.org>, "Fuad Tabba" <fuad.tabba@linux.dev>, "Joey
+ Gouly" <joey.gouly@arm.com>, "Steffen Eiden" <seiden@linux.ibm.com>, "Suzuki
+ K Poulose" <suzuki.poulose@arm.com>, "Zenghui Yu" <yuzenghui@huawei.com>, "Muchun
+ Song" <muchun.song@linux.dev>, "Mike Rapoport" <rppt@kernel.org>, "David
+ Hildenbrand" <david@kernel.org>, "Ard Biesheuvel" <ardb@kernel.org>, "Ilias
+ Apalodimas" <ilias.apalodimas@linaro.org>, kvmarm@lists.linux.dev, linux-mm@kvack.org, linux-efi@vger.kernel.org
+In-Reply-To: <20261201015240.1017259-44-ericcurtin17@gmail.com>
+References: <20261201015240.1017259-1-ericcurtin17@gmail.com>
+ <20261201015240.1017259-44-ericcurtin17@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 02:34:54 +0000
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -72,78 +69,113 @@ List-Subscribe: <mailto:linux-efi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] Documentation: kernel-parameters: memmap= and mem= in
- confidential guests
-To: Mike Rapoport <rppt@kernel.org>, Pankaj Gupta <pankaj.gupta@amd.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, rdunlap@infradead.org,
- linux-doc@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
- Dapeng Mi <dapeng1.mi@linux.intel.com>, Marco Elver <elver@google.com>,
- "H . Peter Anvin" <hpa@zytor.com>, Tom Lendacky <thomas.lendacky@amd.com>,
- Ard Biesheuvel <ardb@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, linux-efi@vger.kernel.org,
- Pankaj.gupta.linux@gmail.com, Ethan Nelson-Moore <enelsonmoore@gmail.com>,
- Karl Mehltretter <kmehltretter@gmail.com>
-References: <20261125120301.223907-1-pankaj.gupta@amd.com>
- <aw6cebqic5fw57Uv@kernel.org>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <aw6cebqic5fw57Uv@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
 
-On 12/1/26 02:07, Mike Rapoport wrote:
->> +			[X86] Not supported in confidential guests (SEV-SNP,
->> +			TDX) that use unaccepted memory. The unaccepted memory
-> Pardon my ignorance, are there confidential guests that don't use
-> unaccepted memory?
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] arm64: Kconfig ARM64_BOOT_TIME_PAGE_SIZE defaults VA space
+  choice to 42-bit
+- [High] arm64: non-constant PAGE_SHIFT and PAGE_SIZE break build in
+  core MM/net headers
+- [Medium] arm64: Kconfig ARCH_MMAP_RND_BITS checks ARM64_64K_PAGES not
+  PAGE_SIZE_64KB
+- [Low] arm64: mm: missing linux/export.h include in
+  arch/arm64/mm/pgtable-geometry.c
+--
 
-It's a policy decision, at least on TDX.
+commit fdde9968b708f81560ecc9e1237491977b2dbeed
+Author: Ryan Roberts <ryan.roberts@arm.com>
+
+arm64: Enable boot-time page size selection
+
+This commit introduces CONFIG_ARM64_BOOT_TIME_PAGE_SIZE to allow choosing t=
+he
+4K, 16K or 64K translation granule at boot via the arm64.pagesize=3D command
+line option, resolving page and page-table geometry macros through runtime
+ptg_* variables initialized in early_map_kernel().
+
+[Severity: Medium]
+In arch/arm64/Kconfig, around line 319 in config ARCH_MMAP_RND_BITS, should
+the 24-bit default check PAGE_SIZE_64KB instead of ARM64_64K_PAGES, matching
+ARCH_MMAP_RND_BITS_MAX and ARCH_MMAP_RND_COMPAT_BITS_MIN?
+
+When ARM64_BOOT_TIME_PAGE_SIZE=3Dy, both ARM64_64K_PAGES and ARM64_16K_PAGES
+are n, so ARCH_MMAP_RND_BITS falls through to 28 instead of the 64K-page
+default of 24.  When booted with 64K pages (PAGE_SHIFT =3D 16), arch_mmap_r=
+nd()
+in mm/util.c shifts a 28-bit random value by 16 bits, randomizing user mmap
+bases across 16 TiB (2^44 bytes, one bit below ARCH_MMAP_RND_BITS_MAX =3D 2=
+9)
+instead of 1 TiB.
+
+[Severity: High]
+In arch/arm64/Kconfig, around lines 1608 and 1661-1674, does enabling
+ARM64_BOOT_TIME_PAGE_SIZE cause the "Virtual address space size" choice blo=
+ck
+to default to ARM64_VA_BITS_42 instead of ARM64_VA_BITS_48?
+
+ARM64_BOOT_TIME_PAGE_SIZE selects HAVE_PAGE_SIZE_64KB (enabling
+PAGE_SIZE_64KB=3Dy) and disables the choice's default symbol ARM64_VA_BITS_=
+52.
+Because ARM64_VA_BITS_42 depends on PAGE_SIZE_64KB and precedes
+ARM64_VA_BITS_48 in the choice block, Kconfig falls back to the first visib=
+le
+entry and selects 42-bit VA by default, even though only 48-bit VA is
+supported:
+
+- With 42-bit VA and 64K pages, ARCH_MMAP_RND_BITS_MAX defaults to 27, so
+  arch_mmap_rnd() can shift 27 + 16 =3D 43 bits, exceeding the 42-bit user =
+VA
+  space.
+- With 42-bit VA and 4K pages (ptg_pgtable_levels =3D 4, PGDIR_SHIFT =3D 39=
+), if
+  KASLR places the kernel image in the top 512 GiB of the 2 TiB kernel VA
+  range so it shares a PGD entry with the fixmap, early_fixmap_init_pud() in
+  arch/arm64/mm/fixmap.c hits BUG_ON(PAGE_SIZE !=3D SZ_16K).
+- With 42-bit VA and 64K pages (ptg_pgtable_levels =3D 2, where ptg_init() =
+sets
+  PUD_SHIFT =3D PMD_SHIFT =3D PGDIR_SHIFT =3D 29 while __PAGETABLE_PMD_FOLD=
+ED is
+  not defined because CONFIG_PGTABLE_LEVELS is 4), __flush_hugetlb_tlb_rang=
+e()
+  in arch/arm64/include/asm/hugetlb.h matches stride =3D=3D PUD_SIZE and pa=
+sses
+  TTL level 1 instead of level 2 for PMD hugepages, and huge_pte_offset() in
+  arch/arm64/mm/hugetlbpage.c computes pgd_offset(mm, addr) before masking
+  addr &=3D CONT_PMD_MASK while pmd_offset() folds to the PGD entry without
+  using the masked address.
+
+Making ARM64_VA_BITS_42 depend on ARM64_64K_PAGES (or !ARM64_BOOT_TIME_PAGE=
+_SIZE)
+would keep 48-bit VA as the only selectable option.
+
+[Severity: High]
+In arch/arm64/include/asm/pgtable-geometry.h, around line 26, does replacing
+ptg_page_shift with an extern int variable break compilation in core code
+when CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=3Dy?
+
+With PAGE_SHIFT defined as ptg_page_shift and PAGE_SIZE as
+(_AC(1, UL) << PAGE_SHIFT), building with CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=
+=3Dy
+fails in two ways:
+
+- Preprocessor directives that test PAGE_SHIFT or PAGE_SIZE, such as
+  include/linux/mmzone.h:2002 (#if (MAX_PAGE_ORDER + PAGE_SHIFT) > SECTION_=
+SIZE_BITS),
+  include/linux/netlink.h:272 (#if PAGE_SIZE < 8192UL),
+  include/net/page_pool/types.h:56 (#if PAGE_SIZE >=3D SZ_64K), and
+  mm/memcontrol.c:2118 (#if PAGE_SHIFT > 16), evaluate ptg_page_shift in #if
+  and fail under arch/arm64/Makefile's -Werror=3Dundef.
+- File-scope and struct array declarations sized by PAGE_SIZE, such as
+  union swap_header in include/linux/swap.h:121, str_dup in
+  mm/huge_memory.c:1172, and kasan_early_shadow_page in
+  include/linux/kasan.h:53, fail to compile because PAGE_SIZE is no longer a
+  compile-time constant.
+
+[Severity: Low]
+In arch/arm64/mm/pgtable-geometry.c, lines 6-32 use EXPORT_SYMBOL() without
+including <linux/export.h>, which triggers a warning from scripts/misc-check
+at W=3D2.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201015240.1017=
+259-1-ericcurtin17@gmail.com?part=3D43
