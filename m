@@ -1,66 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305239;
-	b=xv5ZGZEgBYnwXZXTtr5Z4QGc0GKXCJQRiySQO56udgGLNJh8QzwnO+WsalG46HDY32IV
-	 EG7XcK1TfUiWMyP2dKmohSZZtx/RAGtHCc+Mje5TuuBTAVptB8VEACMqED0vqm0PPnMW9
-	 TuBvaL+Wcd257l3v0FFMMdPJmd8PzIxdGvExM+bkRax+C0QRbf0W+SPwdimA/att2Le4m
-	 APFbM40+jYB/DxBcnpw4zV4RmKbWwCagR4XfkNzxpuCdZpdc4jp7MzTVRFFVxq+61WOzW
-	 tD/FecZApnSngX0g+7Q7QMgrAaIIuAMaDe//OoMASPbJ+jfskFm2QIeRvLuYwME+q5g==
+	t=1796305701;
+	b=dfM0bsQalXtGNJ9o1t59ES/e7oYvCYVhrZe0KRpyZZil/272btZjn3wby+5pJsgzSaF4
+	 Bz4vplQihJmHNLzNCGRUEW+V8TW2ko9xTBphKEiWX8VLVrsW4Y5DIIMKFFzxyTNIx+dO/
+	 naVXoVXYWNk3bu1LDHYSXarB48J5Dp9ZBihgulWlD6Firz885J1RIy1TJcXzZcoRdPCa8
+	 SljqS48jc80ixoyfmq07jCd1GlyV9QZRvu8ipDJbS9/LKxnlxAYdF6XCZe6DKrTiI/IWb
+	 m1jNbULOL7xRb5lsSDRlsqix0UzZYwxs6UTjiOJvEjLdDKYfzGnOXGdGQNtVADVIckw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305239;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=n0y6V1MmnVusAFACdstj5d+CgJEpAIAtlI3N9KG+zUc=;
-	b=O5waKnlFROnfmynvHMhwnYxAXKJQH5A7m9uy/s4jQqmcdkquUmPGU8NyfYAIN7FL2R/m
-	 aGztZEIZW2Z8KC12UVkGFh16q/TsRa1flDAaAW7Kfn3q4du6EsHuCpKE2YXePlpnU7zfD
-	 96Nloc8CGKzOEHjOePx7w6cHidfbqHBR9Ibd5GVr+2qr4lOj/zwyEQ1Y4+kooOzM/1uvS
-	 AB4ZOxRyywx7/FauSu+AFDq6MYTYUBzulxGSH+lXqaODaEIAofDYggH+dtvA5BUg49g9D
-	 Uo8MrRmCvRkX0ln/W2k3wuVtSLpgwwRRAvQ9RxHDHMlYZN4buzfJ3mlqs0Vhaozoyjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305701;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=GpaL7+12ugERvoWGwa5ARTdEkShbjSXxp5Kprjc0SsU=;
+	b=UnahTmydMLa1Xgb+cKfOKTXaN2jvXRwq12eJShsHMfECwb2FtTL8MujQoyccpT5/wWp7
+	 4eRyWXYFg0gYCKV2nyFwW0DuCakNRnoO7/W/gsMN9OXo8i/vhX10b4NeuAV08/sjVZQJ8
+	 Kc6FXywpjhQSyi8C2RN8+alz1xudqNQrrJ40OiEl9IKIw469m20RqQD4LgB9MA7n88DLi
+	 l2HpIfiEUMxyJrgV/nnev/YRpvcSt4tqxHb53724uLAA8wSnMzyOPGBlgpRdQZj9aEs0n
+	 RagVO9tAXZDIMWlq2Id9qRM3jFirzM59a1AA8nQIFkOzotZZA8N1IHQkY6DlgSjIvbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjE23RSd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUM3lPZO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD68606A32D;
-	Thu,  3 Dec 2026 13:40:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 660AC606A322;
+	Thu,  3 Dec 2026 13:48:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WjE23RSd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E54F81F0089A;
-	Thu,  3 Dec 2026 13:40:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUM3lPZO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35471F00896;
+	Thu,  3 Dec 2026 13:48:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305239;
-	bh=n0y6V1MmnVusAFACdstj5d+CgJEpAIAtlI3N9KG+zUc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WjE23RSdun1I/d1W9l1jz9yWrzMvRCfGAt73Ym4HIieeGkAKpafHq7J4PTeWu2JCV
-	 Cx4+fpIieK3dQKTDSJWZEEQT4vqF11BBMsNuWxQ5OWbZ3KiLZX9hO8K1JptXrqaBKI
-	 k8mNy9vUhPv38nXHljU5gHgQqWCgPGhI22l/ma1Vq+UG3HExQizvcayXD6A2MtwHCS
-	 Vc/vr+zWj846wg/WejcsltTvAKG1jWeA8vmqZm/AWjmhGfXQ6VKZXI2N5j6wyqOPLt
-	 s9KtK5INN7fheoKD1UA+dqS4jvUF0w7kXX/w49t5E2mwFOj0Mc9qfFhTrz6Nj7Pirw
-	 JDJkI3M0IFKDA==
-Date: Thu, 3 Dec 2026 15:40:28 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Pankaj Gupta <pankaj.gupta@amd.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, rdunlap@infradead.org,
-	linux-doc@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Ard Biesheuvel <ardb@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
-	linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
-	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
-	Karl Mehltretter <kmehltretter@gmail.com>
-Subject: Re: [PATCH v2] Documentation: kernel-parameters: memmap= and mem= in
- confidential guests
-Message-ID: <axFxTGjnrzmpWVLx@kernel.org>
-References: <20261203113547.250526-1-pankaj.gupta@amd.com>
+	s=k20260515; t=1796305701;
+	bh=GpaL7+12ugERvoWGwa5ARTdEkShbjSXxp5Kprjc0SsU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=nUM3lPZOhcw8Pv3/388Ojn20wbzOH6GOi5ZMBKbs7/lkxfx4LEpBQyM3dTUfPFb6K
+	 dwPLFIDH/Cx6sp7qgFH6HNdTj1ZDKkmHu2LKLMpr69XpfzOZ/iuunvnMOdzRSBPngC
+	 Qbjh6623FvLh2avrL03qG8GQH8yYCAAholY7VyAb7CasGQAUFxesJSVlw8cwzLVoKb
+	 EQRp60hLCcJ9XksFhWjPUMVb5ep4dDrmsgStUvhrTOo0/0QjcthYKMMCsrSPSXDR3N
+	 KuOtQE8ObotWP0ZcdChlBV1Mbq4N9fl4cBIag3F/nSWHN5lC2781XqLZSKs/OW6ZoP
+	 A647L4Hdl5WpA==
+From: Sasha Levin <sashal@kernel.org>
+To: Greg KH <gregkh@linuxfoundation.org>,
+	linux-efi@vger.kernel.org,
+	stable@vger.kernel.org,
+	x86@kernel.org,
+	regressions@lists.linux.dev,
+	rafael@kernel.org,
+	linux-acpi@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	V SS KARTHIK <vsskartheek@gmail.com>
+Subject: Re: [REGRESSION] linux 7.3.6 adds +8.03s stall before start_kernel() / first printk on MSI Modern 15 H AI C1MG (worked in 7.3.5)
+Date: Thu,  3 Dec 2026 08:47:49 -0500
+Message-ID: <2026-12-03-1-daily-reply-0021@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
+References: <CAGyO31s6PVLZsAKZZVnAGEO43bYY9T6phmVizAz3_t3uiwK6fw@mail.gmail.com>
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -70,71 +64,25 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203113547.250526-1-pankaj.gupta@amd.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 05:35:47AM -0600, Pankaj Gupta wrote:
-> In a confidential guest (SEV-SNP, TDX) the EFI stub builds the unaccepted
-> memory bitmap before the command line is parsed. memmap= and mem= edit
-> the E820 table only afterwards, so the two no longer match.
-> 
-> accept_memory() accepts whole units (2 MiB on x86). On SEV-SNP this can
-> touch a memmap= hole, which is not mapped, and crashes the guest early
-> in boot. TDX accepts by physical address and does not fault.
-> 
-> Making the bitmap follow these options is not feasible in the current
-> design, as a unit cannot be half accepted. So document that these
-> options are best effort.
-> 
-> Link: https://lore.kernel.org/all/96be8f5a-8f65-48ff-8263-1d5d5f706354@intel.com/
-> Suggested-by: Ard Biesheuvel <ardb@kernel.org>
-> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
-> ---
->     v2: 
->      - Document mem= and memmap= as best effort, as suggested by Ard,
->        instead of describing the unaccepted memory bitmap.
->     v1: https://lore.kernel.org/all/20261125120301.223907-1-pankaj.gupta@amd.com/
-> 
->  Documentation/admin-guide/kernel-parameters.txt | 8 ++++++++
->  1 file changed, 8 insertions(+)
-> 
-> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-> index dce9b8f3ae98..9636e662fed1 100644
-> --- a/Documentation/admin-guide/kernel-parameters.txt
-> +++ b/Documentation/admin-guide/kernel-parameters.txt
-> @@ -3930,6 +3930,10 @@ Kernel parameters
->  			in above case 3, memory may need be hot added after boot
->  			if system memory of hypervisor is not sufficient.
->  
-> +			This option is best effort and may break the mutual
-> +			consistency of the various memory descriptions provided
-> +			by the platform firmware.
-> +
+> The full dmesg report is attached below.
 
-I'd move it out of x86 part to [KNL,BOOT,EARLY].
+The 8 seconds are here:
 
->  	mem=nn[KMG]@ss[KMG]
->  			[ARM,MIPS,EARLY] - override the memory layout
->  			reported by firmware.
-> @@ -3971,6 +3975,10 @@ Kernel parameters
->  			Example:
->  				memmap=100M@2G,100M#3G,1G!1024G
->  
-> +			This option is best effort and may break the mutual
-> +			consistency of the various memory descriptions provided
-> +			by the platform firmware.
-> +
+> [    0.347130] acpi PNP0A08:00: OS native features: SHPCHotplug+ PCIeHotplug+ PME+ AER- DPC+ LTR+
+> [    8.352457] pci 0000:00:00.0: [8086:7d01] type 00 class 0x060000 conventional PCI endpoint
 
-And here I'd mention that other memmap= variants are treated the same.
+That is acpi_dev_power_up_children_with_adr() calling
+acpi_bus_init_power(), the path that 2f4ddf2bd1ba ("ACPI: scan: Stop
+calling acpi_bus_init_power() early") changed and that b91ad39f29ce
+("ACPI: PM: Avoid initializing power management for absent devices")
+fixes. This dmesg is from a plain 7.3.6, without that fix.
 
->  	memmap=nn[KMG]#ss[KMG]
->  			[KNL,ACPI,EARLY] Mark specific memory as ACPI data.
->  			Region of memory to be marked is from ss to ss+nn.
-> -- 
-> 2.34.1
-> 
+That fix isn't in 7.3.7; it is queued for the next 7.3.y release.
+Could you test 7.3.6 or 7.3.7 with it applied (or the next 7.3.y -rc)
+and report back?
 
 -- 
-Sincerely yours,
-Mike.
+Thanks,
+Sasha
