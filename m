@@ -1,59 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313742;
-	b=1l1oGytoqHVievAyF8NryxVDvi2Ore0nvm/ch8sPSLITmZpOAjqCjYQnqX+NCL+43lPa
-	 15tjy1k8s8aopmB2CSCcbcw6blyyue0KQxYDf1M+yp2zVR0NIMbT6pXKATBDEsrloMgZE
-	 e1OYoWm4FrCteo/GBRSWZYtzdpxet9idq/kNz/UQV8c6cgJbl53FxStJXvbntxmWTgt4M
-	 6GtQaZP4e8aeMd+4iqLfZ5TtpcgM4XG5AJKzpIRg2W2UP0VqCCtG1sBPjtg1RU3HBwlF0
-	 e/eaEcBgOKKhCvynA9q/U3k59rWaqPYcd2UsV3L66ckNgtDM68CpOZytfsaZnyWtPkw==
+	t=1796314523;
+	b=TVZd6BLW510ugRlBq3NS8cq5yF5J1mVn6HgfXsAq8hxVrWqaO3ybc4DVFf5mbjXG4toV
+	 puva8+yaZsvPvkel7hlrxpQDhk8BHGsHd/gLwJiWEZMMIiC0kSuu3331CI18w8u8qAsgr
+	 lFBYKZi+1J/YhVTLiEnDVdyWP8higqVoBy04O+TkQOlCJF9PvaKieE43WM/AyZlZFrIU0
+	 xiGUDNkOMA/UbxKQ7z8IuPqhW9NIdnyNJZ+YdgpeYf9x7W/hGkQ9Svx6LjozQywdF3fCu
+	 LMUaq2R0c6nO+ikbhe0Yh+kAoNKFdz5N/Be8ZXUdkoRWuEej8uGzHmoKltsz87JS/Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313742;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=UXg+m9L66Wnp1+UPcF8Fq/vUXokvV6oNQG94h8AQhPM=;
-	b=egPfjKLV8n+Gn66DcWDkwLH7UYIn20nFOJPp60Gp9mgob/tF8GCuFs1fcJxMKJwD6vwb
-	 ZP/tfp8HPibUomQDVZF3nZZOz/huJwXWqenJAN4DWiRdP5C+HTPW3w+Iu2DBStrI/Sjva
-	 /c2t/8tQYBD/8q6za3gJ/F785kZDBVGqnE/njvVz/C+pDdPNn3V3xMBIOBEspjPuvTnjS
-	 6AXGfMX+vQFsZXdBOIJe6Y7YsD4NwkTB6so4hE/vSdrLL8jpeUOSlUyvBb/7rkOc2ryp7
-	 vfbWx9h4+tqKNGQ/wOdQhuS6EY+wFbRo0wWHSLtaO7ES2TYbh54HoiPQLyXOIbQy5Dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314523;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=5slSw25mhvdeZWEPk06jMDaYXPPeRTIzF3FHrBFznU4=;
+	b=SxD/Y98ijeryERmao5X8xoURIyNpPhe0IstRIrZqsschA7KatINOsGTpMMzRuOp4NCo1
+	 aAkwz7TBFdjUPaAG2Ip4GnJHITaIgPd6xDDJ6JEwNetEEIzOPfx9if6qAMaR6d6vCwy6v
+	 tB2Qkr6bmu5he7RYsMBr7YjQGSR2wkT4Tj1nvsw1xRRieG7gVAJdVFDDKuhB3hch6v3Hn
+	 Fkht+5G4rjVkni0tfjRhQquveDi3ZcF2Z1kxNSezm1FIjXLuwyYKSItvNGEk8ZHJpwzjs
+	 +DuSMvN/mChusUFA9sjEiM4Kyh+0rLqiMPXisLPO4SiLvBNWUCsRYhVkN780jYZddCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMw23kgC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQWhuKny;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75CAC606A32D
-	for <linux-efi@vger.kernel.org>; Thu,  3 Dec 2026 16:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E94606A336
+	for <linux-efi@vger.kernel.org>; Thu,  3 Dec 2026 16:15:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMw23kgC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A0161F000C1;
-	Thu,  3 Dec 2026 16:02:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQWhuKny
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2E1A1F00893;
+	Thu,  3 Dec 2026 16:15:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796313742;
-	bh=UXg+m9L66Wnp1+UPcF8Fq/vUXokvV6oNQG94h8AQhPM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QMw23kgCcDIZVIxXYZh8dtxE20ktVArrgZ5bE6KC0sc5fp+7dyCsbdvYCwOoCiQ60
-	 Tdjv3PENcAfwTjJW/sIaqcxW7Ox68iHjXqg0x6AlwzFpBw5tjikQqVe3+u++MGwRp0
-	 8VtgM7gYveL5XKTi3P2UEZKi69je2pDa7wEBnzzMykEoGXJ5djtwW/xBeLey6C9gs9
-	 ici5QStAz9ylgLtHFaTg0O2K1fvF7OwE73qchfUxeN/DE0SNru5OlmvIghgya4I2sH
-	 +R2b2TljCZiwPw1vE5Qh8fwIEpK+ENPFVbpQmiZERYuATjPdsQInkeJ5qx0tLbf+PD
-	 LvWLlyva1EOiA==
-Message-ID: <sashiko-outbox-248168@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] x86/efi: Map firmware runtime regions before boot
- services regions
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alvaro Parker" <alparkerdf@gmail.com>, "Ard Biesheuvel" <ardb@kernel.org>, "Ilias
- Apalodimas" <ilias.apalodimas@linaro.org>, "Thomas Gleixner" <tglx@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>, "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org, "H.
- Peter Anvin" <hpa@zytor.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>, "Chun-Yi Lee" <jlee@suse.com>, linux-efi@vger.kernel.org
-In-Reply-To: <20261203153018.26852-1-alparkerdf@gmail.com>
-References: <20261203153018.26852-1-alparkerdf@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 16:02:21 +0000
+	s=k20260515; t=1796314523;
+	bh=5slSw25mhvdeZWEPk06jMDaYXPPeRTIzF3FHrBFznU4=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=aQWhuKnyiq6Uiqbynz2eyhfI+OatBQTNLKIo7AfjvFWms+49l1FCkf328k++CP7QQ
+	 tDcSX7qdI7penvZ2gRbiF0+RBsHxQ7thtu3ota4nIAUCe9JnInFs8NOxp+f2p+kvd8
+	 N9irncoReiUWfAuzgn4W0elau7Y7pTUZ+ySPV9UlyIBNSd9w2oGzvUGYJAUuDYPYae
+	 GcFzZSsVcrDAlrYvxCMQ81siQ4g/6AB3PXe27ffUX/lboSq/T7hiz7HgBqazrASLtj
+	 B8UHWXQ6xXrkj42yDGM4BdNa+fMnkXBIpECfLFA2YdCFo324sUo4GeAyAjFJhYtEZE
+	 1KG5Iw63tbbtg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 355EF198003A;
+	Thu,  3 Dec 2026 11:15:20 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 11:15:20 -0500
+X-ME-Sender: <xms:lJURaxGPD-62RBiwUuvehRoksHt5HrMSDbLtQuXkBAvSpqxUCe2y_g>
+    <xme:lJURaxIEZNSR2SAUQoAThVjpV2KOIRsHcrOWNz2OcXgFMG7ooNnix0Tp1j0UTzbJI
+    2XRdlXRlxbHT6y2QbpQzRyf05tIYENPi6IwHIRsMWbuyOdxGZWPhhyx>
+X-ME-Proxy-Cause: dmFkZTFG6foWzo6yftxjdr265sX7MnV7kNxbgfEcq57JkbfF7sXvNHT21Y5jInMb92KhQh
+    qZuEmoeMHUHqNw/RtNT5GQfpJccjiYcBNxmzhgbAxxSLJQuJUvpLYg9O3Z6Os/dPz89OCF
+    poSywk8NMDk4pVSt7Nt5XALGZMuuvr74lzaw/uL2wcXYLg174gOG26E5W/BRNtjNmzRuu0
+    //vQPM2HIM8mwETDY4pcFO65KZQ/H3cJCIYmbEdkZTFXN8SKebX2WAAByboFixIxlPcyjd
+    gh4KXwhGXX+ZGNLz8pDMT9nXiIw4cItDj8SH7zg14L2kAXxB7fldvWpSB3XrAZF2JZmXCg
+    JKB/cQCs0zr9n3Zgj6JiqfVCWll7H4dsxsWmjwhZItauel9DeslDmxHRktcmQsgWkbsdPM
+    QbCpT1lpGGl05fCNJ7Wm2iUFqplnQCsNZz8RUf55pC4rWch1tT2qgOQUsPRhDRzLokkqCk
+    //kY4vABGiMzh1rIdG5Bel1/zozlNeO+JfwzFCEHzvuyEy6UMIO/Qnha6atd4dpNcGVbMs
+    xj1/eswQ+pwz0nr8wc8b7exqQKnikin/tmsTG/3N8UmfFGKvIWnXG40kBEqGGbwyEJqwsq
+    UH5D80tWAoWSEoTMRTsV7HLLBguVk1g4+H08Gp9Td+Gqx3E15VbWcnRltbig
+X-ME-Proxy: <xmx:mJURa_XmhAviwRolSVl5CwTlOu5ycVrYXn1XP_QhTlHkJxtv1nptPw>
+    <xmx:mJURawpqYQgnowDciiXvEXUuCPVS9lazOvC0w1KJ9iH917PNCzNOww>
+    <xmx:mJURa0d_Y4gi2KADr3BqyeNAjSgtzVxWXvjwWx9CYRZSJyKqozRyMQ>
+    <xmx:mJURa2F6DX9IwgJpvYJEev1t0n88RqMrchj2TANg15x7OsDwl_bSHw>
+    <xmx:mJURay1I9Ho5RHzP0nVlds4-oTyMUSHd0j3v4qIOsJGumA7uFo_NLnDl>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 31435F80096; Thu,  3 Dec 2026 11:15:16 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -62,76 +76,58 @@ List-Subscribe: <mailto:linux-efi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-ThreadId: Aiv10jouAmtc
+Date: Thu, 03 Dec 2026 17:14:55 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Dave Hansen" <dave.hansen@intel.com>,
+ "Pankaj Gupta" <pankaj.gupta@amd.com>, "Thomas Gleixner" <tglx@kernel.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Cc: "Arnd Bergmann" <arnd@arndb.de>, "Dapeng Mi" <dapeng1.mi@linux.intel.com>,
+ "Marco Elver" <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
+ "Tom Lendacky" <thomas.lendacky@amd.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ linux-kernel@vger.kernel.org, "Mike Rapoport" <rppt@kernel.org>,
+ linux-mm@kvack.org, linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
+ "Ethan Nelson-Moore" <enelsonmoore@gmail.com>,
+ "Karl Mehltretter" <kmehltretter@gmail.com>
+Message-Id: <fbce8196-0017-41f6-bd3b-c21a7bd19339@app.fastmail.com>
+In-Reply-To: <6d2eb0f7-a071-424f-84ea-f6a0429270b3@intel.com>
+References: <20261203113547.250526-1-pankaj.gupta@amd.com>
+ <6d2eb0f7-a071-424f-84ea-f6a0429270b3@intel.com>
+Subject: Re: [PATCH v2] Documentation: kernel-parameters: memmap= and mem= in
+ confidential guests
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] x86/efi: RESTORE_MAGIC not bumped after EFI VA layout change
---
 
-commit 03f226dbe02bf71f5724925527936ff61337bf15
-Author: Alvaro Parker <alparkerdf@gmail.com>
 
-x86/efi: Map firmware runtime regions before boot services regions
+On Thu, 3 Dec 2026, at 16:20, Dave Hansen wrote:
+> On 12/3/26 03:35, Pankaj Gupta wrote:
+>> +			This option is best effort and may break the mutual
+>> +			consistency of the various memory descriptions provided
+>> +			by the platform firmware.
+>
+> I'm not sure folks are going to know what "mutual consistency" means.
+> *I'm* not sure what it means.
+>
 
-This commit splits efi_map_regions() into two passes so firmware runtime
-regions are mapped before boot services regions, preventing boot services
-layout changes from shifting runtime virtual addresses across boots.
+I could explain what I meant by this but I suppose that is not your point.
 
-> diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
-> index f569d9a7c5ab6..31af1b0876d41 100644
-> --- a/arch/x86/platform/efi/efi.c
-> +++ b/arch/x86/platform/efi/efi.c
+> Why don't we just say it can and will break things and stop there? If
+> folks want to know more details, they have git blame and the changelog.
 
-[ ... ]
+I'd prefer to refer at least in some way to the fact that it may not be
+possible to reconcile these with descriptions coming from the boot
+environment. But I suppose even mem= and memmap= themselves could be
+contradictory.
 
-> @@ -713,31 +728,56 @@ static void * __init efi_map_regions(int *count, in=
-t *pg_shift)
+I'm fine with reducing this statement to "this may break stuff when
+used incorrectly"
 
-[ ... ]
 
-> +	for (pass =3D 0; pass < 2; pass++) {
-> +		p =3D NULL;
-> +		while ((p =3D efi_map_next_entry(p))) {
-> +			md =3D p;
-> =20
-> -		if (!should_map_region(md))
-> -			continue;
-> +			if (!should_map_region(md))
-> +				continue;
-> =20
-> -		efi_map_region(md);
-> +			if (efi_is_firmware_runtime_region(md) !=3D (pass =3D=3D 0))
-> +				continue;
-> =20
-> -		if (left < desc_size) {
-> -			new_memmap =3D realloc_pages(new_memmap, *pg_shift);
-> -			if (!new_memmap)
-> -				return NULL;
-> +			efi_map_region(md);
 
-[Severity: High]
-Should RESTORE_MAGIC in arch/x86/power/hibernate.c be bumped for
-CONFIG_X86_64 here?
-
-On x86, CONFIG_ARCH_HIBERNATION_HEADER is always enabled with
-CONFIG_HIBERNATION, so check_image_kernel() skips utsname matching and
-only runs arch_hibernation_header_restore(), which checks RESTORE_MAGIC
-and the e820_table_firmware checksum.
-
-Because this two-pass mapping changes top-down EFI runtime virtual
-addresses, an image resumed across a kernel upgrade or downgrade spanning
-this commit is still accepted.  The boot kernel relocates firmware with
-its own layout, while the resumed kernel keeps its old efi_mm.pgd.
-
-On the first EFI runtime call after resume, direct calls such as
-virt_efi_reset_system() bypass efi_crash_gracefully_on_page_fault() and
-oops, while relocated addresses that overlap another mapped region can
-execute or corrupt wrong memory at ring 0.
-
-Bumping RESTORE_MAGIC for CONFIG_X86_64, as done in 29671cabfc09
-("x86/hibernate: Ignore page-zero RAM in E820 checksum"), ensures
-incompatible cross-version images are refused cleanly at restore time.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203153018.2685=
-2-1-alparkerdf@gmail.com?part=3D1
