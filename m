@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402472;
-	b=Z/7I4J+/MpdDitIrFJHfdWcoRD+Mfq0ZpqJ0XI7d2L6URwZ/ssfh2nwKlzvko8ISBwqx
-	 QISXnnmf24CdNClyLlzuTmrT1ro5wokESHLUSdYuf2RPfJ0heUuYdTj5ciFu2MP7PivI+
-	 ROmeBOy9YBhfWtLoTy19ZlUyPYy4P43PPoNdsFcKMyrsi69/CVSIex5KC/OG0f5H0lAB4
-	 /jJhBIx28MbeHN6R8z/z8Za7gn50sdZaCJfaX94A1Dz9SO6tNNmjI9ZbKSROc+Zb5ZYZU
-	 EpjsSTLQ0J3Hwb6ZSPZrmaZq3L2Z7gIFm1QOnabko/ODuI6lHueM4IAu5WYkhEcpF/g==
+	t=1796404265;
+	b=oDjYAMo3TN/eDdHMeAq5iZjSadbt7fucl3UhHb0icAgJJkAEcFdaAacDIaSh+XrgWkfp
+	 3Kg4FPQtQay0lX732hq0PrYhi1dfIUUFlqKCglVDZcti8J696i02s0zU1+zUdTyYGof3M
+	 Hsp4vy5Lgw1upXToUgF6+UhiLWp1NuH8BZFk8Z/cKuW8gL0W3FL9pFS3MDUdw5d2ug2qm
+	 D6wXGVomjUMMdpvEwd0Ns3zxy2b5Vo6UmKfiWal7BHgADPaFmKVI3G3wzPXlgODWCUeYu
+	 eYAcW1UTfY9dh1VNNwGt7AHxeS+vzdBF9MBgklC1R6ZKtMiHHhv6LrGFaxtejM7HFkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402472;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404265;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ixrOY7KEqavIraFkolPPA3EmTtw6kCim0RnqfEQ4nTU=;
-	b=ppxPJvOdkCQPdUwUCKFEVM+8hIrrog1E825SBxc6NsEF+kvdh0RgY+W6j7byESyikYJs
-	 zfO/+xKupBJzSA0wX+jLCVSy/6lp3kFh5o2SqlIixHNmWK7H0gZzTbF47tWkgYKvB3gLU
-	 LofEizoFn/TG9OfdsVtUmXBfiSzUKB6R/e/iDkPva4bKMaJs5ZjomE+aK2A6bxS8qSNlg
-	 9QlqaSep766vHghb9pbErnx9CB+bby/TiJ+ZmJJW6E6/rUREm8nXlQF128dlJ2TUmjmTt
-	 4cH1hu6o6FGXD7tEajGiwPGFfv905WwDDpibhN3kuOXLQvlQQVJsSJ63Bfhb6gAZdug==
+	bh=1Vo7LWpbxMtaUq4EnWJj3LuFEZVGd+a8pG+S8eU0Z+w=;
+	b=kNlMJmFM+DmLUUSWLofwPv+fHOG44ytxZVfkdPShgxWSsWkjC/xk6PGDb0G3/oXrZSMX
+	 kMF+/yLYUe2oHPdiT7S32ezsomQjMrxRN/GG9XUu/DsQoS19TaeZaC8TP62cmd6BNoh8J
+	 js3UwwoBz0btLrAEVOVPahDJgAU/o7BFwW+/roLy/vT/sgiFeYLkZ5KtJZZY6lyoqtDOD
+	 H68+B32muKDs9Z83J4fk43hMA9i1rDrDSvAf/pBtG7Zo1WQWnqtNZzZs10/H+PoL+ELOU
+	 azmaxEE7sjRFEvi/C9MBkafr5Qdvh7HudQdpTJG1mqQ3Ne/Qtax9pHHiqLgBcE9cluw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVgkoavf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMttyHJH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F71A606A322
-	for <linux-efi@vger.kernel.org>; Fri,  4 Dec 2026 16:41:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9921606A681
+	for <linux-efi@vger.kernel.org>; Fri,  4 Dec 2026 17:11:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AVgkoavf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8AC1F0092C;
-	Fri,  4 Dec 2026 16:41:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMttyHJH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 794571F00A2C;
+	Fri,  4 Dec 2026 17:11:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796402472;
-	bh=ixrOY7KEqavIraFkolPPA3EmTtw6kCim0RnqfEQ4nTU=;
+	s=k20260515; t=1796404264;
+	bh=1Vo7LWpbxMtaUq4EnWJj3LuFEZVGd+a8pG+S8eU0Z+w=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AVgkoavfo2oqkAESrfM0eMybW+Gp5CcioWHOcFKmFyK8RmKBQWPjUP2iQtt8P2kYi
-	 9e66xxSal4r+iWhvQP/3ZIIBi4zNNGIXaQTdSe15/Ejq7H60SJpQ5JfVf3TZkq9x7F
-	 XaD3M2Yq5RtmjGS8wjwiXCs5xk+6+mbRDVMjCrOJxnB+TJrYtzJqi45SRG12MbRl9y
-	 r5Ppl04zCK+hZJMo4Q/GHSASlBkRpecqMGiX0Eu+/uAwbGFl24wbqkM8LsklYWj4l+
-	 Uzkl29+dd0xWszyf1CsNrWsm+iBeW5hnSYBt7qimIZGaxdpIvu62GC5YKuIWbXW0ZR
-	 0KXj+48X1eG0Q==
-Message-ID: <sashiko-outbox-250209@kernel.org>
+	b=DMttyHJH3J5zTmPrwnxbZKoRo1wUhoq1yCk0ySkr+A+utF+9V9iXaNqf3aI9mRKnU
+	 ld26ygtnewobvCu32EWoEwSmrmbReuMMEHj7lf9EA1Ml0n6Y074S07EI5v95FoNZjz
+	 IvryQ3fHaIWUZx5diVRveLm8UwPA3F6gUfM84YcXpQa5pcPHb8FQRC2CUag904YjXm
+	 OSwZWp7TiQAjKv58szjThtkLCn3Tqixr9QrFNkpp9ktLNPOIoCqqIaR1t3b3hgdzDO
+	 OVMJY7pW2RD+9tvhROl0i0LkzfnKWzHg1M6xldSSxPHiLshkxO2qt0Fuf9NJqfI3Iw
+	 9Ry/dsyo5Oj7g==
+Message-ID: <sashiko-outbox-250271@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] x86/sev: Check for SVSM GHCB event support in
- svsm_setup_ca()
+Subject: Re: [PATCH v2 3/3] x86/efistub: Don't bother enabling SEV in the
+ EFI stub
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ard Biesheuvel" <ardb+git@google.com>, linux-efi@vger.kernel.org
 Cc: "Ard Biesheuvel" <ardb@kernel.org>, "Borislav Petkov" <bp@alien8.de>, "Tom
  Lendacky" <thomas.lendacky@amd.com>, "Ashish Kalra" <Ashish.Kalra@amd.com>
-In-Reply-To: <20261204154842.414894-7-ardb+git@google.com>
+In-Reply-To: <20261204154842.414894-8-ardb+git@google.com>
 References: <20261204154842.414894-5-ardb+git@google.com>
- <20261204154842.414894-7-ardb+git@google.com>
+ <20261204154842.414894-8-ardb+git@google.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 16:41:11 +0000
+Date: Fri, 04 Dec 2026 17:11:04 +0000
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -64,57 +64,49 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] x86/sev: wrong termination reason in svsm_setup_ca() on protocol
-  failure
+- [High] x86/efistub: zero sme_me_mask breaks CR3 masking in
+  efi_5level_switch()
 --
 
-commit 639cfa984764f41b3b4fc2ff75b221d418a19a04
+commit 6ed7d1eff8de535daf26e44568a238a0ae556e41
 Author: Ard Biesheuvel <ardb@kernel.org>
 
-x86/sev: Check for SVSM GHCB event support in svsm_setup_ca()
+x86/efistub: Don't bother enabling SEV in the EFI stub
 
-This commit moves the GHCB_HV_FT_SNP_MULTI_VMPL hypervisor feature check
-from the decompressor's sev_enable() into the shared svsm_setup_ca()
-helper, and moves sev_es_negotiate_protocol() into the shared startup
-code so it can be called beforehand.
+This patch removes the sev_enable() call from efi_stub_entry() and its
+declarations in asm/sev.h, relying on the core kernel's sme_enable() to
+initialize SEV instead.
 
-> diff --git a/arch/x86/boot/startup/sev-shared.c b/arch/x86/boot/startup/s=
-ev-shared.c
-> index d9ac3a929d335..c6648501433e7 100644
-> --- a/arch/x86/boot/startup/sev-shared.c
-> +++ b/arch/x86/boot/startup/sev-shared.c
-
-[ ... ]
-
-> @@ -722,6 +743,17 @@ static bool __init svsm_setup_ca(const struct cc_blo=
-b_sev_info *cc_info,
->  	if (!rmpadjust((unsigned long)page, RMP_PG_SIZE_4K, 1))
->  		return false;
+> diff --git a/drivers/firmware/efi/libstub/x86-stub.c b/drivers/firmware/e=
+fi/libstub/x86-stub.c
+> index ebed96c03fa71..3ccc4670b2e12 100644
+> --- a/drivers/firmware/efi/libstub/x86-stub.c
+> +++ b/drivers/firmware/efi/libstub/x86-stub.c
+> @@ -1047,12 +1047,6 @@ void __noreturn efi_stub_entry(efi_handle_t handle,
+>  		goto fail;
+>  	}
 > =20
-> +	/*
-> +	 * Running at VMPL0 is required unless an SVSM is present and the
-> +	 * hypervisor supports the required SVSM GHCB events. The hypervisor
-> +	 * features are only available from GHCB version 2 onward, and this
-> +	 * code may run before the GHCB protocol version has been negotiated,
-> +	 * so take care of that first.
-> +	 */
-> +	if (!sev_es_negotiate_protocol() ||
-> +	    !(get_hv_features() & GHCB_HV_FT_SNP_MULTI_VMPL))
-> +		sev_es_terminate(SEV_TERM_SET_LINUX, GHCB_TERM_NOT_VMPL0);
+> -	/*
+> -	 * Call the SEV init code while still running with the firmware's
+> -	 * GDT/IDT, so #VC exceptions will be handled by EFI.
+> -	 */
+> -	sev_enable(boot_params);
+> -
+>  	efi_5level_switch();
 
-[Severity: Low]
-Should a sev_es_negotiate_protocol() failure terminate with
-SEV_TERM_SET_GEN / GHCB_SEV_ES_PROT_UNSUPPORTED instead of
-GHCB_TERM_NOT_VMPL0?
+[Severity: High]
+Does removing sev_enable() break CR3 masking in efi_5level_switch() on
+AMD SEV guests?
 
-svsm_setup_ca() runs before sev_enable() negotiates the protocol, so a
-failed negotiation on a non-VMPL0 guest now reports the Linux-specific
-GHCB_TERM_NOT_VMPL0 reason instead of the standard GHCB code, misleading
-host diagnostics.
+efi_5level_switch() calls native_read_cr3_pa(), which relies on
+CR3_ADDR_MASK (__sme_clr(PHYSICAL_PAGE_MASK)) to strip the C-bit from
+CR3.  Without sev_enable(), sme_me_mask stays 0 and physical_mask keeps
+all 52 bits set since initialize_identity_maps() never runs in the stub.
 
-Checking !sev_es_negotiate_protocol() separately would preserve the
-previous termination reason.
+When booting an SEV guest from 5-level UEFI firmware with no5lvl,
+efi_5level_switch() will dereference cr3[0] with the C-bit still set,
+causing a fatal page fault during boot.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204154842.4148=
-94-5-ardb+git@google.com?part=3D2
+94-5-ardb+git@google.com?part=3D3
