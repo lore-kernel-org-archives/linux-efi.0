@@ -1,106 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796632480;
-	b=l4LwudS8RxskJ0NtIU3ibpkHqe/5psNXrvORnZDqGno40ANVpdVQ6gZx+o4FYsAW8rZj
-	 dYQokrxUsFSSuQZCwTrVPajn+TyknWta7wBWB+7ztZtGWBcMxCX6NUHgYDEiYKpifRjdm
-	 c22nqbirtZfbOJVeilZ/1hFhsigDYJNi/SLZV18pg2rO5bJ1oe8kd1nFbOA/8AqcMgxTt
-	 irXrfe1Cwlc5Bo4Df94Zvb3xNhlGlJzFkIEFOXCBzWIOINmSgYAKcVmKJYgzbVWPmu6uU
-	 plpVRkSGrnvSR0kZYQ2j+nYdqyLcoD9iyve3YDBWoh2p4cJh/7S+ISCKaKrvAUmVPjw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632480;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=KfH9wuBOWQmo02SwuW8UjGJDx0vqlZQVcSfimj+kNkY=;
-	b=31l0MTRVPpPG5cEnU2WJuKprmvNGDU27aoRzSLKzlJ9f4aFgpx+oEQi6AlizFAfklicX
-	 Tky9Hh0B/9epGAG29FVBuoKZtBEq6WQXAYHtkN264tBlogG0CXO4TQAvDZ2jQktuytH21
-	 /N/RRK1FlrpY1QoBimCa90U/fvE8KRMvVG1XTzQJxsrLjrdPLPdrac4q12Dvd5O7BTP2q
-	 /RrgXCjEIMYDNq4IjgcHpS+dghiLspqzF6rpJ+IicG0ck9li3HwD+Fu7yggn+xNGqhddK
-	 8QY2qFiaZ/zM7GQ75rGP3maKO4h2jQguPp5Me3pSBOECixNHUsRf6ht/ukYhEKxu5bA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pz1rOcVX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.13
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012013.outbound.protection.outlook.com [40.107.209.13])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796647377;
+	b=FoOJElsnL6pEBK+Wii9TUXpXu2+THT8YgSQA+HrVmmV2T/7I3E63nVfVzGap4JjB04K8
+	 V9NB7BCuAww5Ot2IGXm2L4EaK4UyxAx5xc1GDETzLL4z3ogemfVC9i2qzHk7NvX6SyaV0
+	 vRFMkO7cxRgKt8rlLDmDYOcLlgECXDCwd4xwDgXgmmH7OkI210tfii392ggAc7HLB/+yW
+	 KF3aSNNJsJOpcHbh3tL2+qGFY0h3eUHcy6DLbg+FG5GA60rpM29kf694RFMfdFLqe+nQj
+	 Pos2AuYspjHc5PQ1ZacaDzUk9CveKYR/DEP8ibRXufpC0m4d5Xj6s+fv6rUnczGIaSg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796647377;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=IDEoefOx64nKYKlQaSzXxEJoaomXQqwO+JOMH4Ko5Pw=;
+	b=Dc8IVyW7X3vlQYhjLqxKJs5urJkVvVxPkVSMR4mjg5iQVGfxo/pZecQEiiaBxpdhUaf4
+	 aCz8Z1SfyQDkxJ3DDacXFuE4Su5Jw1lw7G3HXjfz5HGsPJRJs6XLuSNFizx+YGaLUSGtr
+	 pS0eQdyDa5pMJHKMT/kvJNbEH6rIpaNuFNHy+bssQiwTfTrndiMaSTPwGO30ci5WKUkeH
+	 eap2ZQsbDmNsps4HlxXYJxyDIq5+R40kzHD37R/vLJWTMWNhji/TgUKVhFq6LRJ4kzZPW
+	 P3OOlHAbgDEI4NUmENRouioK/Xek4s7MEMx+wcz7FHY52HC8LTEya/fDdaZqkPXXF4A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoWVji6C;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353BD606A31F
-	for <linux-efi@vger.kernel.org>; Mon,  7 Dec 2026 08:34:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 353BD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775C3606A31D
+	for <linux-efi@vger.kernel.org>; Mon,  7 Dec 2026 12:42:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pz1rOcVX
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DpBkgHyHgFTZRoqfrACsObQOnAaZQszb7nNtgU+y05N5p8ELy8mFZWuR9Hpbl34DAmO/YPeyMBCU6e9K2BM5rA9emeWKGdlYSWvclG1wDRAsEV7bJJyo6Zb7vuJMQkdvFS/POvTDml/vkZTgEgQdvrM1Lz0x/PRGk3lQfuehkbllrtlWVXt23O2BccJHUdha8fkgJIkLmu06ADxjjyveHHDLZA6ZTk8qeNKE/qT0nZ0XDVSfOnHiB052XXcaSucyimLV39MSzixo0gKhuI8GrigjZCqxQE1JdXnC01g6576JL5iedDdTxjZZ8A9WceIfc4+x4Yza6m8GRcmGXw8Yjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KfH9wuBOWQmo02SwuW8UjGJDx0vqlZQVcSfimj+kNkY=;
- b=H93rtpJx9uCOsyD7q2eLKfj+7ulZ0MBMpELj8TksHmX5w7uosj7J+tCbz+5Q4MJioJb/t5V3In8g9sfGi/lyzDs3i+eeR5Ozh3HavEhKxHIyOaHYHDTLEubU5sh208MvO51jvASI2zSzfJW4YPBIxcXq95uf1PKpSFE80CvbsEI+y3UQQhnlWb51/ZeSu0KoQaUuYFWNTCpu1+wPyoPvBLGO7oBAmVe7C3wMQcCOp8np99u/dOCcBwsawu9TutOZakPrcHYJuFKoFaWSEkYqMozfHtuiXwTKKWysJGhwgA+IT5yF8EA4cWJIbIPQgdmpgTO95JL3r/9lg06hafk+aw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KfH9wuBOWQmo02SwuW8UjGJDx0vqlZQVcSfimj+kNkY=;
- b=pz1rOcVXdqa57iq28ue1uzpXPH23OOuAfsLbhpcNGeA7vZhfqd/AEEFesgdREzfaGXDl1991HVH1zs2pwNPAG8BL9jPBw5S/8XXMOFSuvvGfock+e0wy02e0wJ24h8z6IVpUf+Xz+lgm2bvlct5DF1YzChOer1zH0zO3Yt3SbyY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from IA3SPR01MB72172.namprd12.prod.outlook.com
- (2603:10b6:208:715::11) by CH2PR12MB4086.namprd12.prod.outlook.com
- (2603:10b6:610:7c::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 08:34:36 +0000
-Received: from IA3SPR01MB72172.namprd12.prod.outlook.com
- ([fe80::9da8:db43:9b9c:5aab]) by IA3SPR01MB72172.namprd12.prod.outlook.com
- ([fe80::9da8:db43:9b9c:5aab%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 08:34:36 +0000
-Message-ID: <1451c0b1-d58e-4a3b-bd2e-4ef2f3b243b8@amd.com>
-Date: Mon, 7 Dec 2026 09:34:30 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] Documentation: kernel-parameters: memmap= and mem= in
- confidential guests
-To: sashiko-reviews@lists.linux.dev, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- rdunlap@infradead.org
-Cc: Arnd Bergmann <arnd@arndb.de>, Dapeng Mi <dapeng1.mi@linux.intel.com>,
- Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, Ard Biesheuvel <ardb@kernel.org>,
- Kiryl Shutsemau <kas@kernel.org>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org,
- linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
- Ethan Nelson-Moore <enelsonmoore@gmail.com>,
- Karl Mehltretter <kmehltretter@gmail.com>,
- Dave Hansen <dave.hansen@intel.com>
-References: <20261204105341.252273-1-pankaj.gupta@amd.com>
- <sashiko-outbox-251420@kernel.org>
-Content-Language: en-US
-From: "Gupta, Pankaj" <pankaj.gupta@amd.com>
-In-Reply-To: <sashiko-outbox-251420@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0310.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:f6::15) To IA3SPR01MB72172.namprd12.prod.outlook.com
- (2603:10b6:208:715::11)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RoWVji6C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0799E1F00936
+	for <linux-efi@vger.kernel.org>; Mon,  7 Dec 2026 12:42:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796647377;
+	bh=IDEoefOx64nKYKlQaSzXxEJoaomXQqwO+JOMH4Ko5Pw=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=RoWVji6CckR0a3qAKOY6LK9K9Vt5ibnnu1tXo28kOdZKgDSvJtneseUaOSPa4HPOi
+	 pBFGyLm8G7eQYNjngoABxw9UfwvetrXWIg7OxtpK9sBDoRj4EAy8o+vAzAQhhv9Kxv
+	 E4OLevcOhiiL6hkO9uHPvt0/P+B3bnwWPqrE7hPt7cSz11Vhk1pRYaYqgZObDoP7q4
+	 Mz3u3NLf9Vp2bcE46KkOWtqnlmbJEjBzhcIDJBQw0L4eubvFmboWxmCurthmCDY4mx
+	 TiPXE3CIvkmx5IjQlwpN4RMAcdZWHw1djTjFW7ggEH16u5DlEcNNOVzDJh52ZYdxI7
+	 9PwWU9EVs6gow==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 710A0198003A;
+	Mon,  7 Dec 2026 07:42:55 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 07:42:55 -0500
+X-ME-Sender: <xms:zakWazX3Hl554BbAzfHJQtkmqowvCv3NXwPeFHzd3aX-F4Erd-3mFQ>
+    <xme:zakWa2azs5va_4gLqJD3K_PLZY3BMRGGaeYUjDxaPedziYWBWd67RJ1NI_ikd6dtb
+    gTsYbhyFlVYHhQGqiH1DCeqmIzDCgh4RJxfL8tRp8sohRbVbxTuN-9D>
+X-ME-Proxy-Cause: dmFkZTFAmr7mV6lnJ9yRTeVvC+0lUTsjUaH3Q/K7UDtF3KpPKDiGpXPn/eBYsdRYWZhosD
+    +O+/zMrjQ4D7+9VjNSLI/vysAfn5Zn+kSUb9cYAr0cbycv/+dHwBIl4etaRD5v0PhoCY6N
+    vEUj5D7PeS/QYSrwnRnO0YERNrBOTZPr/ExF9R1tGJwQgl6SaRQS8I/hvIGu4Ts4RE2FXi
+    3jOipMqcE4tvDWU/qMjV8wtW0wwGgkbZ3uPItE7LvV5NG3JqbZGxTim1dVCKYkb+TMAdrR
+    /C1wjv8K5CvX9LAs5ZgdHO+Ol4nzf9rCIpn+GMDyGUyKitO5Hzur3rv6uBAE2r6fsM6ONE
+    iOAF473ji1kJC5poA2cCGwJXx3UK2xUBYhJZ7JD8neAK978ArNj+UEjyNI962RNC7ahxIT
+    9g1y0dEFc70XJOpp+yghSmGeGEsaqO1JZs3nhiMzqOYDVpLT6Xn23vPJXJGnBw5nvu9UkD
+    +4LBOIHw3Vd7bL65a/ejTD5A166+WMn3xe/ZdvPD5Ygnn+9jkreAf67OY7hx5FZm2LgJ0x
+    lQJ1s3HpeNzUyXlnmmVwTAsADlpjSCNpliN1vAs3Dk/BcG2TcVrO5EtdGJe5fFjrkv8Dzi
+    rH1ay0+qriBwE5izdFja4350c/rIaIgv7IxuSFxgF4Ek7T88osdZQMr9geIQ
+X-ME-Proxy: <xmx:z6kWaxgzcJuKgiBJNGT_gnoOSgdxizqjiRCwNDZCSGnwa9-jX5ZeIQ>
+    <xmx:z6kWa8DIz78YDesTmIon9_DMhcjw0TkyNdCFHhpjPJoVracAnXJGJw>
+    <xmx:z6kWa75ilX7vEYR4oUAkPwpPN6kDdctUFBZSkT7Jb037lDHkx8HM8Q>
+    <xmx:z6kWa5HP66njt_2recUmOs-uwC7XtiQJdkOO4rWR45JRkludHDXA6w>
+    <xmx:z6kWa-BoCtcvl3tF01txdygzdyS-vgr-H6OFWdRVZBZmMqbLIb90Dmxq>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 7D5D4F80093; Mon,  7 Dec 2026 07:42:53 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -110,93 +77,63 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA3SPR01MB72172:EE_|CH2PR12MB4086:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0cfc45ea-b688-49b6-0568-08df543cecd2
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|7416014|376014|1800799024|22082099003|18002099003|56012099006|261028144727099003|261022105027099003|261026121527099003|261026140227099003|10067099003|261009223027099003|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	fkThmw0NjrC0zPOcLTtUG0BJexOFXpxqZ4bn6zwLDvucpwm+R5FPhkz5De1sJudSUgJe99CO0buHvhR2/j+GthizDKvRgs5G+i5Pfr4Yt+K38rWYgIfI0GN+GhGtj+dyxFljYLs6p3G87Hwv5BRxYw0J0PpA+04CY2s07e2rbmzT7K4C5ClfOAK93OFv//18AQm86S4ODex5PXH3dcYwuXbqWBclfz3cePheZD4Hfjsysr+m4rQRlexC1l5DnjWrVv0iRP9WtwIb098xNKUk3WHKhD60N7Wffb9TMGlBdoc87drogqOJHjAbc3I61TTHNhK/NBDWcnc/1LRPLEZYSihv9S8p+wMGS3mCdbdEPhPVNCEb+EzIhg6dqNPJBuebYNew+oeRwQs0rUUvZzsuFkgCJxvccG8Ht7I+4doK0+lwgCYhZhYuKe4CVDkg0nTAtfRUPWPue6sHKsQ8hI4t4wsNdh3FwhznvOtPISNpYemmWVwnoI6s4dwEADa+Ei3gr3AoK32lgflfgJcp3r3WaNQMvQvbHfI0CxSVQSiqMxI7EAv8Gv2ZQ6fCWKlnMYkFLNpDnJ0X8/NLxuK4Aceidg3SEGuvv/BPfGDFO5jmicTF0AbHrxEvEyGVEFtws1LN
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA3SPR01MB72172.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(376014)(1800799024)(22082099003)(18002099003)(56012099006)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(10067099003)(261009223027099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cE1KQmQwUC9KbFEyZTBZNEFrSEZPTVZOYzBwOXFUajB4dk9maU5CcWFiYzdo?=
- =?utf-8?B?MjQvZU12Q2Y0UEJZVWFHUitYb1FKdUVKZHhGVVpKZGlmOEdWak8vRHhRT1g1?=
- =?utf-8?B?Q2tRRUhta0tReHYyeU4xcWZvVWRYdzA5enE1cm1VQ2JkRzEvMFdWc2ZEZWli?=
- =?utf-8?B?NmF4R1RpZHVwV0ZCbnpiNkdaUkZQUzVZUVZGVHkwcHlUYnAyaWZGWXBhOVhR?=
- =?utf-8?B?RTA2ZmltZWtYQ0JpWmtaKzkwdm85NnJ3ekptRFgwQXZJNWpnN2daK3lYbGk3?=
- =?utf-8?B?Q3hRdldDWUo2dThMbGprTzhySEdVUU44Q2x2bHF3KzZ6T3RXeGc2YVNKVUQ2?=
- =?utf-8?B?OEZmazdpdVRoM3ovTjFmTjhWL2hYLzlLZVhyUnloTUhhMDNQejRXT2xmc0o2?=
- =?utf-8?B?QytMNUxWNDFtampNTmlFWUN2R3cwUEVSdGEvaVBqNi9kRTUrS1RwWGNNSEpx?=
- =?utf-8?B?YmpGZGtsdTJIUXhFYVk1cFYrcGtGZ0NKSVJkNGhzSTNxQTIyUUJzbU1OSGxP?=
- =?utf-8?B?Lys4M2lVZzJTUjlGS3IrK1VTUXdBTkhHN1Y5ekpVU0hZb2tFKzdmZW11WmVr?=
- =?utf-8?B?WE1vOHhkcm1pNVAvOXZYSEZOVVpEc0MrYXhXVXU1aFJaWkNWTzFzbjAvMWl3?=
- =?utf-8?B?V0tOZkREMCttV0VucGdVU0hyTHkwZVN4QlZtWjUrTy9qKy8xemI4S0VBbmxw?=
- =?utf-8?B?aXZsMkFXSlBQcnZPT2dFSXphTzM1NkZwUEx5WXVDem9DTkZOUlRJaHpCd0FP?=
- =?utf-8?B?NUFQOStTSGdsdmo3UGZlQk9KZWtlRlJjYWxqQTdCSnZXNzNXUHZDblg3K3BT?=
- =?utf-8?B?ckhhRVBRYlJOMkhlakRjL1F5VlF1SXZFNHQyUUNBbDI2VjZGQW9Fa0d3Kzd2?=
- =?utf-8?B?MWhOTTN1Tk1vWDRkZmRnMlF4NFpmaU10SVlZWWdwWnpWNGg5TWpkZmFxNnNr?=
- =?utf-8?B?YjBsZmJrK25KdUg4NzQxZkd6Mm1RK2xqcldzaDVQT0RFaXJ0NHFURDB5SEdL?=
- =?utf-8?B?bHNoOUpmdGpmVG41cWNFTWttNis1b1hySythdXNNL0hoLzlMUlRNZjFCaXVx?=
- =?utf-8?B?NFpObVZpcWN0TGZTdXdtdEk0ZVZudlZIR0VYOWE2NyttVnlTN0l5aUgzVjdz?=
- =?utf-8?B?UHk4MnBoOXZFaEQzcDljYmVoaG9OdXNBeVBNYXRoUVg1NHh0TnV0WFRCWkR0?=
- =?utf-8?B?ZUNHejNoMlZYeVExeVNhNk1Qb25oT1dpZjkvemd4c3U1UVNsVENWc2kwMVg4?=
- =?utf-8?B?VExhVkJ6bGg3Sm5LVEM0ZUlVVmdwZDJDZXpLZEZFUTFwcit3T243eU1sOEt2?=
- =?utf-8?B?NTdzR1l6ZUFhTXJ6WVMrOTdGbUIwSXdUT2ZDRWdRQ2ZwZCtZZXF5b2lUSXEr?=
- =?utf-8?B?UmtRSWRqMjBUeTF4eGtMK1Njd1llT1pYVWhFeFRPRmpJNDQ4eGdvdkptc0Vj?=
- =?utf-8?B?anZsaFl3dkNQek9zZjQyZjlIN01vdlViS2czR2lNRCtRQk1kcUk5anFKQktk?=
- =?utf-8?B?MVF3alZOSGJCQ3ZsdXByMG1odjhwdEs1UUZaaTVSd3dBdFhJZUhtYjJSNk5L?=
- =?utf-8?B?akxuSWFaZWJPNDVBeDBWL0JKQVB5b01FQ0twY1p5dXFhc05POFpEeGR4SEZr?=
- =?utf-8?B?OElMUWY2YzdwMDdjZnFpOHNCdWRvVGtQUFRXWGRiZHJ1cWlHR3NwckVIcjZB?=
- =?utf-8?B?M3IxWUVSMm1EcExPWmo0dmdDNm55U0ZuYlFZRmxHZlZpVjV3a2thbGx0dWJu?=
- =?utf-8?B?bzI0QzlROWtmeDd4YkhYbXdMd25pNmFsRDBLMU56enJ3MDVUVyt1MmxYbmFn?=
- =?utf-8?B?Nm1hZGRTU0FQd0FaRG5jN0pOdElLazhKZnplelBNTnJXdkZyY2R6OUlxT2pD?=
- =?utf-8?B?NFIyOGpUUERHalRuTVFyU0dpbzc0aTRmZHlITlFNaWIwazRkU3B4blNWN2NI?=
- =?utf-8?B?N3AvZWQ5VWxuZ0VpRHlFci82S0g4dlJ5eGlYYXRhN1MzbjhOc0FWaldoZ1Jj?=
- =?utf-8?B?MlF3VUJnbnExRTRvS282Z0IzbS9UdmlqMThXMldydjZwaDYzWUdLM1ovbjRO?=
- =?utf-8?B?bkFNK2sxd29aL3BhVm5xRFB1dmhWd0R6b1poa3hpemRDa29uVEtkQXRsa1Nm?=
- =?utf-8?B?d0dCclZhRUgxSGVtY1k0NWJiVllBek1jN0kzMTZETDNYUElHZS84MVJwZWEr?=
- =?utf-8?B?M2F3aTJOcUpKQ3lGNmtKQ2IyRkJtd3lUd1puTmFHOXRwaTNYVUpWUlorMi9K?=
- =?utf-8?B?YUFaczQxczJPbHRDZk5qbVg1VU13UXpmdGNmdVE1Y3BaWUFYdU11Q2hiTGxt?=
- =?utf-8?Q?noJa4vHnJN+UKygK7g?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0cfc45ea-b688-49b6-0568-08df543cecd2
-X-MS-Exchange-CrossTenant-AuthSource: IA3SPR01MB72172.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:34:35.9552
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 51owa49HOKwuyBSu3jPAY7bSOeAb0d8N+4Vu+luV0oa7XXcUjsYMnKky0WiAPALclb+JOiGgKhMRkMnCipBRpg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4086
+Date: Mon, 07 Dec 2026 13:40:58 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Christopher Obbard" <chris.obbard@oss.qualcomm.com>
+Cc: "Bjorn Andersson" <andersson@kernel.org>,
+ "Johan Hovold" <johan@kernel.org>, "Marc Zyngier" <maz@kernel.org>,
+ linux-efi@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>
+Message-Id: <b78ad306-0d8e-4fad-b088-fd2eed4ca9b3@app.fastmail.com>
+In-Reply-To: 
+ <20261205-wip-obbardc-qcom-t14s-gen6-ebs-workaround-v1-1-546dd3885e38@oss.qualcomm.com>
+References: 
+ <20261205-wip-obbardc-qcom-t14s-gen6-ebs-workaround-v1-1-546dd3885e38@oss.qualcomm.com>
+Subject: Re: [PATCH] efi/libstub: arm64: Work around EBS failure on T14s Gen 6
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-> Documentation: kernel-parameters: memmap= and mem= in confidential guests
+Hi Christopher,
+
+On Sat, 5 Dec 2026, at 19:49, Christopher Obbard wrote:
+> The Lenovo ThinkPad T14s Gen 6 (Snapdragon X) suffers from intermittent
+> boot failures, with ExitBootServices() returning EFI_INVALID_PARAMETER
+> even after retrying.
 >
-> This commit adds warnings to the mem= and memmap= entries in
-> Documentation/admin-guide/kernel-parameters.txt stating that these options
-> can and will break things.
+> This appears to be caused by the firmware allocating and freeing small
+> blocks of boot services data within ExitBootServices() before validating
+> the memory map key. These allocations seem to fall within the 256-byte
+> size class of the edk2 pool allocator. If no suitable free blocks are
+> available, the pool allocates a new page, changing the memory map and
+> invalidating the key.
 >
-> Link: https://lore.kernel.org/all/96be8f5a-8f65-48ff-8263-1d5d5f706354@intel.com/
+> Work around this issue by allocating 16 blocks of 200 bytes of boot
+> services data before obtaining the memory map. Free all but the last
+> block, which prevents its pool page from being returned to the page
+> allocator. This leaves suitable free blocks available for the firmware
+> without further changes to the memory map. The retained allocation is
+> reclaimed along with the rest of boot services memory.
 >
->> Documentation: kernel-parameters: memmap= and mem= in confidential guests
-> [Severity: Low]
-> Should the subject line be updated to match the generalized warnings in
-> the diff?
 
-The commit log provides more details about the probable issue, so added 
-hint in the subject.
+Sorry, but no. Horrid hacks like this do not belong in the kernel: we
+(as maintainers) will be the ones having to carry this forward 10 years
+from now, with zero burden on the manufacturers, the contributors or the
+users to let upstream know whether it is still needed.
 
-Alternatively, the commit subject can be fixed up while applying:
+The underlying issue seems to be an I2C access to the EC from the DXE
+core inside ExitBootServices(), which allocates and frees memory (and
+violates the spec)
 
-"Documentation: kernel-parameters: mem= and memmap= can break things"
+So instead, I'd recommend deploying a small UEFI driver that simply
+uninstalls the QCOM I2C protocol if EBS() fails the first time, so
+that the second call omits the I2C access (and the allocations).
 
-Thanks,
+Such a driver can be installed using efibootmgr as a Driver#### option
+that always runs before the BDS selects the boot option. A distro
+installer could easily install it if the user is not savvy enough.
 
-Pankaj
-
+Claude coded up the following for me. I have no way to test it but
+it seems like it might work: https://paste.debian.net/hidden/01122de1
 
 
