@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796656788;
-	b=HxIOJmPpx82Ngca/uEI1LwgYgqcVZbln/ZnqN+Tc4KQ1n2cqYsoumda3kTuzmeT5y3uV
-	 5MOOzi+a7mt+tilryh+PEivX2zm6qeI2vrvsevENzMircEvym+AT7L05Hje7aXk2WScT3
-	 Jf+c1a5u8TZ9FBf2l1sU5g3HYt28j6acVSS9KuwEibi2r1nLv+6anNOprRTlVlGbmO+B1
-	 xlYJoa2itQaBUFdN00K3D5A2bGaDzEfX69nHsV7AMs9OnAwX72GMjpqUoZCncs33AOXnu
-	 CYN+ktxUs+PEklGPkFVG9U1Mgnhkrp5s2/l/nxoaW84QTSN4ur0HneH+qeI81eHL66w==
+	t=1796657126;
+	b=GT/hPGkBaNuykGA1XUPoKQHVnpBE8DboPHeJZ9X7VFUE4Yh6Hx0xQt4/RljxP9RYwnpb
+	 F2dORYI7xpu13vCIzpPzYk6MpY3owhNGfwzB8tqyEl/rpt1QIx4w0ySos7xOaowgeQ25i
+	 2px52IFl6hsUznjrNEgJEJY9WRxFDl4Hc8arGd4pKv9v1yLwhUDlnXSUaduxPU48Kayz8
+	 t1d0NRExAcyd+q72noaQdsb5Hrzt+nAQt/ICav0nyRfQJUsMcr1OdvUhZj0WHztYtxwqe
+	 V2VIj5UlLXP1vV+OGsPnfbUJjIaOuQ55s8yjtTH51bMWYbZEFCJrAseay0Q3YlNt0sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796656788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657126;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
 	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=dwI61Xz3VVKtwgPQWcoqlbVUvcwOZAYo5NvmmUeWwqk=;
-	b=HfP5RaC6uDbCErBr0tdJ7ykei51RURqaWFWvpQ12Z5fqHRgq00pTuIn1lxkuvOBhN/xe
-	 +IKIDvUqZ1e2QDhMj1wbw5ceFxj/O2b0WhjI+e87iRGU94KHgfnjV8Oyc10Sxh+0E8ZfN
-	 DTjBJ9ojWBMahVEZqeJZT4PBfmAGxHQiVcOhDUL+E4Skflb6bW/vTQ8bBQWnEnZWL1qik
-	 RGgXU122wkTI+HQOLIUoeczB/8EZNb4nxV2IIb+eLGkKiVFpcnElRf1zNn/fxcDZx8mvn
-	 01WolHURECKCfBbF3kjDtQ8bj2VI2lBZK0lJVvPUhxdMoB8IWtwZI+lokmsM3xDPeHA==
+	bh=MzybgcRwLectgQaRmLtzxj/7OFjfGXtkOZj82JKVsiM=;
+	b=2/dprn2qRzdWX0muPuGLmmRPZ//3wqw5LuTiDOYvIhS+GDsgEZsdttaQ7mam4EZs0qSi
+	 KKTQD+L0b3t541r+RiPDJSwBBDGHOSxdppcu3U1xgqulCXGIVujcjHPz7smwtI3LfXhoM
+	 bip2cPpCcXUIYlEhiDzUJdh3CabVQkMXhI7mIiIKqQbS7Oq4Xlxz54W57LL5dOqFWnx5O
+	 2VmjBNy04oTkrK7q7hjf0ZcPCXDMqwaUZYPwFcXIx7TWQVKc1bl8J5eIr+nqWNeM4gTPt
+	 RV6FM1fHt7ODXniMwtjuu3ZUzsHE1pLBM4GXXTIwzR3vclnMtQ0EVf6lTwHqXPlMJKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLRtieww;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Y/9N1UEU";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBFD8606A336;
-	Mon,  7 Dec 2026 15:19:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A456D606A696
+	for <linux-efi@vger.kernel.org>; Mon,  7 Dec 2026 15:25:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MLRtieww
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE3861F00936;
-	Mon,  7 Dec 2026 15:19:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y/9N1UEU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B90A01F00A11;
+	Mon,  7 Dec 2026 15:25:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656787;
-	bh=dwI61Xz3VVKtwgPQWcoqlbVUvcwOZAYo5NvmmUeWwqk=;
+	s=k20260515; t=1796657126;
+	bh=MzybgcRwLectgQaRmLtzxj/7OFjfGXtkOZj82JKVsiM=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=MLRtieww9cBVJtMtuMI8PEtjzGqHZpq0+Hx0N448XOH0/P8ZdfAL5H9sE9l/mF5Xv
-	 rEOKrPtW4303U4gUNBqDNJ/Pzk/KiP10rQkncCkYUCWKYnd7mqZtiE/V4MIE0xjgKQ
-	 RAE5q/J3pP5ZhskoGPOIMkILepZQ7NAoZKtRbcmdfDKmxXaiERf4n8e24Dy/jZ9C3A
-	 n4UdjM9acWjjfAjYXPf5tKKTcjTL9tbvQWiNSU9dRReAsc4XckmjGZiamyE0z3JXRp
-	 xfm+QKDtAu7pxf3rXvlTy3AhEaz2dUNb/81/fh78+F0VsY+iMrcdJNXe0M2EyMAsVu
-	 2UnpnpN4FzO0g==
+	b=Y/9N1UEUi+Mktfx32QKoln0Ipaj/M7W2AOc+BfqqoBtvWlYBrPyD0VHuPjHUVj5Kw
+	 koJ7dG2WZdwDy5NLvXDm/Z3cTIoURwPfT60jQBUVjURzG2J0qDhiIWs2EKCKHqAECP
+	 zqehfiFisHyr2ld1Te6KPb3YSUsWnR3lAqZjBdWvDYp/K2hzQo3kkh2M24t+JeNDvm
+	 xD2iKglsEw4Upe4cv7ffh1JMT7U1k8zxk+fOQ6AItteirPzMYuFTs9dTAd7VyKQKZe
+	 E0UktJDvNtfDhqnSqCCF0FHYpJSupfSUsI+VTohbrBOUXkuMS8RUVVZ/LH6CCD7gzl
+	 DrPm7r0EZJS8g==
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 1C233198005A;
-	Mon,  7 Dec 2026 10:19:45 -0500 (EST)
+	by mailfauth.ams.internal (Postfix) with ESMTP id 196591980052;
+	Mon,  7 Dec 2026 10:25:24 -0500 (EST)
 Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:19:45 -0500
-X-ME-Sender: <xms:js4WayrfdNbi069z7qn_r2sFhTZT7kcB_15zDvh7xgiplrt3Pn9yNA>
-    <xme:js4Wa7eUiVLHoxp0Z6EBr0v2rGVd0wAh9bO5SctCrYO1_COXKiYUgz9lYupfxgJgf
-    yhHfE_0HN75Cfo8y7rjjNMzS7FKqYo74Q1qv7vj95DQyJtEef8Lu7Bf>
-X-ME-Proxy-Cause: dmFkZTEKOZKKfMGUzRGfG+p7oNipVP5ZitXL31DcmfGtuhiRTN1hOdvO2xFIa/98MfdZqn
-    AjFVEuok0RHon4rZkzRBCXm2fX3FkSsaFrJUSzAJb1wx1W180FkXTi+1gH0Q4Mz1uDS+ik
-    aegyoHOZdmHyG+8Sjfm71rMxsUFp3y3QhrwZZV/by83LDT8jmamBdScLVdLNSHATmjemfw
-    YZF3xm/rcazm5Ddd5gWQSvZG9oX9VNHASlYZ1bQK6pHw48h9LrzqM8LonCtQk6bfOIKGeg
-    /b76nnUsFRLo2RVvPD71WQcTplgapJZzKzoECP501qd4E32EfdjrVCEdoEhndghur8FhTb
-    992akedI1afY3D3eAN+MkZIHh/zbf/pfcwrF1DOJ1fcP25hgOeCAOg4skX63kvpNWmC99H
-    LR4gcx8tsXXK2qTCeY3JMey5Bo8UDVuDkhc2CdeN8Fn86pi83gYYoMgEX+v5NRQAdJpgLv
-    EqGzOMiQTaKrs69hIi3lMFN/TE/LfbEZcb7UuUd/+rQH9Uu/ovwABrXM9j6clEEZJ6IfpE
-    OCFW2bnPLWqUvTBXP6erile0uvT6o/XumeCbhpGWv1oO25ooMxt7QKLNcijK8qTimNogCg
-    IahMrwzcGo+ijU3BS0Ly1+mzjLVonqFS0bWHcLiH3a1J6HuYtNyH6RwLmj4A
-X-ME-Proxy: <xmx:kc4Wa9Dqz0G1eL4GbeEe0fMg_movxVEI_kWVwWafNiysWWBg8QR6Jg>
-    <xmx:kc4Wa2Oz48yR3-0dW4W6AY6NMjAb73O80jTmzKA120hwvQ1jlBhONQ>
-    <xmx:kc4Wa_MFIhZg1tgi2JPYJPbZlfRhK2VffZqFDIdwvnxi_wqgmmsQCA>
-    <xmx:kc4Wayt2AdGZh3AwVaR5k4GCVyqsVyvNugKyn6dWlpnJITBmQ6IjZA>
-    <xmx:kc4Wa88RDdKjD96KGvrrPWRW8tJ3BVBtitTjQ2kS1CyzCAqvRKDTvAIy>
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:25:24 -0500
+X-ME-Sender: <xms:4s8WazZ2xmlfU0MNHrm-tTBtEWsH3tWVqpJN0I0UeRmSLnj7Kjrzfw>
+    <xme:4s8Wa9OsCwF20u5qWAbJ7-kna4qD491wjfMrYYjXKwCDuPZxbfWUPHUF4W0tVMOcI
+    UdJD2HANFc7rfeR9wpIY8lchqMnfDT0oIA8tOvscPj46fF0Qh56ap_F>
+X-ME-Proxy-Cause: dmFkZTEdd45CTB/PV6NK/rLiTvc1ituMJU4+vKR0XBQxh3a26cKZHflqeqafGexRoWGV8U
+    rVTBiTKDFRGlrq0UUbmHgfUlgXONOL3c/mlmcYEeAfYeYGiVns4vPendLEJFYhYmJlXt+P
+    Q6fRbUWM/WDKLY+XJ8ME/aw2XFBtnzyATCgr44BOTxDJ5tv4FH0JYOdByoVpmUaSxirJLZ
+    G9LhuzAfmRil+VGKHNiuYHo6JOuxo2gwfaxls8n3IUTiC5fVyU+maS8aeKra8Nxl9F4K5v
+    tDzVrlhKoJVI9n+YhFr0y4ZRYSPC0Q7Hl8tZ8zDJdIyqhsSDHSE/wysejImDjyLNbZ2BHT
+    AJvd4bOXRPACFtF/0t2UZKe6ttMgFqqM4lIkxBi0gfy+2AM4dhKGcq42CmF2M3BzG+K8VX
+    Oc+l/JhnSMpgcidRKxlw805iYWudHUwImbXZcF65OIrQAZgvjQnOxMxwjDXmsug5mr3EWd
+    PXHsD5yWZIGvtKfhHfvbGWJrofchenE3SS5po2i89Numw43FgDbjtgroyiQI9utwOBqbNA
+    RENi36nlGBsyBTtHxi/7Z2SeFSQ3INw9rrhOYJsKIRffiNb/1ZuNF53UrArLtfdf73r2/s
+    wY1uIupHXDkIrtblt2L0t7zyfsxNaJV4yiC8Hz28EeWjks9JNilQx8npAfjg
+X-ME-Proxy: <xmx:5M8WaxBFvPoHWzYCXgQRWmdtghH4tP6L7rYpS4sy_nKbZpFRn3dASg>
+    <xmx:5M8Wa5knQ8X3aniPmVd2TREImlggKOMRC1JgFccLd0JgVOL-7zGAVg>
+    <xmx:5M8Wa8etEfZujNcPK5pp7UuuPqGUyJdXf8kR20U_yuRJ_LAZfE1Cig>
+    <xmx:5M8Wa9TChPuWi8Fpzj1zvBH8pEGE0bxg60uxQZ1M5la1vwt7uwhrHw>
+    <xmx:5M8WazsqjmXzcE37WAfrI1wu7zfSgMCKcexRjNcGKTXjUqedGpUMHm00>
 Feedback-ID: ice86485a:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id ECD59F80093; Mon,  7 Dec 2026 10:19:41 -0500 (EST)
+	id AF4E6F8009D; Mon,  7 Dec 2026 10:25:22 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
@@ -77,68 +77,37 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 16:19:20 +0100
+Date: Mon, 07 Dec 2026 16:25:02 +0100
 From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-Cc: "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "H . Peter Anvin" <hpa@zytor.com>, "Mike Rapoport" <rppt@kernel.org>,
- "Tom Lendacky" <thomas.lendacky@amd.com>,
- "Rick Edgecombe" <rick.p.edgecombe@intel.com>,
- "Pankaj Gupta" <pankaj.gupta@amd.com>, linux-efi@vger.kernel.org,
- linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
- kernel-team@meta.com, stable@vger.kernel.org
-Message-Id: <f7fdb01a-5dcc-4d60-beec-9ba4f5517ad5@app.fastmail.com>
-In-Reply-To: <awggd5bP1Yg7qgRQ@shutemov.name>
-References: <20261125173338.1250080-1-kas@kernel.org>
- <2c075daa-978b-4efc-bb36-736909ec5ff6@app.fastmail.com>
- <awggd5bP1Yg7qgRQ@shutemov.name>
-Subject: Re: [PATCH] x86/efi: Handle EFI_UNACCEPTED_MEMORY in do_add_efi_memmap()
+To: "Javier Martinez Canillas" <javierm@redhat.com>,
+ "Thorsten Blum" <blum@kernel.org>,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ "Vincent Mailhol" <mailhol@kernel.org>,
+ "Thomas Zimmermann" <tzimmermann@suse.de>
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <01416f41-aa2b-4299-b565-0169ff301783@app.fastmail.com>
+In-Reply-To: <xlv1a4n9rpqw.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+References: <20261108152835.20294-2-blum@kernel.org>
+ <xlv1a4n9rpqw.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb>
+Subject: Re: [PATCH] efistub/x86: Use struct_size() in preserve_pci_rom_image()
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
 
 
-On Thu, 26 Nov 2026, at 13:06, Kiryl Shutsemau (Meta) wrote:
-> On Thu, Nov 26, 2026 at 12:29:30PM +0100, Ard Biesheuvel wrote:
->> 
->> 
->> On Wed, 25 Nov 2026, at 18:33, Kiryl Shutsemau (Meta) wrote:
->> > The EFI stub reports unaccepted memory to the kernel as E820 RAM.
->> > do_add_efi_memmap() has no case for EFI_UNACCEPTED_MEMORY and adds the
->> > same range again as E820_TYPE_RESERVED. e820__update_table() resolves
->> > the overlap in favour of the reserved type, so the kernel never uses
->> > the range.
->> >
->> > do_add_efi_memmap() runs when soft reservation is enabled and the
->> > firmware marks any conventional memory EFI_MEMORY_SP; that takes no
->> > command-line option. It also runs with the add_efi_memmap boot
->> > parameter. A TDX or SEV-SNP guest booted either way loses the memory the
->> > firmware left unaccepted, and it does not show up in MemTotal.
->> >
->> > Add unaccepted memory as RAM, as the stub does. Without
->> > CONFIG_UNACCEPTED_MEMORY the kernel cannot accept it, so keep it
->> > reserved there.
->> >
->> > Fixes: 745e3ed85f71 ("efi/libstub: Implement support for unaccepted memory")
->> > Reported-by: Mike Rapoport <rppt@kernel.org>
->> > Cc: stable@vger.kernel.org
->> > Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
->> > ---
->> > Build-tested only, with and without CONFIG_UNACCEPTED_MEMORY.
->> >
->> >  arch/x86/platform/efi/efi.c | 6 ++++++
->> >  1 file changed, 6 insertions(+)
->> >
->> 
->> Reviewed-by: Ard Biesheuvel <ardb@kernel.org>
->> 
->> I can take this via efi/urgent if desired.
+On Mon, 16 Nov 2026, at 12:15, Javier Martinez Canillas wrote:
+> Thorsten Blum <blum@kernel.org> writes:
 >
-> It is not urgent on my part. It can wait the next merge window, unless
-> someone else needs it now.
+> Hello Thorsten,
+>
+>> Use struct_size(), which provides additional compile-time checks for
+>> structures with flexible array members (e.g., __must_be_array()), to
+>> determine the ROM allocation size.
+>>
+>> Signed-off-by: Thorsten Blum <blum@kernel.org>
+>> ---
+>
+> Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 >
 
-I've queued this up for v7.5
+Queued up for v7.5, thanks.
