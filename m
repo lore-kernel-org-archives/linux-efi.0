@@ -1,73 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796660685;
-	b=12/f+QJIXSsIzN648QFds9+FuPztKTNo3BkEFCdZ6YbWLXCStg8udosoUNKFT4jfffrF
-	 NZHKaw5KadKXDPlfCysG3TmyPQpjxnPhrDJpoa4n4YCv7BVsZfhMYmZW3de3Y0Xtv7l0V
-	 iKhPme1wUwubKT6axUL3W0M0CN4Izuailz1X1q281sxWmq+SgozZO+R7tNpxppcyf8DSm
-	 WBOawX15q9LIZ/zru/h/PLT85zEqOYBssEyZCwwqxCXvcazmVzMtxem/RgeNRBlCW2O2Z
-	 3v1EOZudLSw+oEADbKO3M+naGoNRq+aJEZqtEhC4TcsW5VGmkPpEBcubFEPvRHw+89g==
+	t=1796662065;
+	b=lQelMjS1naJNRjMUtXbrI2l6sXPX4O2c/1VMVWPdIRw7dnGFzDKCRuqLBEGSEToGTGzz
+	 1J+6DuG3J3UXeC/GKt+Tt3ixdZntqeVTPhNr8FJevhEGHsophFJPJqE0hETtlAqV2Pkpm
+	 tj0R91bn8w+nYZMjptEX4w9CYmej6i9o4UOdle2b8Zh+RC9Btvo3Rt1AGZM+NpBzWw/zA
+	 f5JLrbJK5qSFMhzCGnj6JFH5QST4Jla7VnsuM5KYidT773qqXY/ZcicLaRe7l4JaayRcx
+	 gyQ2MKXE45mYlDCrzawrtd+QVXTibdxUldzYvRdwvDnecNHXB4o3E1ZwkpgQ9LmexzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796660685;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=rcejy2A7eS7PzE8sKP2cxT77YnZUnl9qmhco2Logln0=;
-	b=OK62GnniFoidVm7MAlJm1WnnLlS1JXSx1KeFkRmvNXxgRkXKxCUn3UX9Nsd2zFA8uL8P
-	 Vuc7GfTazvOE1zkVap/57IDO89vGqXbkIUvRPZVxeklvOGFzq5yQBPF1KRBcdigZv6s5p
-	 3uuCzkTsIyoOv0ZCTkd0xKT4/Yv+aIM9iX7nl63FlxB2a+kQw+JCb1evK43cfM0Z6jhRj
-	 TUxYTlYeclFsAxTxALFUlJvxAPopMmz0hETpW/0mFXeJow2GaxkfVp0AOisHHRZ6rvcGO
-	 XRRU+U9kn2t9yhKw2j5P9nskDUU8QCIFNSyQn6h/OKxsvrvdxJ5jD9bi8/LkIAFckag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796662065;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Z4FcDJxmOE1xSw78M7Tn68lny3obiR86tyBeiG1/Sqs=;
+	b=Ppcx1nvYMDVf94KsVvmUEa0GM5394kHQoHrYhnqj4y3Pf64yBh+pJkf6KrJXWXKCoJlU
+	 E8j75T18GuKstTKqyQqom92Y5XYuc9qoZTKk8pMnyOsWtdxIvOur50Mjguk9c/HWXrwl5
+	 4OlXC3/cJIAYPQQP/qOTfD6u718jYeyq2bhNaSmjsnM9sEariHzQcaEoJvI4eIrt4L3OL
+	 QSayKSKFMbSOxOm9jeg728jbYwywo4kXGRnToS32GOTLYuA19BrJzJuVNbdWk2bBSmwEP
+	 Y0Zz0sGGYkqwTnuCCVvaJvCI2GCKuZhN6fvz9kclHLJ48nBE/s1zubpr6L87Rbo25pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUsSXhgw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFNX4kZr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70D92606A31D;
-	Mon,  7 Dec 2026 16:24:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98669606A31D;
+	Mon,  7 Dec 2026 16:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jUsSXhgw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C426E1F00A10;
-	Mon,  7 Dec 2026 16:24:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lFNX4kZr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E7811F00936;
+	Mon,  7 Dec 2026 16:47:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796660685;
-	bh=rcejy2A7eS7PzE8sKP2cxT77YnZUnl9qmhco2Logln0=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=jUsSXhgwzkeL5fbqL15F2heOOWfVoTE+YSrKPtiM2S9pJKLfCAXXEmZVzOcN82ux3
-	 ZAp7hsB9oODwM2VpKvYChyZCAMg99ucw0H9E3e0GjT1k64DZNPny0MxXSg/l5iY/IK
-	 wRqnAnhc74B4GykMbvE/i9kO1xsWhKOUOTH+CgYlxEcjo9yDbXZWc8LOjDLdszr1X6
-	 J0Ncb5/npFeadXfTVlp2vyaerPP04u/LyBjAEULocOqDYG6B8+NnQv332sW+l1O5Qq
-	 xq5IgiIq1KGcZV2+nz73tH1hDh65AHFL30pZmThNeKHgSzw1yGP+z/ixBAPHS7Sq5j
-	 l91Wk7GdRdXzQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 19C18198004A;
-	Mon,  7 Dec 2026 11:24:42 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 11:24:42 -0500
-X-ME-Sender: <xms:xd0Wa_cEW3JgaJSRdI7NLLplZf8-Jga0bC3_oGZqqvWpI2RekTwNpg>
-    <xme:xd0WawDbeRjyoz-ry3l08HZvyeNh32mIOoi69723fTuUJ33OyCUVytewoyEEIjKk7
-    ULM19bh0mEwcsT_ai8813C-PkMyfb-heYIskPmjHWL93sO5UzTXP46W>
-X-ME-Proxy-Cause: dmFkZTFfhFdn+foDq7387+KR4SrMFW2B52rVQ4EJJsrmUIf/jcCOxaXzM83VPS3Qjwm8Yx
-    Y4EY9+imCRq6oT6A6mi6xb07aqMZae/Gmq3lW8kyUABtk9zfSzL2886rTc4jiRL7V4umSS
-    3d7P9x1+ESTj5FOF1DhDtKydeIIE8+tWnzcIi2kIPVOTSG5vskDgm3JMtkfci+cHWQ7iSw
-    qNMT5novh1kixQHZTVC+J6FOZ8TUbIumvN/2VkaEQ66j+fjkpHrc3jOTa2lP69T1GcqkRW
-    wbpFWz7cRMCU/3Qq7Lo/VVu4zzTQ8fd9KDvT8iRIjE9vrtELXq8+dXcdXTqy9yC8ZkjVGc
-    Jkpv3BhhfnGjEVxzaEtQJFBxfj/fxPiNnvVJ5CwYWx7V7gWRBPBB+gleK7k+OOIuXo1luD
-    puR2Zx26nuw7af+hPFOvJDIfhxSYibY0S+uUctVzUV8mevdSgK+39Eg26IKnGJ0i993ffT
-    2H5zfyw0YlV+CQNElQFu5d1ddziN/hQZyUJqeGKzgmz63d516iLic3sgWLne78St88GQny
-    fvBLgRO7bs8+PqBmo45xgsBK9vC0q3iUDINQkZnBW2wntD5KPQ/vWQXekyCHtegosUMazA
-    9rY8VoKYKq9UZD+zDMJwk8wjDqklvO5hX4C+VMJlXCqkff6NmbhAwhg3YRhw
-X-ME-Proxy: <xmx:yt0Wa2ywTvOvhrWwgvuc6nfq6K3RRoChl1FnQOMyeT-opob081OG_g>
-    <xmx:yt0Wa3Y8NiCmt1QqSjVSGxXl4fMDZBn7D7sjQYVr9CRwp2DriotCeQ>
-    <xmx:yt0Wa_nL4tFI7-q2H4-SVYSC3rcUafoPaom-Vkp5nO3v2fuGcvEIww>
-    <xmx:yt0Wa0FwDBaz4lyz02_WivxfKjgLLcVd2J1PwBZWZr0iIRbfLLgWyg>
-    <xmx:yt0Wa-iENadYO7_7vdWd_ORwa0qxlTj2qZCaqSPCWvtoibcjXm82EDlB>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 7C589F80093; Mon,  7 Dec 2026 11:24:37 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1796662065;
+	bh=Z4FcDJxmOE1xSw78M7Tn68lny3obiR86tyBeiG1/Sqs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lFNX4kZrSssKWCGb+m7caeYqDkqxqyyTCRTJD9sQueXx3HLYmZCVZk+8gm52oXxOV
+	 m3/epMVZz6J07BSOj3yeGJlmj3U3IixLXLB3PqL/zr6gZOd+rFRVNMyHmp+ZZrYYFR
+	 LTexLV0h9JzH0o9LpFcFcjxSHlykQQmZqAmxQ99sZk8P2tOAxaUpE6okdIXHmTa+68
+	 n0YSHjHoCnPoFVqZLf3jaEkTwsDbe6NbLKHA6T4xYqOavDOmr6vZTKTYWiRv+nn6Yq
+	 cForigfZF//pjeWIXtlsTk8ls/xzGeCmqZOo1Hl2DUdQ7fBzKskW20QDlxbEDf7D1E
+	 24mHHrW6juRCQ==
+Date: Mon, 7 Dec 2026 18:47:34 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Pankaj Gupta <pankaj.gupta@amd.com>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>, rdunlap@infradead.org,
+	linux-doc@vger.kernel.org, Arnd Bergmann <arnd@arndb.de>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	Ard Biesheuvel <ardb@kernel.org>, Kiryl Shutsemau <kas@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
+	Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Dave Hansen <dave.hansen@intel.com>
+Subject: Re: [PATCH v3] Documentation: kernel-parameters: memmap= and mem= in
+ confidential guests
+Message-ID: <axbjJir3exX238tK@kernel.org>
+References: <20261204105341.252273-1-pankaj.gupta@amd.com>
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -77,76 +71,74 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 17:24:17 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Jason Gunthorpe" <jgg@nvidia.com>,
- "Jonathan Cameron" <jonathan.cameron@oss.qualcomm.com>
-Cc: "Alexandre Ghiti" <alex@ghiti.fr>, "Albert Ou" <aou@eecs.berkeley.edu>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
- "Jonathan Corbet" <corbet@lwn.net>,
- "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- "Justin Stitt" <justinstitt@google.com>,
- linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
- linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
- llvm@lists.linux.dev, "Mark Rutland" <mark.rutland@arm.com>,
- "Bill Wendling" <morbo@google.com>, "Nathan Chancellor" <nathan@kernel.org>,
- "Nick Desaulniers" <ndesaulniers@google.com>,
- "Palmer Dabbelt" <palmer@dabbelt.com>, "Paul Walmsley" <pjw@kernel.org>,
- "Randy Dunlap" <rdunlap@infradead.org>,
- "Shuah Khan" <skhan@linuxfoundation.org>, "Will Deacon" <will@kernel.org>,
- linux-integrity@vger.kernel.org, patches@lists.linux.dev,
- =?UTF-8?Q?Piotr_Kr=C3=B3l?= <piotr.krol@3mdeb.com>,
- "Ross Philipson" <ross.philipson@gmail.com>
-Message-Id: <063dcdd0-8fec-49e6-b466-4b62532fca37@app.fastmail.com>
-In-Reply-To: <20261207143130.GA17448@nvidia.com>
-References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
- <2-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
- <20261202114138.000076af@oss.qualcomm.com>
- <20261207143130.GA17448@nvidia.com>
-Subject: Re: [PATCH v3 02/11] efi/libstub: Use free_addr/size as the arg to
- handle_kernel_image
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204105341.252273-1-pankaj.gupta@amd.com>
 
+On Fri, Dec 04, 2026 at 04:53:41AM -0600, Pankaj Gupta wrote:
+> In a confidential guest (SEV-SNP, TDX) the EFI stub builds the unaccepted
+> memory bitmap before the command line is parsed. memmap= and mem= edit
+> the E820 table only afterwards, so the two no longer match.
+> 
+> accept_memory() accepts whole units (2 MiB on x86). On SEV-SNP this can
+> touch a memmap= hole, which is not mapped, and crashes the guest early
+> in boot. TDX accepts by physical address and does not fault.
+> 
+> Making the bitmap follow these options is not feasible in the current
+> design, as a unit cannot be half accepted. So document that these
+> options can and will break things.
 
+I'd make the changelog more general and bring coco guest as an example.
+ 
+> Link: https://lore.kernel.org/all/96be8f5a-8f65-48ff-8263-1d5d5f706354@intel.com/
+> Suggested-by: Dave Hansen <dave.hansen@intel.com>
+> Suggested-by: Ard Biesheuvel <ardb@kernel.org>
+> Signed-off-by: Pankaj Gupta <pankaj.gupta@amd.com>
 
-On Mon, 7 Dec 2026, at 15:31, Jason Gunthorpe wrote:
-> On Wed, Dec 02, 2026 at 11:41:38AM -0800, Jonathan Cameron wrote:
->> > +static void efi_kaslr_copy_kernel(unsigned long image_addr,
->> > +				  unsigned long *free_addr,
->> > +				  unsigned long *free_size,
->> > +				  const struct efi_image_info **image_info)
->> > +{
->> > +	unsigned long kernel_base	= efistub_kernel_base(*image_info);
->> > +	unsigned long kernel_size	= efistub_kernel_size(*image_info);
->> > +	unsigned long kernel_codesize	= efistub_kernel_codesize(*image_info);
->> > +	unsigned long kernel_memsize	= efistub_kernel_memsize(*image_info);
->> > +
->> > +	memcpy((void *)image_addr, (void *)kernel_base, kernel_size);
->> > +	*free_addr = image_addr;
->> > +	*free_size = kernel_memsize;
->> 
->> This feels like it's in slightly the wrong place.  The allocation
->> was what made these necessary to free not the copy.
->
-> I put it here to avoid duplication, the copy is mandatory because of
-> the allocation, and image_addr/kernel_allocsize is always the size of
-> the allocation.
->
-> Probably the function name is just misleading, I called it copy_kernel
-> but it is really 'finish full allocation'
->
->> Could we set those two just before calling this copy function?
->> Means duplicating these two lines which isn't ideal.
->
-> Yes, and yes.
->
-> I'd rather leave it than duplicate
->
+Other than that:
 
-For the next round, can we drop the logic that attempts to keep the Image
-in place and allocate adjacent memory, and just relocate it in that case?
+Acked-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 
-We can always bring it back later, but it is creating a mess in this area
-that I would prefer to avoid if we can.
+> ---
+>     v3:
+>      - Say only that the options can and will break things (Dave).
+>      - Move the mem= note out of the x86 part (Mike).
+>      - Mention that the other memmap= variants are covered too (Mike).
+>     v2: https://lore.kernel.org/all/20261203113547.250526-1-pankaj.gupta@amd.com/
+>     v1: https://lore.kernel.org/all/20261125120301.223907-1-pankaj.gupta@amd.com/
+> 
+>  Documentation/admin-guide/kernel-parameters.txt | 5 +++++
+>  1 file changed, 5 insertions(+)
+> 
+> diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+> index dce9b8f3ae98..a8617544b225 100644
+> --- a/Documentation/admin-guide/kernel-parameters.txt
+> +++ b/Documentation/admin-guide/kernel-parameters.txt
+> @@ -3915,6 +3915,8 @@ Kernel parameters
+>  			 the hypervisor, then assigned to KVM guests.
+>  			4 to limit the memory available for kdump kernel.
+>  
+> +			This option can and will break things.
+> +
+>  			[ARC,MICROBLAZE] - the limit applies only to low memory,
+>  			high memory is not affected.
+>  
+> @@ -3971,6 +3973,9 @@ Kernel parameters
+>  			Example:
+>  				memmap=100M@2G,100M#3G,1G!1024G
+>  
+> +			This option and the other memmap= variants can and will
+> +			break things.
+> +
+>  	memmap=nn[KMG]#ss[KMG]
+>  			[KNL,ACPI,EARLY] Mark specific memory as ACPI data.
+>  			Region of memory to be marked is from ss to ss+nn.
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> -- 
+> 2.34.1
+> 
 
+-- 
+Sincerely yours,
+Mike.
