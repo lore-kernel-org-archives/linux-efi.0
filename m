@@ -1,111 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796653895;
-	b=idS1Fj20KeNroSTEi6W9XmOA0O7WW9YKN7jJhNEe/8D2nILjD0LcVwHfcdQQdU1Ru80A
-	 01ZSNNrRWIlSoWusriMy6lmIr/Y0b0Tkr7BkJEYZyV5nO88WatP7GKMDm/x8g7Kmq06Bd
-	 MALCTA+jDNqAVkcuWWnd1I8A0X3uoEK/3xkifMk4IEdVc2tph196sz/cmqM2SYkTgZgBr
-	 3iHn60O6STKxWVgmXE5d67AqdREiZZTbLh7Tsj4t9Dtqwi7tMkIdyjkLIEDmYQE7Eju0l
-	 DLXo6JvZdAbs5U3qoILof7El/hwGb6kkT70QdM2dP/zfkwRGeFtjB5U/W3uTTqY6x8A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653895;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=aoAZgYhZGACTPxVRQ/cOAbqQdh/jbtT/nRVUlLe33Mg=;
-	b=LsRj2GXHAKh7eJUMQ2ABIPbJ1507qOw9cf5nx8szpsixb/eehW5G/EMpjVrEyVkJEbWm
-	 7nF8mxsq6c5t3dD0SPJ7dLKuXe86h7YSumil5RnW6BEBqBIerDPmXl6nqO+hNLJDjSShO
-	 gqQ1jHFNXisGjBPS0b2v/2w6PPNeGyzbxZbxoV6ko/72kTChOQTX2urkkyoF0IDiZ79Kb
-	 1oPERUxzotpQzqVxV/8EPbGXaJZEWyQHVcQFvdrgElVjjsuWr3C70EAZAwzYoId+T67E+
-	 pxAM+VxBxhU5+XT4CK3h+H1OgoYIrPXFKrQ3Zi5hS0ZFmERVFnw9kLMZT7Bay0fEXBQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jdkldTER;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.46
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013046.outbound.protection.outlook.com [40.93.201.46])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796654461;
+	b=IIOBn4nLG3XTdvs8yzah+Qz53UvsgPYVuMYB4KACPQxYja2LoydPqK8EphV6jwNxaQLc
+	 SBbu5hBp+l8PTZO5ykh907ZpVJ5znLvkAq/Ddifzr5rJRi7DQx9IGRDDrh6TmwuhqUQyE
+	 wG/SsCey0UE59L4NLyGoibjCwsz/pcL5NKgQKIpdzz0l77VTLAXhci2DS6xUA0IAWN+3U
+	 Uvd3Rdv5JUKoQLak8Y1lYII5axeDfNxTT6o4Bo02HF41I1OqFfF9YZPfxhIR/i+VIQU8+
+	 2ppFkCJpdXh566C/2Gm/sJS2+SAXDjyqbnGHfvWNp7RpGOeM0m2RzMi4IVYsJURh/mg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796654461;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=Fkw8nmDW0l/z8YeqtJzQZVpCA5v3nbw8oVe3ljFtyEI=;
+	b=rQ/yHm2lj4jf8qT0SLL1I+l2X/TAV8pmu0IU6qUjWuT8S86vL2DJj296vvf60ccXNnzi
+	 QGrs/maGZ8JSiQyFcP7jDrLwhC+B8JXzhZJ90hiqXttxjrb3S93XU3nsw9i+Ac8CGZU3e
+	 hx9cVjtHC7SWfeNIrMMokz8Fdi5JE/5tc61pANM3lTv3St58yTiAmwqrhK4V9stn95dqF
+	 3FvdKBdlb1YBhjHaHV4e02L4sESmLo7AVellCVGhuO10uxmtAeVn+eELHrspj7zNgUIN+
+	 IZ4UmUHDvztk/ssmIMwGNvoQfe/TMnLoAMs5y5gO/S5tM9MWnd4Hk6XWoEH1YpongMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l+OW4p/p";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E944F606A321;
-	Mon,  7 Dec 2026 14:31:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E944F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3293D606A33B
+	for <linux-efi@vger.kernel.org>; Mon,  7 Dec 2026 14:41:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jdkldTER
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=iJXpTaGNEC9vFc5V9Y5sZ4yfDFc71NjWVpLZR+KlEtkqamWT8uWdh2cC6vejenPHFreIjwxSwe5T1MXPSMV17prq0VTJgaUAc0RFUx25QdABU9Pm5R6yzZ95FXTefipe+EmelW406eYWfSdopqU8vFVVR1gsYhIMoakM33kKNuFlSk9qeNgW817L/XVnu//8Klep0KmAlo5Wtmx3usyddoOZcdjLiCG69IxMYuukQl1uMsxCgql0b22QA9725jmU/tEfpn+7v0TTR0+KJ0knh9lEOym3OKwsYZLYHCrLoQTFddKlg7UDIhVDukY3uzlolggPEjlOtzbhMNlaLsJWQA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=aoAZgYhZGACTPxVRQ/cOAbqQdh/jbtT/nRVUlLe33Mg=;
- b=naJckR1WWKfFOTim9ZXJ/x1uWwZShEtBKVkRV8UWE1N35OzyUasHjq71KzbGYvcbY6mdF/yXJLin/A7S2YH8qMhjAgXaUm/UtZllCjryashmLR+HRAjN3rHGBxlSxxHz/3P44nv507bFNLKzUSZqROS/pudetUraj9HkyLrxW7FLk20wBPoZWRuaG2jCUMdHgC1bUsrIEXqELOWG/gmyDK1u6M9y9sCCteRRMWwa1xbuYN+s7mcXCg/l2aBPGbk7cRmt97TPqMrnPtcROCA2hbBn6p9ENAx3f5yEIa9IQtxYPetLcp5fsiNZ4diVbpLe3DsvW2Y+l8sLhi74kgi4ow==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=aoAZgYhZGACTPxVRQ/cOAbqQdh/jbtT/nRVUlLe33Mg=;
- b=jdkldTERDZ0Ln+pP109Q1WuPa0ovC2PF66Ca/PV3/C5E8kAnWmQ+zDJ5k7Il9m3fZtGRILYktd2okZMAVP5usDYhxKanfl3yJYzBpaXQ9wyRX6CakI2l1NSU82YfNojpPxRJ4mSO925qnADSHZihKgSi2aE+z/Tn9LhxtBQpevW4P31kZC9tZtWlZBog2hhlJZTGzyTjMmtVaHNahFq+9gsn48Qf5AIPIXC5FmVH/xSGfc1r/MCH8lS88x5AOcCYXfjiRyBK+aMx4mqYwDRmqRjObuPKtU69PgOBKA2mpJca6xHB8+1loME5dqc8YrQe3Mr5n3E3TFeEpuUHOSrdwg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by IA4PR12MB176581.namprd12.prod.outlook.com
- (2603:10b6:207:141::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 14:31:32 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 14:31:31 +0000
-Date: Mon, 7 Dec 2026 10:31:30 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-Cc: Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
-	linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
-	llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
-	Bill Wendling <morbo@google.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Will Deacon <will@kernel.org>, linux-integrity@vger.kernel.org,
-	patches@lists.linux.dev,
-	Piotr =?utf-8?B?S3LDs2w=?= <piotr.krol@3mdeb.com>,
-	Ross Philipson <ross.philipson@gmail.com>
-Subject: Re: [PATCH v3 02/11] efi/libstub: Use free_addr/size as the arg to
- handle_kernel_image
-Message-ID: <20261207143130.GA17448@nvidia.com>
-References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
- <2-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
- <20261202114138.000076af@oss.qualcomm.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202114138.000076af@oss.qualcomm.com>
-X-ClientProxiedBy: YT1PR01CA0086.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:2d::25) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+OW4p/p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A06D1F00A14;
+	Mon,  7 Dec 2026 14:41:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796654461;
+	bh=Fkw8nmDW0l/z8YeqtJzQZVpCA5v3nbw8oVe3ljFtyEI=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=l+OW4p/pArCDLoGt+Q1aWPOkD81UVkDcxGrBZ4/T5S/CUeieQpD2tiGy5uk/XFmIw
+	 skHhaEMTq2+idxVGSa5nEyUfaGnoaV2o9570k2/+heUZ7bmZEVsiL3/Bi5jIb1oLAx
+	 /gaijOD3VZacq1lCEWGDKb/FXfOeOhjIXJIKGwi7ClO09fuOQJ6C/b17wnvoiRtQo1
+	 FvmqnJKNRJpMgTp5LBPn63zst1bJWlDPeREm53UF7O3LSubpB3O+GiJGaDL6e/0E3r
+	 eS+vvlIKyM5AbXS+VgnqcfdbJ+wfOVttP+QKtPrZr8pWsO9RVA3vr5sGx82i9mCJgV
+	 sM2BPrLhf/mgA==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id E6E45198003A;
+	Mon,  7 Dec 2026 09:40:58 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 09:40:58 -0500
+X-ME-Sender: <xms:ecUWawEp9Jdaw_uqSjkl51XbR4Gcc_yyNQJztjBoqv4ZoTJLyCelCQ>
+    <xme:ecUWa0IvR5aHm4FOei2e3VVwLpoAsZkv1rONtnCBv5vGXSlnHn0YtX-eIqgUUuMkC
+    AbJt4gDB3CYQSqm64qbHubhzXK0OHw241-qIQbi07hxcsX3ybINALBs>
+X-ME-Proxy-Cause: dmFkZTGclIwm3FCXnEvCCqCaoK5Nrzv4JSEzJi+snMPAim73M9b9WvWksqBh8S0alTH+68
+    pktPRutH82wQNESVWsmrV7PcQ31AVOQ0HCQ5qR9Fzl+epfLDPMyAJZZ7wNGx1G/eNC+1mj
+    scq3mkjDX5MlaxgFOrmtbk/EFDbvBq0CAOPcc1+NXWiUI5Q4dMYcwIeloCTL1WK7oV9mFA
+    44QtJevM1iNTH83D/oOBUbsC6JpYsQet9waKFdcrTPe2nXb3BHojtVsn3T0ycYtIzUaoJt
+    y9/U5rq5VJXwVvPGlffJD4+DG67G+TltmjLUyEwl8ZzT7fgyZe0lklNnBAI7qZzH3+kMDX
+    TUUPTE4mjOTNheB7j7bQTd6MU+aw248ImX21BAiYYkaKScEtOxjVMdM/DukbnKGrbiPmMV
+    x2E9lRHhuTZQpbEu2htSeVJihYHv5jvanfM2/YCyQXI5+gZwrSEbgSs/k7azlr4Qqs7pN9
+    Emyrkzf+N6aVBRtdKg37RmYYvyaNA12iAqia8TRhMA/0n0/TtkhAdce2mDmx3Op3f4sLwF
+    /YKusQjgqeoEjyKrqmbfDIBWliPLHJRnCZUxF47p5F+s4iXjA0P1zgqIVy28qJ7Vw8eNax
+    SgqK/gXDbtg5Ty+Zcn5qnDnA+DVFmpzCpuzrxoRIA2JR6f1ra7SS6k3cpbkw
+X-ME-Proxy: <xmx:esUWa5Am8V8ulwRO_c7Cp7u0766bVFkgVQUHOVruSQXnGJbrr5Xr9Q>
+    <xmx:esUWa_RO3dfR8Z-jN60nNURaRDGeeqyduWoCgy5QDF8x9rcSdD_wXA>
+    <xmx:esUWa3pRe4mi8iIY6wm9kgCVVAhdUI70U_pD4RSk9t5ZmNCT-3Ztkg>
+    <xmx:esUWaxzOvkeyT6W0zj-lrc7DboOsc0k69Qxot7fOmgXiy9tAxBq8mQ>
+    <xmx:esUWa8LzDbHBV-KTmyksga3Evl-To-Ana-J1SCsCQb2TGxpfKP0nrcey>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8D893F80096; Mon,  7 Dec 2026 09:40:57 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -115,90 +77,68 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|IA4PR12MB176581:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5a4722fb-852a-40b2-4aed-08df546ec9ae
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|1800799024|11063799006|4143699003|261009223027099003|261021135927099003|261021123027099003|261021121427099003|261021133027099003|261021130227099003|22082099003|18002099003|56012099006|261102123227099003|261026121527099003|261026130827099003|261022113327099003|261022115727099003|261026135527099003|261026140227099003|261022075727099003|261028144727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	fx6x8hKCsVf3qABgwnc3Pxiu1CjS+sKUN1Gr+T/0/YauIFJuupbhM66ul7+nlNYvanRci1y9/2Ba9X1sQ/ybzY2NRer5v+q9weWlefNiDT7E8NHKvUMT0W22hEYktCbY9BHd4MIbHHgzW0H9PDO/Kb2Jgd8IaTGLUt7wK7HV6qq/UaY8XY3L0FJrNsq2qXuoSk6LzGdibKrdaJBzn3UoxiaDdv8gk8HfIrLQ0uB03hir4HCBFCXFTCquAIWeeFiGASIG687kUMhNH6xC/Y4G1fPymntHn46WEQhyCqBOqjqVD6khpr9JucKBAZhhixt9SpAILVBoXbrHv5liYerWK7+i9SJKvfxK581dYTwhEj4YrXO9THD/199pI00TxpQ+buC0IJqGT7rT3l2D7DHof8c+0FeVqluHjx8ivCP1pazpdZYHBANih+80HoJbnqm9w44p/6kMms1bZrywoZ6c2+2r2Cxi9Byz6JjM+WgSPCUyrMXCKsEf/N0G78gPlrONdkgTly5z96EAzV9ouQ8vRgnsYwgZjJgiYSleSzq4xchClv+uG/d1DERvW5ZalZ4jdd1giXP065Ioq55dgjbiRE6rLj6CQ6Bk/GgDoU7Na3SfrJssubnCkaGycJogIJML+QjCzXYIRQQffvsrxb0c6Su+HcBvPxm8GJnWO2g69Yk=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(1800799024)(11063799006)(4143699003)(261009223027099003)(261021135927099003)(261021123027099003)(261021121427099003)(261021133027099003)(261021130227099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261026121527099003)(261026130827099003)(261022113327099003)(261022115727099003)(261026135527099003)(261026140227099003)(261022075727099003)(261028144727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?MokxTsbGNnbHqX5jE7zwSYAx0/S7ozyaMjyNed0kGaylZ8XrsZlAgVVOo3un?=
- =?us-ascii?Q?S0IhSk4oubkzS/MZJBSu89JIgXq2fM8+n/KW9tEdPJwkvAZOtUuGwWwXeKE/?=
- =?us-ascii?Q?NRrcsM8GIf2RoLmeo763SYr+LB79ka4t6sh8kk7+b+pWucEXlWiCKBwjoZSO?=
- =?us-ascii?Q?ImxRAqnGJM81s4pMpk9t9tl9BKNuYLLAxG9m9hZkWpu5A3tpEogiE9xOFMgn?=
- =?us-ascii?Q?/gWqHM4I+B6Q+/dq1X9PCwoQtv8Zed0KrSd3usf6C8q0r8G7jGtZKOwlvE+J?=
- =?us-ascii?Q?Zfd9iIquIp9Zkc0awBL4+TIox4cu0j7k+guuF8LghgqxrAMwHp6vKtXAXe6R?=
- =?us-ascii?Q?bjyTE5tpl+HcJ65K+UDsyASzr0jkwNOrjLQlq9SWP/GCSgOVtMKjrJdTY13Q?=
- =?us-ascii?Q?Vu0srXUqku7x5t9j8TLnRglx5uo2cJclUgXBovv4df/QcC43moZv4Z2mKvRY?=
- =?us-ascii?Q?jiGIs2xz7+z9dV89Rh9GvVlAEYAw/stP7MG9AIOb7V0ZcyZ/Oss+yk864vUU?=
- =?us-ascii?Q?kCNjf3/5qQYldIVD0I8mv5pKD0d93FvREBeGBlOoI0S9n+UOPVacBcr1OEZD?=
- =?us-ascii?Q?ujobFMOrmP5hT19uYHmHG7C9N1C+hkIKS+zHXXbZx9AwmkeN9pGXzi4e1FNT?=
- =?us-ascii?Q?Dc28UywPTvPoVw69EI0a91GpOO0Bk/SL9wDNBqG502BdcQNS/eICL3jDSmtR?=
- =?us-ascii?Q?OuuvV5fjLgAeAb0iw4B0b3tTnbM23KHE1ulbQlGzLbeaXeTCX6jkICygREQe?=
- =?us-ascii?Q?HXfPSlf4ZYNzltDiubn+xZQKrOTqrck5Dk+boappLjhV5/yg+ErqTamqSO/S?=
- =?us-ascii?Q?jqYiq5m3dDcelFE6WnlMkQd6/IKjlDBakke2TZ19C3BX6IPqrwbJZVgcMwTH?=
- =?us-ascii?Q?pfXHnZIvBJvD2YKgC56P33tFuOYV4iB00R8MZxYUMpuTQf28XLqTHf3Vm1G2?=
- =?us-ascii?Q?kBqQRJ2oSzPWumXx9iEkw/APGTECxHjTAskUk6cHwSUKy5ei1ecE/HzS16qr?=
- =?us-ascii?Q?VVDGCX15xSbXCGjOnGmwTe2JXt/KPxNe6tkMxjraNjZIvXq8fN+4PRLTnEFb?=
- =?us-ascii?Q?up349v1fhvM604QAeRJZpauBRhkEcCQ1MFpnSR/RW58JhH+itIhKfJlbjPOD?=
- =?us-ascii?Q?UR2JF5Fl2LJjevMOW87L3UEJX+avtIZ7ZgAa6tDow4J3YUL6LzUHQiSdBQa6?=
- =?us-ascii?Q?VsSz6tCLsZufyXSqMKWatAMm61swXHSNQ6M3LDl9qyRukn+ccnLpBz6HibIO?=
- =?us-ascii?Q?JnO7qYCpxWT2OyulMWnAjz9SyUnknLdS2VTJ6jIKliy2ugm7H+FYatn4lKLu?=
- =?us-ascii?Q?w3ijefLHSGASCVN35eyKnhuc77R/g/5x97Q6qdRC6IpHLN5ZrG1WbiSSFieQ?=
- =?us-ascii?Q?EgMvqil2UAJN4qV5Jh+Acx5Om73Pk2MloJ6fG+6i0dGvkwNP646DKkDPUYmP?=
- =?us-ascii?Q?15o6EcPw3mREW6NWugn3vHnLVsH/n/jkNe1XMPLWvYfmlYYAp2sZNJTrmpIP?=
- =?us-ascii?Q?lGtU34E/WXZVOdtEQKf+1OsGN+EcWAs/Tmt98jsfMET523yv2wpRvP1ZQMSR?=
- =?us-ascii?Q?ZB7H3O/RIjfXzhoYcH/ZHmrgQ7kwCVHlIoTkUe2Z3ufTmpI62G9zJint2xCn?=
- =?us-ascii?Q?G5RD9m4EjYKMcc/0yvq8vtludImapngAtLqMx+gk76sofbVH1HIvzZhtfU+h?=
- =?us-ascii?Q?6+aWxLi3u25A2K4YgtGmk7f8tz1XVA27OT3Ubi1ZCUu10lIC?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5a4722fb-852a-40b2-4aed-08df546ec9ae
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:31:31.8106
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: H/3wGJK6dlkxOyagWCzLj84Bopm1laYiMGix4Iuj0yIRwTMcS4RIna+juwTYPFNB
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB176581
+Date: Mon, 07 Dec 2026 15:40:36 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: 
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
+Cc: "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ linux-efi@vger.kernel.org
+Message-Id: <be8419e0-10f7-44c9-b21f-1fd008cfd6fb@app.fastmail.com>
+In-Reply-To: <20261207141105.707421-2-u.kleine-koenig@baylibre.com>
+References: <20261207141105.707421-2-u.kleine-koenig@baylibre.com>
+Subject: Re: [PATCH] efi: efi_embedded_fw.h: Don't include <linux/mod_devicetable.h>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 11:41:38AM -0800, Jonathan Cameron wrote:
-> > +static void efi_kaslr_copy_kernel(unsigned long image_addr,
-> > +				  unsigned long *free_addr,
-> > +				  unsigned long *free_size,
-> > +				  const struct efi_image_info **image_info)
-> > +{
-> > +	unsigned long kernel_base	= efistub_kernel_base(*image_info);
-> > +	unsigned long kernel_size	= efistub_kernel_size(*image_info);
-> > +	unsigned long kernel_codesize	= efistub_kernel_codesize(*image_info);
-> > +	unsigned long kernel_memsize	= efistub_kernel_memsize(*image_info);
-> > +
-> > +	memcpy((void *)image_addr, (void *)kernel_base, kernel_size);
-> > +	*free_addr = image_addr;
-> > +	*free_size = kernel_memsize;
-> 
-> This feels like it's in slightly the wrong place.  The allocation
-> was what made these necessary to free not the copy.
 
-I put it here to avoid duplication, the copy is mandatory because of
-the allocation, and image_addr/kernel_allocsize is always the size of
-the allocation.
 
-Probably the function name is just misleading, I called it copy_kernel
-but it is really 'finish full allocation'
+On Mon, 7 Dec 2026, at 15:11, Uwe Kleine-K=C3=B6nig wrote:
+> The consumers of <linux/efi_embedded_fw.h> get a definition of all
+> *_device_id structures via <linux/mod_devicetable.h> despite only
+> needing dmi_system_id:
+>
+> 	$ grep -Eho=20
+> "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxiliary_device=
+_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device_id|css_de=
+vice_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_mc_devic=
+e_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3c_de=
+vice_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_device=
+_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_de=
+vice_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|=
+pci_epf_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device=
+_id|rio_device_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_dev=
+ice_id|slim_device_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_de=
+vice_id|tb_service_id|tee_client_device_id|typec_device_id|ulpi_device_i=
+d|usb_device_id|vchiq_device_id|vio_device_id|virtio_device_id|wmi_devic=
+e_id|x86_(cpu|device)_id|zorro_device_id|cpu_feature)\>"=20
+> include/linux/efi_embedded_fw.h $(git grep -l efi_embedded_fw.h) | sor=
+t=20
+> | uniq -c
+> 	      9 dmi_system_id
+>
+> So replace the include of <linux/mod_devicetable.h> by just
+> <linux/device-id/dmi.h> which is a cheaper way to get dmi_system_id and
+> gets us one step closer to remove <linux/mod_devicetable.h>
+>
+> Signed-off-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
+> ---
+>  include/linux/efi_embedded_fw.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/include/linux/efi_embedded_fw.h b/include/linux/efi_embed=
+ded_fw.h
+> index a97a12bb2c9e..fb1f4b066e1e 100644
+> --- a/include/linux/efi_embedded_fw.h
+> +++ b/include/linux/efi_embedded_fw.h
+> @@ -3,7 +3,7 @@
+>  #define _LINUX_EFI_EMBEDDED_FW_H
+>=20
+>  #include <linux/list.h>
+> -#include <linux/mod_devicetable.h>
+> +#include <linux/device-id/dmi.h>
+>=20
+>  #define EFI_EMBEDDED_FW_PREFIX_LEN		8
+>=20
+>
 
-> Could we set those two just before calling this copy function?
-> Means duplicating these two lines which isn't ideal.
-
-Yes, and yes.
-
-I'd rather leave it than duplicate
-
-Jason
+Thanks, I'll queue this up for v7.5
