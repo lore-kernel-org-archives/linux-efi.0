@@ -1,72 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796657841;
-	b=YeeXo8ucSYeYhSMykcSUpegcNZ0RAGO/D8E2COKKyK4yTeIcUNOIOoUcTaZFTrjTtVD6
-	 Y8iXjrwIS8mMPv6RjjE04Wk2znuBA1QZj2j0UgDjw0G9qVNB5Cmq0aKdh2PFnuRa0ICKO
-	 pILsoLmSGatJ0yGsPg0Dw6SRFbdFyCVXO2sAz9jexPbKv9DbvVDzEJhhRVLr9JTPEpI8i
-	 rlGdmA/+nW6PskoaDMbHr1MPovKad43YOAe6tEF9iw4mkpn+u8BRpvYlMicsGC4tVtkd8
-	 nRVT7G/Ne6tvTJn53GCp2wmOF814lKGaSlJawKvcypsiBzZDWVQrjen05ri0GOdAdeQ==
+	t=1796658561;
+	b=XDQvaXI+1qy33da87t2cGrxjCWPdYrmAOMvUknrpZYRxKLJsjWHBhR+XVc6pK9S8w1lc
+	 UzYeeZaxl0I3Cbwss44Ym/b9TLmOgSP47GyuoFrErHC1QAecDXHN+YvCvQMDraEaLQHg0
+	 RwAnA+cP3AgiUwss6q52UhIGrsBE/GA5HNIcmU08yKvXymAilJqRRx054ovwcj8BmhyH5
+	 XnPmDMthWOGWzJS/7gCJIPqgWVHp/ivcJ+lieMyFBHZ/bquwR14rqaXDIj57eYRdd6CuK
+	 Fc4IpwDrWpCqG6w/y36p6EwWZJUlz7g1a6uh5pghwX+KnmbLzW2tJrjOUbmMkQdabBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796657841;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658561;
 	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
 	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
 	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
 	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=XXwqxTsAOGFj0LwUUI2z7WeumYxDVQgUTk4LP3DbYrQ=;
-	b=QUR05ur1OBY5fud+PNGgfbe0lAVyq+ksyWS6CmAkrfsulk1GqpVTxAA4a0nWrNJ4Lbsz
-	 l83vcQJAHjK4lfe7Ej3nC7xr5/OapUWTMBJOQLm1L/7jbNLHvs+JZAl24+usyavpvTqgr
-	 dnlrNt06c8LHeiJaOdqQaSl0HG4OHpncVtONIn0hgiDY4GsPg0tDSpjuDIM+BkOH4hQyv
-	 86t5efvMsMMgqhQG4iPUyAQmVRwkhZHQaGH+MhCBq+rOaQmPD1KhJ2aSPbuiF2J2f3CJu
-	 1bXL2gFxK+UXV9v05jfv/uIv5lkwcFHVh2W+qPygvVvPHqMiJMvd36Z6JPIeninkhGw==
+	bh=ugmTL/XJrOj3w7m+RI3UdGBqw23sjQuiPUYGPX1yX8c=;
+	b=vNubOu+tQxhh6fwD1TXe6vyqqGIw4D19ihzoyCr6SXjN79Jx9l3852VKSiduZytI4Nf1
+	 Vf67OdNocNrM4JeJ/ppKjoERgeLVe+XrYbdl6lzj71QGw+8Yp4TCNdyiVX0+CkCBX2zbn
+	 890UlArhtyEsXIIPbz9RXOf4fVqaqXDbFdZ2Gm8YuAQqvxPjg+fIJv+uVsZAyQcsKzXXc
+	 HXkP6MNSrQnEnVFDLKyzIzrWEQyuOAvcZTkEl35pHlby2ynnNWUHwbvi+VfCVp5xMWZuW
+	 v5UK2I4ZaJFEPtUp6LMERetLkwLacNasj+rvGVHBc9nc5gMPbMYoydzRc339KSwuazg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVdk88mm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0wFwKXS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9A5D606A33C
-	for <linux-efi@vger.kernel.org>; Mon,  7 Dec 2026 15:37:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 443F7606A324;
+	Mon,  7 Dec 2026 15:49:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jVdk88mm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAC481F00936;
-	Mon,  7 Dec 2026 15:37:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j0wFwKXS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAC201F00A13;
+	Mon,  7 Dec 2026 15:49:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657841;
-	bh=XXwqxTsAOGFj0LwUUI2z7WeumYxDVQgUTk4LP3DbYrQ=;
+	s=k20260515; t=1796658560;
+	bh=ugmTL/XJrOj3w7m+RI3UdGBqw23sjQuiPUYGPX1yX8c=;
 	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=jVdk88mm6qdVCk6KOJMdmh+IAlKYjnSVk5EQHPofk3/r/WM0wNVF+QIJu7xWB3T/P
-	 7t7DitEyirGK1dl1vjkvjUQnGExSgD5Dt0GR6jeIkLPaPstjFWjYuPRX4cdy1+h6Vb
-	 h1DCMvi7Nm/18XEXc+tEnV9G+rJQyR0e7ZZNutwB3lRlFSxzgcyaBwhNUI683yZEBo
-	 L8IUF+8KminTZcUC3jg8PYrOgFnDxJQWF7gyXpJodQGmApCoFmD0AW2YrHXOSpjjrJ
-	 Ft4sLdaAA4nP20Dl3bifc84eVQBa9T3+6lJi52P3npFOIIE4FU6dm2nm0pjPLSk3k1
-	 Ea4/1HB+6Pb6w==
+	b=j0wFwKXSlBSA9aqmW6789X6bOOeoSXJWOAWXHSR5NXM2alKND6ukVWK5BNxafVZ1K
+	 6vpbZgHOtk/uZKlxrsBxgOMYV2qTY9QeZEQ5T/o7ofhCAKisDHu0nhnC+zOZrW8RjU
+	 sm0Phl1e6eByc3/LLH+UEaAEz+CANJtF3VGbpzTPVkZI6UXGuRZ8lsTO4dbESzX70I
+	 qQBFDW9i0o+YWIbm0StYmIIjhkc2oDlhNL7e/IvcNW4jffPBEWEKGlXFlWnLJ0SXqp
+	 kLCFuetwL+Ow/fkd25/lj6aB9oCBeQxyU1tn9X7Ey9MsizMK4cY3SGIWQKeTfPl8pz
+	 vGFG52+yzWXSg==
 Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 413C7198003A;
-	Mon,  7 Dec 2026 10:37:19 -0500 (EST)
+	by mailfauth.ams.internal (Postfix) with ESMTP id 38324198003A;
+	Mon,  7 Dec 2026 10:49:17 -0500 (EST)
 Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:37:19 -0500
-X-ME-Sender: <xms:rNIWa8VPFq8AEOvjTrmlnqsBE32YtanJPTDLEkIRnyzgYO3X6WDpww>
-    <xme:rNIWa7bIVdPz5-WOTOssnJritbNMOBj8txe6pbD7VXohGqhLKwgcpIoVRUMQhKXMF
-    yBC1IBls23tuVPLc8RK6XdpZWH-jQeEzmuCESz61pzjk7OgpZ6gIRSs>
-X-ME-Proxy-Cause: dmFkZTF+5KfV/BxeoTvhjw0WFJThpfeEktz1s0JxXALD6trOwwSQTuGmN1QnrjTbjtc5yu
-    SvJLTO8NdH5WBrHWLKyJ6k/Ix0yK7iaOr3oKa0REIq3YpBgLGCIYJm1eOFObL8TWqf1fd/
-    i5NnSiey86/GuUoMfMJFBzHYy/EUGOoxdOFJnZ9+iI95AidbwynsSk5aQ4UCDmg9DCEQg1
-    IcT7vMBjT/kESmAoZjt2h1hsJzBZ55HSqRhBVGNr6gLpwid/zbZqNzLj099za4rbxNWu+Y
-    PuVGnD88g2Le2L2SFVOAgvdOnnWcfTW4zESJJgyOhHHHmIaFQ8wj31oESa8lXVjm41DQZH
-    VHx+rQ4MX0iLQSeEm2uU86s3qZmQn+bDWlAXVilbeyII31P3oo4XCVR5TJh7y99tpOlYGp
-    dYrn+wG70neHa2ZkJtj+fHGTdF8OpKUAg+m26lnMWS+9u924+9c1T1Bew0U+deFxO5WZ2P
-    ijvCd4wB4NE4tXHpZ2x9b7KX8Pyo4gZd6E4rpj0OmD+LL2ZS4nn8c1IOWMXYZyo+BOCyHJ
-    Zo27EJv9Cw6xYaZi9hhN4RdQIrz4KYFKEFHb4tRL1Krrzey1GZOuFKWAmTgTJRg6QivYWW
-    hYXADTvwnHv45Ds2shvu9sx4pPlljXY1XOJOcGeoLn1blzSU6GSjLAuT680Q
-X-ME-Proxy: <xmx:r9IWa3clKEH00XDCuZw-uRycnWawEf-IzFPcyUAo_ftA4A8c300qqA>
-    <xmx:r9IWa5BIpkiH1Of3Ln1TNYlFcVT1rNrb41jOCeYQnSH80goJZyLAgA>
-    <xmx:r9IWa75-D-FqUwLR-r4vstnpcVtcJEWTZczuZDsb0tBBcmk-dRjp2g>
-    <xmx:r9IWayfoTY0RG3E2VakGaUEYzfHx8WDd4hy0A1mCag6m9BdVI7RH6A>
-    <xmx:r9IWaxt5PUUGZmLhFZKWIl8oVE7gJ1MyAfAnTT7UB3BUk-NWdFcl1z_I>
+  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 10:49:17 -0500
+X-ME-Sender: <xms:eNUWayN5vikp4PugrdYy6IrSHhf1t9WUfXVXupdHi_PvMcnI2NVi_g>
+    <xme:eNUWa6Y7dJpk1wlGf6Ic4iQyLJUI3rvxtWbkiD2zu_h8aMPE4NFVXvpvPumgOWvH3
+    _RZcdjNrJ-vX11M2X5skJ6EJheo6gxBehns4X5bG8b_QLWiyOQ6VvTg>
+X-ME-Proxy-Cause: dmFkZTE2a6DqUWkz6+OA/JI10iMeSMO+NgwmbEHxz2Qjp0RnV6pCMZFmF3dHCf43KZbS3T
+    SKjswWa0qmNtEIfcy1icDphMFoTxXM7LIxTY4jibAKUym2dSuRaxJE33NeRJYQIJj/XaZd
+    BurbvTd7V3JbGIkSUslvhyp6wb2Ev9r/Djv80c8ctQooL+lWQO7BaAEBrShEGDNtUtM9LZ
+    GzTEBUUa+lmGzb102DZZS0fPw2UQF6XgwBWvjQk6gAgWwoUrBICN5Ni9Ku1XOUYIEfvfNq
+    l4huhryNZjbpnxLA7OVJ90h4xsPu0RLqn5j8Wg/2+Mq4TSjmSqQHQzjpG71ZZJA6apq8ny
+    yYRGeegGoQZHI4CgFnKjmiqaqbGpTqPfLU1gGwg3GNI3+DIeWWPypAfO0gD7XpZTbEVxo7
+    rUK+7HCbEAAdUL8GB9d3XR1ALdTSc4NqPQfpiHMYhh+Ls/uvyAbag7WOiMST6ralGrCLc5
+    P/LCAsDoa5LwiVqPWeTG9Nf9J1zM19oOANoSZQimspWASKJ1SQ8wULtUHph3iKQdFBILAP
+    bQOHuZU6q4U515FHbaFoCc7xq0hYTzLqckUK/VJgEDzYLWTQFqkHG/TN8IKKGbc/CpqY4M
+    Mxvl6l1WO1ZDx0nLbldo6PK+F5EiRSE9jTsS35hcT//u6yLWShnJ4oCUSpHQ
+X-ME-Proxy: <xmx:fdUWa5Ffalj59k0MNL6hiyd7yIhCGMLLSownUZ9gVVoMRnbbaraDJg>
+    <xmx:fdUWa5KIC97MsfZMKvqB_DnTol34E1oK20gcH0TprAaUzgn5SJEWjg>
+    <xmx:fdUWa5YeXDzdX2U__EW8Be1uIjnco5B2wfgsHzRmcdxHIcKN2qC5ag>
+    <xmx:fdUWa-qB48a2lVINhb6mhPxu6-uCnL6pZY95XxJtaOiJdRRIdRTiGA>
+    <xmx:fdUWa5EN3qi0zniclRwIqMuEmoUX8JYQ6r7M15wIkbJo6YOTYqPa-Q6D>
 Feedback-ID: ice86485a:Fastmail
 Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 9DCD0F8009D; Mon,  7 Dec 2026 10:37:16 -0500 (EST)
+	id E1EAAF80093; Mon,  7 Dec 2026 10:49:12 -0500 (EST)
 X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
@@ -77,108 +77,52 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 16:36:56 +0100
+Date: Mon, 07 Dec 2026 16:48:52 +0100
 From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Jaehee Park" <jaehee3park@gmail.com>
-Cc: "Sebastien WENSKE" <sebastien@wenske.fr>,
+To: "Jason Gunthorpe" <jgg@nvidia.com>, "Alexandre Ghiti" <alex@ghiti.fr>,
+ "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ "Jonathan Corbet" <corbet@lwn.net>,
  "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>, dave.hansen@linux.intel.com,
- x86@kernel.org, "H . Peter Anvin" <hpa@zytor.com>, linux-efi@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <b36bfe77-7f84-46d2-9b9b-87f32585f32c@app.fastmail.com>
-In-Reply-To: <20261022153954.51577-1-jaehee3park@gmail.com>
-References: <20261012133712.618913-1-sebastien@wenske.fr>
- <20261022153954.51577-1-jaehee3park@gmail.com>
-Subject: Re: [PATCH] x86/efi: Drop stale INITRD table entry on kexec boot
+ "Justin Stitt" <justinstitt@google.com>,
+ linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+ linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
+ llvm@lists.linux.dev, "Mark Rutland" <mark.rutland@arm.com>,
+ "Bill Wendling" <morbo@google.com>, "Nathan Chancellor" <nathan@kernel.org>,
+ "Nick Desaulniers" <ndesaulniers@google.com>,
+ "Palmer Dabbelt" <palmer@dabbelt.com>, "Paul Walmsley" <pjw@kernel.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>,
+ "Shuah Khan" <skhan@linuxfoundation.org>, "Will Deacon" <will@kernel.org>,
+ "Leif Lindholm" <leif.lindholm@oss.qualcomm.com>
+Cc: "Jonathan Cameron" <jonathan.cameron@oss.qualcomm.com>,
+ linux-integrity@vger.kernel.org, patches@lists.linux.dev,
+ =?UTF-8?Q?Piotr_Kr=C3=B3l?= <piotr.krol@3mdeb.com>,
+ "Ross Philipson" <ross.philipson@gmail.com>
+Message-Id: <e1175843-d73d-4fc5-9b13-42008cbefa22@app.fastmail.com>
+In-Reply-To: <10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+References: <10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+Subject: Re: [PATCH v3 10/11] efi/arm64: Add a way to detect if SMCC 1.1 can be used
 Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
+Hi Jason,
 
+(cc Leif)
 
-On Thu, 22 Oct 2026, at 17:39, Jaehee Park wrote:
-> From: Jaehee Park <jpark@coreweave.com>
+On Fri, 20 Nov 2026, at 18:52, Jason Gunthorpe wrote:
+> DRTM is defined over SMCs, but if the stub blindly issues an SMC the
+> machine might crash. To do this safely and automatically, the stub has to
+> extract the ACPI_FADT_PSCI_COMPLIANT (without HVC) from the ACPI table,
+> then check with PSCI if SMCC 1.1 is supported
 >
-> The EFI stub allocates the INITRD configuration table in EFI_LOADER_DATA
-> memory. That memory can be reused after boot, but the configuration table
-> entry pointing to it survives kexec.
->
-> When a kexec'd kernel consumes the stale entry, efi_config_parse_tables()
-> clears the base and size fields at the old table address. If the new
-> initramfs occupies that memory, this overwrites 16 bytes of compressed
-> data and prevents the capture kernel from unpacking its initramfs.
->
-> Invalidate the INITRD entry when reusing the EFI configuration tables on
-> x86. Kexec supplies the new initrd through boot_params, so the capture
-> kernel does not need the old table.
->
-> Fixes: 6e62d1c6f2c7 ("efi: Wipe INITRD config table from memory after 
-> consumption")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jaehee Park <jpark@coreweave.com>
-> ---
-> Hi Ard, Sebastien,
->
-> I independently diagnosed and locally fixed this issue on October 6
-> while debugging kdump on an x86_64 L40S system. I was preparing to submit
-> my fix after internal review and found your October 12 proposal.
->
-> In my case, the stale INITRD table address overlapped the capture
-> initramfs. The capture kernel reported:
->
->   Initramfs unpacking failed: ZSTD-compressed data is corrupt
->   Failed to execute /init (error -2)
->   Kernel panic - not syncing: No working init found.
->
-> My local fix invalidates the inherited INITRD entry in efi_reuse_config()
-> instead of changing the stub allocation. With that fix, the capture
-> initramfs checksum remained unchanged through successful unpacking and
-> kdump saved a crash dump.
->
-> The tested version also removed the data->smbios early return. I have
-> left that change out of this submission to keep the initial patch small.
-> This reduced version has not been boot-tested separately. It retains
-> the existing SMBIOS guard, so it does not cover SMBIOS3-only systems.
-> Would you prefer handling that guard as part of this fix?
->
-> Would invalidating the inherited entry also be useful when kexec boots
-> from a kernel whose stub allocated the table in EFI_LOADER_DATA? The
-> allocation change appears to address the lifetime at its source, while
-> this change prevents the incoming x86 kernel from consuming a stale
-> entry created by an older kernel.
->
-> I have not tested the ACPI reclaim patch, so I am not offering a
-> Tested-by for that patch.
->
-> Thanks,
-> Jaehee
->
->  arch/x86/platform/efi/quirks.c | 7 +++++++
->  1 file changed, 7 insertions(+)
+> Implement a really basic ACPI walk down to the FACP and pull it out.  Be
+> strict about parsing the ACPI. Put it in the drtm file for now as it is
+> the only expected user.
 >
 
-This should be fixed in v7.4-rc6 by
+This is fine as proof of concept code, but not for production.
 
-6863183e8b65 x86/efi: Disregard the INITRD and MEMATTR config tables after kexec
+We shouldn't have to parse ACPI tables to find out something that the firmware
+should be able to tell us directly. If no protocol exists today that can help
+here, we should define it and make it mandatory for systems that support DRTM.
 
-> diff --git a/arch/x86/platform/efi/quirks.c b/arch/x86/platform/efi/quirks.c
-> --- a/arch/x86/platform/efi/quirks.c
-> +++ b/arch/x86/platform/efi/quirks.c
-> @@ -615,6 +615,13 @@
->  		if (!efi_guidcmp(guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID))
->  			((efi_config_table_64_t *)p)->table = EFI_INVALID_TABLE_ADDR;
-> 
-> +		/*
-> +		 * The EFI stub allocated this table in loader data, which may
-> +		 * have been reused. Kexec passes its initrd in boot_params.
-> +		 */
-> +		if (!efi_guidcmp(guid, LINUX_EFI_INITRD_MEDIA_GUID))
-> +			((efi_config_table_64_t *)p)->table = EFI_INVALID_TABLE_ADDR;
-> +
->  		p += sz;
->  	}
->  	early_memunmap(tablep, nr_tables * sz);
->
-> base-commit: 7be4bc52fd9e0e55dc9a2e0232b89427d2c4b614
-> -- 
-> 2.54.0
