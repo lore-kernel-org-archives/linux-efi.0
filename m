@@ -1,69 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796554933;
-	b=BR509r8WTqu4PkmcicKUCLI67JpHIPcR97CyHWsLr9bD7mcWeTpi8H71PdUnPOCP04Mw
-	 84nQpx0hyD9pk1L7nFqaUtPdaivkQUts4OfagA5dWPfboSjXtVFfEljjr7XD498mrFIHc
-	 gNER5H86Fdp+3TQhTpb6lnpJIAkoC9r8PVEyZ0BpPTtvbOnlbUVQ8fJRz0rS8MBLmCq9P
-	 ijonl9k9u8PvJxMeqilB8vgO/uJ7Mo1l07qqI+sWtI5cgpaZid24l2rOkQX3ziRngmi/7
-	 Z6PXEGVBCksLev2fX9L/+fdrhEbb2pBoBUPe5qKOVFRvs63xODeyCK6xMcZ/IUESx8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796554933;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=j1YcKDmDvQ1Erzg+vcd/RQFexHkJjmX43eeVVYIBojY=;
-	b=Sqr/rjHvF18t/Q85ZDVVlrwZ4qsvGa/EZIA+vL/qtWOD1Tvb2Y9g12fuCnTW/MHB/uR9
-	 oA9XLjpxYqftIigE++/ZlCVPGr6+TQ/H0DXY9D87LJ+jQOt2MQQJ4wHTsrigSrODwmKFB
-	 BClhYIbeKBo8Fl8vtKXNTWgpG5YMagCFFNEKAbLyXQc9Cw78BqPlYvPMacwkqSm7/87Sm
-	 U+0tZkt6NN2W3RSejjmTBd6PrqcIxYS8vz/wTIh/Y42poAjDKkCtHST4T2jM9vpjERU9v
-	 bKK9kTy3uolkd5zEpzqFAwuDnh6fa8To/Utj/YtJU86QwD8scckF8H6aBkax5MWGkng==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNJHqsIt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796632480;
+	b=l4LwudS8RxskJ0NtIU3ibpkHqe/5psNXrvORnZDqGno40ANVpdVQ6gZx+o4FYsAW8rZj
+	 dYQokrxUsFSSuQZCwTrVPajn+TyknWta7wBWB+7ztZtGWBcMxCX6NUHgYDEiYKpifRjdm
+	 c22nqbirtZfbOJVeilZ/1hFhsigDYJNi/SLZV18pg2rO5bJ1oe8kd1nFbOA/8AqcMgxTt
+	 irXrfe1Cwlc5Bo4Df94Zvb3xNhlGlJzFkIEFOXCBzWIOINmSgYAKcVmKJYgzbVWPmu6uU
+	 plpVRkSGrnvSR0kZYQ2j+nYdqyLcoD9iyve3YDBWoh2p4cJh/7S+ISCKaKrvAUmVPjw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796632480;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KfH9wuBOWQmo02SwuW8UjGJDx0vqlZQVcSfimj+kNkY=;
+	b=31l0MTRVPpPG5cEnU2WJuKprmvNGDU27aoRzSLKzlJ9f4aFgpx+oEQi6AlizFAfklicX
+	 Tky9Hh0B/9epGAG29FVBuoKZtBEq6WQXAYHtkN264tBlogG0CXO4TQAvDZ2jQktuytH21
+	 /N/RRK1FlrpY1QoBimCa90U/fvE8KRMvVG1XTzQJxsrLjrdPLPdrac4q12Dvd5O7BTP2q
+	 /RrgXCjEIMYDNq4IjgcHpS+dghiLspqzF6rpJ+IicG0ck9li3HwD+Fu7yggn+xNGqhddK
+	 8QY2qFiaZ/zM7GQ75rGP3maKO4h2jQguPp5Me3pSBOECixNHUsRf6ht/ukYhEKxu5bA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pz1rOcVX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.13
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012013.outbound.protection.outlook.com [40.107.209.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABD1606A31F;
-	Sun,  6 Dec 2026 11:02:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 353BD606A31F
+	for <linux-efi@vger.kernel.org>; Mon,  7 Dec 2026 08:34:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 353BD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aNJHqsIt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD89A1F0093B;
-	Sun,  6 Dec 2026 11:02:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796554932;
-	bh=j1YcKDmDvQ1Erzg+vcd/RQFexHkJjmX43eeVVYIBojY=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=aNJHqsItJvsisBMOZD1Si4WezAWYWfEcLZS938v2j7YcduPG9h1x5hAbvi5gJpMv/
-	 PwzQZNQaMqkDIpa/Yszc7ImM2oUkiWg8bszwCaaKf2Y99sOE3lz0EenqjfWhwWgKN1
-	 WO7iPUATtKTZ6iLAGT8rl1DrHBuXIxHjN3wlgG2rcTfdF7KATDZ76qL0tl3otVEWWQ
-	 MxgcaqrarNtp3PVhyRScOOtmxG3WcxPlB0X3FEl7dk/T73lLsuS6ojsvtecH4dzDd2
-	 EYt9gg2liwcn20qVk2fflnn1g3uHoXAGF053KUvWwYwF9vcOqA0jz9oftsxKk+/HFu
-	 vLuh1d3osrCWg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xaA0P-00000007jbQ-3Lj5;
-	Sun, 06 Dec 2026 11:02:10 +0000
-Date: Sun, 06 Dec 2026 11:02:09 +0000
-Message-ID: <86o6aywu32.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Christopher Obbard <chris.obbard@oss.qualcomm.com>
-Cc: Ard Biesheuvel <ardb@kernel.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	linux-efi@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC] efi/libstub: arm64: Disable pointer authentication on the ThinkPad X13s
-In-Reply-To: <20261205-wip-obbardc-qcom-x13s-nopauth-v1-1-913a21a18286@oss.qualcomm.com>
-References: <20261205-wip-obbardc-qcom-x13s-nopauth-v1-1-913a21a18286@oss.qualcomm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pz1rOcVX
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DpBkgHyHgFTZRoqfrACsObQOnAaZQszb7nNtgU+y05N5p8ELy8mFZWuR9Hpbl34DAmO/YPeyMBCU6e9K2BM5rA9emeWKGdlYSWvclG1wDRAsEV7bJJyo6Zb7vuJMQkdvFS/POvTDml/vkZTgEgQdvrM1Lz0x/PRGk3lQfuehkbllrtlWVXt23O2BccJHUdha8fkgJIkLmu06ADxjjyveHHDLZA6ZTk8qeNKE/qT0nZ0XDVSfOnHiB052XXcaSucyimLV39MSzixo0gKhuI8GrigjZCqxQE1JdXnC01g6576JL5iedDdTxjZZ8A9WceIfc4+x4Yza6m8GRcmGXw8Yjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KfH9wuBOWQmo02SwuW8UjGJDx0vqlZQVcSfimj+kNkY=;
+ b=H93rtpJx9uCOsyD7q2eLKfj+7ulZ0MBMpELj8TksHmX5w7uosj7J+tCbz+5Q4MJioJb/t5V3In8g9sfGi/lyzDs3i+eeR5Ozh3HavEhKxHIyOaHYHDTLEubU5sh208MvO51jvASI2zSzfJW4YPBIxcXq95uf1PKpSFE80CvbsEI+y3UQQhnlWb51/ZeSu0KoQaUuYFWNTCpu1+wPyoPvBLGO7oBAmVe7C3wMQcCOp8np99u/dOCcBwsawu9TutOZakPrcHYJuFKoFaWSEkYqMozfHtuiXwTKKWysJGhwgA+IT5yF8EA4cWJIbIPQgdmpgTO95JL3r/9lg06hafk+aw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KfH9wuBOWQmo02SwuW8UjGJDx0vqlZQVcSfimj+kNkY=;
+ b=pz1rOcVXdqa57iq28ue1uzpXPH23OOuAfsLbhpcNGeA7vZhfqd/AEEFesgdREzfaGXDl1991HVH1zs2pwNPAG8BL9jPBw5S/8XXMOFSuvvGfock+e0wy02e0wJ24h8z6IVpUf+Xz+lgm2bvlct5DF1YzChOer1zH0zO3Yt3SbyY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from IA3SPR01MB72172.namprd12.prod.outlook.com
+ (2603:10b6:208:715::11) by CH2PR12MB4086.namprd12.prod.outlook.com
+ (2603:10b6:610:7c::19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 08:34:36 +0000
+Received: from IA3SPR01MB72172.namprd12.prod.outlook.com
+ ([fe80::9da8:db43:9b9c:5aab]) by IA3SPR01MB72172.namprd12.prod.outlook.com
+ ([fe80::9da8:db43:9b9c:5aab%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 08:34:36 +0000
+Message-ID: <1451c0b1-d58e-4a3b-bd2e-4ef2f3b243b8@amd.com>
+Date: Mon, 7 Dec 2026 09:34:30 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] Documentation: kernel-parameters: memmap= and mem= in
+ confidential guests
+To: sashiko-reviews@lists.linux.dev, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ rdunlap@infradead.org
+Cc: Arnd Bergmann <arnd@arndb.de>, Dapeng Mi <dapeng1.mi@linux.intel.com>,
+ Marco Elver <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, Ard Biesheuvel <ardb@kernel.org>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Mike Rapoport <rppt@kernel.org>, linux-mm@kvack.org,
+ linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
+ Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+ Karl Mehltretter <kmehltretter@gmail.com>,
+ Dave Hansen <dave.hansen@intel.com>
+References: <20261204105341.252273-1-pankaj.gupta@amd.com>
+ <sashiko-outbox-251420@kernel.org>
+Content-Language: en-US
+From: "Gupta, Pankaj" <pankaj.gupta@amd.com>
+In-Reply-To: <sashiko-outbox-251420@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0310.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f6::15) To IA3SPR01MB72172.namprd12.prod.outlook.com
+ (2603:10b6:208:715::11)
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -72,70 +109,94 @@ List-Subscribe: <mailto:linux-efi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: chris.obbard@oss.qualcomm.com, ardb@kernel.org, ilias.apalodimas@linaro.org, andersson@kernel.org, johan@kernel.org, linux-efi@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA3SPR01MB72172:EE_|CH2PR12MB4086:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0cfc45ea-b688-49b6-0568-08df543cecd2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|7416014|376014|1800799024|22082099003|18002099003|56012099006|261028144727099003|261022105027099003|261026121527099003|261026140227099003|10067099003|261009223027099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	fkThmw0NjrC0zPOcLTtUG0BJexOFXpxqZ4bn6zwLDvucpwm+R5FPhkz5De1sJudSUgJe99CO0buHvhR2/j+GthizDKvRgs5G+i5Pfr4Yt+K38rWYgIfI0GN+GhGtj+dyxFljYLs6p3G87Hwv5BRxYw0J0PpA+04CY2s07e2rbmzT7K4C5ClfOAK93OFv//18AQm86S4ODex5PXH3dcYwuXbqWBclfz3cePheZD4Hfjsysr+m4rQRlexC1l5DnjWrVv0iRP9WtwIb098xNKUk3WHKhD60N7Wffb9TMGlBdoc87drogqOJHjAbc3I61TTHNhK/NBDWcnc/1LRPLEZYSihv9S8p+wMGS3mCdbdEPhPVNCEb+EzIhg6dqNPJBuebYNew+oeRwQs0rUUvZzsuFkgCJxvccG8Ht7I+4doK0+lwgCYhZhYuKe4CVDkg0nTAtfRUPWPue6sHKsQ8hI4t4wsNdh3FwhznvOtPISNpYemmWVwnoI6s4dwEADa+Ei3gr3AoK32lgflfgJcp3r3WaNQMvQvbHfI0CxSVQSiqMxI7EAv8Gv2ZQ6fCWKlnMYkFLNpDnJ0X8/NLxuK4Aceidg3SEGuvv/BPfGDFO5jmicTF0AbHrxEvEyGVEFtws1LN
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA3SPR01MB72172.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(376014)(1800799024)(22082099003)(18002099003)(56012099006)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(10067099003)(261009223027099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?cE1KQmQwUC9KbFEyZTBZNEFrSEZPTVZOYzBwOXFUajB4dk9maU5CcWFiYzdo?=
+ =?utf-8?B?MjQvZU12Q2Y0UEJZVWFHUitYb1FKdUVKZHhGVVpKZGlmOEdWak8vRHhRT1g1?=
+ =?utf-8?B?Q2tRRUhta0tReHYyeU4xcWZvVWRYdzA5enE1cm1VQ2JkRzEvMFdWc2ZEZWli?=
+ =?utf-8?B?NmF4R1RpZHVwV0ZCbnpiNkdaUkZQUzVZUVZGVHkwcHlUYnAyaWZGWXBhOVhR?=
+ =?utf-8?B?RTA2ZmltZWtYQ0JpWmtaKzkwdm85NnJ3ekptRFgwQXZJNWpnN2daK3lYbGk3?=
+ =?utf-8?B?Q3hRdldDWUo2dThMbGprTzhySEdVUU44Q2x2bHF3KzZ6T3RXeGc2YVNKVUQ2?=
+ =?utf-8?B?OEZmazdpdVRoM3ovTjFmTjhWL2hYLzlLZVhyUnloTUhhMDNQejRXT2xmc0o2?=
+ =?utf-8?B?QytMNUxWNDFtampNTmlFWUN2R3cwUEVSdGEvaVBqNi9kRTUrS1RwWGNNSEpx?=
+ =?utf-8?B?YmpGZGtsdTJIUXhFYVk1cFYrcGtGZ0NKSVJkNGhzSTNxQTIyUUJzbU1OSGxP?=
+ =?utf-8?B?Lys4M2lVZzJTUjlGS3IrK1VTUXdBTkhHN1Y5ekpVU0hZb2tFKzdmZW11WmVr?=
+ =?utf-8?B?WE1vOHhkcm1pNVAvOXZYSEZOVVpEc0MrYXhXVXU1aFJaWkNWTzFzbjAvMWl3?=
+ =?utf-8?B?V0tOZkREMCttV0VucGdVU0hyTHkwZVN4QlZtWjUrTy9qKy8xemI4S0VBbmxw?=
+ =?utf-8?B?aXZsMkFXSlBQcnZPT2dFSXphTzM1NkZwUEx5WXVDem9DTkZOUlRJaHpCd0FP?=
+ =?utf-8?B?NUFQOStTSGdsdmo3UGZlQk9KZWtlRlJjYWxqQTdCSnZXNzNXUHZDblg3K3BT?=
+ =?utf-8?B?ckhhRVBRYlJOMkhlakRjL1F5VlF1SXZFNHQyUUNBbDI2VjZGQW9Fa0d3Kzd2?=
+ =?utf-8?B?MWhOTTN1Tk1vWDRkZmRnMlF4NFpmaU10SVlZWWdwWnpWNGg5TWpkZmFxNnNr?=
+ =?utf-8?B?YjBsZmJrK25KdUg4NzQxZkd6Mm1RK2xqcldzaDVQT0RFaXJ0NHFURDB5SEdL?=
+ =?utf-8?B?bHNoOUpmdGpmVG41cWNFTWttNis1b1hySythdXNNL0hoLzlMUlRNZjFCaXVx?=
+ =?utf-8?B?NFpObVZpcWN0TGZTdXdtdEk0ZVZudlZIR0VYOWE2NyttVnlTN0l5aUgzVjdz?=
+ =?utf-8?B?UHk4MnBoOXZFaEQzcDljYmVoaG9OdXNBeVBNYXRoUVg1NHh0TnV0WFRCWkR0?=
+ =?utf-8?B?ZUNHejNoMlZYeVExeVNhNk1Qb25oT1dpZjkvemd4c3U1UVNsVENWc2kwMVg4?=
+ =?utf-8?B?VExhVkJ6bGg3Sm5LVEM0ZUlVVmdwZDJDZXpLZEZFUTFwcit3T243eU1sOEt2?=
+ =?utf-8?B?NTdzR1l6ZUFhTXJ6WVMrOTdGbUIwSXdUT2ZDRWdRQ2ZwZCtZZXF5b2lUSXEr?=
+ =?utf-8?B?UmtRSWRqMjBUeTF4eGtMK1Njd1llT1pYVWhFeFRPRmpJNDQ4eGdvdkptc0Vj?=
+ =?utf-8?B?anZsaFl3dkNQek9zZjQyZjlIN01vdlViS2czR2lNRCtRQk1kcUk5anFKQktk?=
+ =?utf-8?B?MVF3alZOSGJCQ3ZsdXByMG1odjhwdEs1UUZaaTVSd3dBdFhJZUhtYjJSNk5L?=
+ =?utf-8?B?akxuSWFaZWJPNDVBeDBWL0JKQVB5b01FQ0twY1p5dXFhc05POFpEeGR4SEZr?=
+ =?utf-8?B?OElMUWY2YzdwMDdjZnFpOHNCdWRvVGtQUFRXWGRiZHJ1cWlHR3NwckVIcjZB?=
+ =?utf-8?B?M3IxWUVSMm1EcExPWmo0dmdDNm55U0ZuYlFZRmxHZlZpVjV3a2thbGx0dWJu?=
+ =?utf-8?B?bzI0QzlROWtmeDd4YkhYbXdMd25pNmFsRDBLMU56enJ3MDVUVyt1MmxYbmFn?=
+ =?utf-8?B?Nm1hZGRTU0FQd0FaRG5jN0pOdElLazhKZnplelBNTnJXdkZyY2R6OUlxT2pD?=
+ =?utf-8?B?NFIyOGpUUERHalRuTVFyU0dpbzc0aTRmZHlITlFNaWIwazRkU3B4blNWN2NI?=
+ =?utf-8?B?N3AvZWQ5VWxuZ0VpRHlFci82S0g4dlJ5eGlYYXRhN1MzbjhOc0FWaldoZ1Jj?=
+ =?utf-8?B?MlF3VUJnbnExRTRvS282Z0IzbS9UdmlqMThXMldydjZwaDYzWUdLM1ovbjRO?=
+ =?utf-8?B?bkFNK2sxd29aL3BhVm5xRFB1dmhWd0R6b1poa3hpemRDa29uVEtkQXRsa1Nm?=
+ =?utf-8?B?d0dCclZhRUgxSGVtY1k0NWJiVllBek1jN0kzMTZETDNYUElHZS84MVJwZWEr?=
+ =?utf-8?B?M2F3aTJOcUpKQ3lGNmtKQ2IyRkJtd3lUd1puTmFHOXRwaTNYVUpWUlorMi9K?=
+ =?utf-8?B?YUFaczQxczJPbHRDZk5qbVg1VU13UXpmdGNmdVE1Y3BaWUFYdU11Q2hiTGxt?=
+ =?utf-8?Q?noJa4vHnJN+UKygK7g?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0cfc45ea-b688-49b6-0568-08df543cecd2
+X-MS-Exchange-CrossTenant-AuthSource: IA3SPR01MB72172.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:34:35.9552
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 51owa49HOKwuyBSu3jPAY7bSOeAb0d8N+4Vu+luV0oa7XXcUjsYMnKky0WiAPALclb+JOiGgKhMRkMnCipBRpg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4086
 
-On Sat, 05 Dec 2026 18:50:43 +0000,
-Christopher Obbard <chris.obbard@oss.qualcomm.com> wrote:
-> 
-> The Lenovo ThinkPad X13s (sc8280xp) firmware appears not to let the
-> kernel use pointer authentication, and the kernel is not known to boot
-> if it tries. Today every user has to know to add arm64.nopauth to the
-> command line, and the X13s wiki, the Ubuntu X13s GRUB settings and the
-> Debian installation guide all tell them to. This is still the case with
-> BIOS 1.67 (N3HET95W) and 1.68 (update N3HUJ26W), the latest at the time
-> of writing.
-> 
->   ARM Pointer authentication is not working (needs firmware fixes,
->   disabled via kernel commandline).
-> 
-> The stub can already identify the machine from SMBIOS in
-> check_platform_features(), but has no way to pass an option on to the
-> kernel. Add efi_quirk_cmdline, which check_platform_features() can set,
-> and put it in front of the command line before the kernel is booted.
-> On arm64 the command line goes into /chosen/bootargs, which the early
-> idreg override code reads, so this works for options such as
-> arm64.nopauth that have to take effect before the kernel proper
-> starts. The options go first, because anything after "--" is passed
-> to init. If the new command line cannot be allocated, warn and boot
-> with the original one.
-> 
-> Set it to arm64.nopauth on the X13s, identified by a manufacturer of
-> "LENOVO" and a family of "ThinkPad X13s Gen 1" in the SMBIOS type 1
-> record, as reported by the 21BX, 21BY and 4810 machine types. Check
-> the record length before reading the family field, which older SMBIOS
-> versions do not have. Only do it when the kernel is built with pointer
-> authentication support, since the option does nothing otherwise.
+> Documentation: kernel-parameters: memmap= and mem= in confidential guests
+>
+> This commit adds warnings to the mem= and memmap= entries in
+> Documentation/admin-guide/kernel-parameters.txt stating that these options
+> can and will break things.
+>
+> Link: https://lore.kernel.org/all/96be8f5a-8f65-48ff-8263-1d5d5f706354@intel.com/
+>
+>> Documentation: kernel-parameters: memmap= and mem= in confidential guests
+> [Severity: Low]
+> Should the subject line be updated to match the generalized warnings in
+> the diff?
 
-I think there is a misunderstanding about the purpose of the override
-command line options. They *are* the mitigation for indigent firmware,
-and should never be added by the kernel itself, stub or otherwise.
+The commit log provides more details about the probable issue, so added 
+hint in the subject.
 
-The manufacturer could easily fix their FW and be done with it (in
-most cases, this is a single bit to flip in SCR_EL3), but decided
-against it. This is their call, but I can't see why it should be the
-kernel's job to paper over this. And if they decided to fix it
-tomorrow, we'd have to add some more tracking to allow the feature.
+Alternatively, the commit subject can be fixed up while applying:
 
-Do you see how this completely fails to scale? Because this is not
-only this particular Lenovo laptop. It is *all* Qualcomm machines,
-which have varying degrees of broken firmware (pauth for all pre-X1
-implementations, cntpoff for X1, and I'm willing to bet my own weight
-in cheese that we will get something on X2 in the coming weeks).
-
-At the end of the day, this is about vendors acting irresponsibly, and
-the user should know about that. Forcing them to insert the override
-serves as a reminder that they are using a sub-par machine, and that
-they can make their money talk next time they decide to buy something
-to run Linux on.
+"Documentation: kernel-parameters: mem= and memmap= can break things"
 
 Thanks,
 
-	M.
+Pankaj
 
--- 
-Without deviation from the norm, progress is not possible.
+
+
