@@ -1,73 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796654461;
-	b=IIOBn4nLG3XTdvs8yzah+Qz53UvsgPYVuMYB4KACPQxYja2LoydPqK8EphV6jwNxaQLc
-	 SBbu5hBp+l8PTZO5ykh907ZpVJ5znLvkAq/Ddifzr5rJRi7DQx9IGRDDrh6TmwuhqUQyE
-	 wG/SsCey0UE59L4NLyGoibjCwsz/pcL5NKgQKIpdzz0l77VTLAXhci2DS6xUA0IAWN+3U
-	 Uvd3Rdv5JUKoQLak8Y1lYII5axeDfNxTT6o4Bo02HF41I1OqFfF9YZPfxhIR/i+VIQU8+
-	 2ppFkCJpdXh566C/2Gm/sJS2+SAXDjyqbnGHfvWNp7RpGOeM0m2RzMi4IVYsJURh/mg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796654461;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=Fkw8nmDW0l/z8YeqtJzQZVpCA5v3nbw8oVe3ljFtyEI=;
-	b=rQ/yHm2lj4jf8qT0SLL1I+l2X/TAV8pmu0IU6qUjWuT8S86vL2DJj296vvf60ccXNnzi
-	 QGrs/maGZ8JSiQyFcP7jDrLwhC+B8JXzhZJ90hiqXttxjrb3S93XU3nsw9i+Ac8CGZU3e
-	 hx9cVjtHC7SWfeNIrMMokz8Fdi5JE/5tc61pANM3lTv3St58yTiAmwqrhK4V9stn95dqF
-	 3FvdKBdlb1YBhjHaHV4e02L4sESmLo7AVellCVGhuO10uxmtAeVn+eELHrspj7zNgUIN+
-	 IZ4UmUHDvztk/ssmIMwGNvoQfe/TMnLoAMs5y5gO/S5tM9MWnd4Hk6XWoEH1YpongMw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="l+OW4p/p";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796655572;
+	b=YP4fmamY6uDB0vVr/2cw/4O32/9UODLZL2G1CXxlSZ1vp/JJeWp8YtJ1cZadxua7of6S
+	 IhLS5dNDO1muwRZUvFvu3MnQVJ0E1TfKAcc0sb/YLCOhtwDqC4NvJQOEXuJP7BPRM0Veg
+	 25EkCxQXc4OMkZ0aLiGhxkya05DhBhsdL1DqAlKFJNlh5t3GjQr/FRM//oOI17LApTU5N
+	 9qoYD1CkTc0HVSufloFBUtvN0bamU+QSRKSpld71NfwUEJJwKSGwqpAxOgwrqJLL9csvg
+	 B3tv5FAh4nY+5P5QXIPUm4Hc0ma5SdTbnMLWN6KsH3PySmeIHmWOYwOnJGHcxALuseg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796655572;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=dzZaNWgN1p/hQqoSojmKU3aN4jkdaOF9ibGMX8Cfrcs=;
+	b=ldepbXLMp5nwLS6kQxe3FnDrzvxEkcnUiOtNr62Fi5g6zLm44SBOU68vz5h5caJu7ilV
+	 Vey+2+Nzjzx+ewxkcGAMRAaKmsvQhdBKoV99YwxaaAJTQIheKA6tTC/GqkL7Rx38l8Hh9
+	 43zfvs7l6slZKOpHpSAybOAK+Rc3a5LD/SmsAAf1PaLrCEuphSSlgyhXo7Q+KXxvRDGTT
+	 HY8SUk4ua1hRpWNaN/HyNBLreOLXHHzCSaR2IA5kgdEoDzslmhX51Vq2DUmr19LyRdypd
+	 C6IA+iektAgtjg/rVZ1g2Kg27ynFZ42NH/0PeHyJ7M/4Rx8y/jINzAnFMMeiyq9TuyQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="BJaR/BKk";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.54
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013054.outbound.protection.outlook.com [40.107.201.54])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3293D606A33B
-	for <linux-efi@vger.kernel.org>; Mon,  7 Dec 2026 14:41:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9103606A68A;
+	Mon,  7 Dec 2026 14:59:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9103606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l+OW4p/p
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A06D1F00A14;
-	Mon,  7 Dec 2026 14:41:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796654461;
-	bh=Fkw8nmDW0l/z8YeqtJzQZVpCA5v3nbw8oVe3ljFtyEI=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=l+OW4p/pArCDLoGt+Q1aWPOkD81UVkDcxGrBZ4/T5S/CUeieQpD2tiGy5uk/XFmIw
-	 skHhaEMTq2+idxVGSa5nEyUfaGnoaV2o9570k2/+heUZ7bmZEVsiL3/Bi5jIb1oLAx
-	 /gaijOD3VZacq1lCEWGDKb/FXfOeOhjIXJIKGwi7ClO09fuOQJ6C/b17wnvoiRtQo1
-	 FvmqnJKNRJpMgTp5LBPn63zst1bJWlDPeREm53UF7O3LSubpB3O+GiJGaDL6e/0E3r
-	 eS+vvlIKyM5AbXS+VgnqcfdbJ+wfOVttP+QKtPrZr8pWsO9RVA3vr5sGx82i9mCJgV
-	 sM2BPrLhf/mgA==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id E6E45198003A;
-	Mon,  7 Dec 2026 09:40:58 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Mon, 07 Dec 2026 09:40:58 -0500
-X-ME-Sender: <xms:ecUWawEp9Jdaw_uqSjkl51XbR4Gcc_yyNQJztjBoqv4ZoTJLyCelCQ>
-    <xme:ecUWa0IvR5aHm4FOei2e3VVwLpoAsZkv1rONtnCBv5vGXSlnHn0YtX-eIqgUUuMkC
-    AbJt4gDB3CYQSqm64qbHubhzXK0OHw241-qIQbi07hxcsX3ybINALBs>
-X-ME-Proxy-Cause: dmFkZTGclIwm3FCXnEvCCqCaoK5Nrzv4JSEzJi+snMPAim73M9b9WvWksqBh8S0alTH+68
-    pktPRutH82wQNESVWsmrV7PcQ31AVOQ0HCQ5qR9Fzl+epfLDPMyAJZZ7wNGx1G/eNC+1mj
-    scq3mkjDX5MlaxgFOrmtbk/EFDbvBq0CAOPcc1+NXWiUI5Q4dMYcwIeloCTL1WK7oV9mFA
-    44QtJevM1iNTH83D/oOBUbsC6JpYsQet9waKFdcrTPe2nXb3BHojtVsn3T0ycYtIzUaoJt
-    y9/U5rq5VJXwVvPGlffJD4+DG67G+TltmjLUyEwl8ZzT7fgyZe0lklNnBAI7qZzH3+kMDX
-    TUUPTE4mjOTNheB7j7bQTd6MU+aw248ImX21BAiYYkaKScEtOxjVMdM/DukbnKGrbiPmMV
-    x2E9lRHhuTZQpbEu2htSeVJihYHv5jvanfM2/YCyQXI5+gZwrSEbgSs/k7azlr4Qqs7pN9
-    Emyrkzf+N6aVBRtdKg37RmYYvyaNA12iAqia8TRhMA/0n0/TtkhAdce2mDmx3Op3f4sLwF
-    /YKusQjgqeoEjyKrqmbfDIBWliPLHJRnCZUxF47p5F+s4iXjA0P1zgqIVy28qJ7Vw8eNax
-    SgqK/gXDbtg5Ty+Zcn5qnDnA+DVFmpzCpuzrxoRIA2JR6f1ra7SS6k3cpbkw
-X-ME-Proxy: <xmx:esUWa5Am8V8ulwRO_c7Cp7u0766bVFkgVQUHOVruSQXnGJbrr5Xr9Q>
-    <xmx:esUWa_RO3dfR8Z-jN60nNURaRDGeeqyduWoCgy5QDF8x9rcSdD_wXA>
-    <xmx:esUWa3pRe4mi8iIY6wm9kgCVVAhdUI70U_pD4RSk9t5ZmNCT-3Ztkg>
-    <xmx:esUWaxzOvkeyT6W0zj-lrc7DboOsc0k69Qxot7fOmgXiy9tAxBq8mQ>
-    <xmx:esUWa8LzDbHBV-KTmyksga3Evl-To-Ana-J1SCsCQb2TGxpfKP0nrcey>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 8D893F80096; Mon,  7 Dec 2026 09:40:57 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=BJaR/BKk
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Q571/XGx04WBjH5p8wEl5Rk8QY7hzpceMi47cECAOHX1/9SEUKA7jiE21vUftXNIXlndO4Y7Ni5fIWBk24nTd1AxPrbUyxo5pJ+kxGyE0B0IYO4RMbXvpBg5dwQYfcr0IkXrd6w/82rL686dSowibC5oJ2LrdGMQ/wPExZN/Ujxq/T1C4snhUlF4fuiiZMBITIQ3vVZfcR/TwHhnVvCJu8v7bgJwztc9eRopVI5c9w9oh+l5BKWLnvbh7OSFYOZMZOzf07f1480Fl25VTLbiTE4z+t2+rlPChokAcSwGvbzcs8z2YtBL4hNp5ylLqKu2eXZUme3cmU5r7m/hVtySLg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dzZaNWgN1p/hQqoSojmKU3aN4jkdaOF9ibGMX8Cfrcs=;
+ b=mJ5+HlmDVo7M1l6V8RHvIPhL2BPnsno3+t7rX7VDa+wR/e54xINgKdcEbUG6OuhnatnOmlekEW23scz77d/Jetxtlydl8EYA6GbSJNRu40e21gevumcaBx3K+WNbwer3eS/bRuFCGnaboEgztA8Fdq5XLIBTjsZ+AW8/lyBf//vXpl4CqFuvSv79w5Q3bPRgYskA55k1FdV0XF+Phoi8GaJDLQCQe3Vj8ratPlAMLyOWFrCGGhPpP3ampyANQ8zxOgx9CpcBfE+kswOy7iEgKK8wnFeO/aL6eDXpWra1uDZIfovOXEh8zizmdQ54XvLlCEOS8xNHsNcdPA88u/LVWg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=dzZaNWgN1p/hQqoSojmKU3aN4jkdaOF9ibGMX8Cfrcs=;
+ b=BJaR/BKkpdfDORJ3MYfIilXGtWB5o3jNFpCcNcOTdpH7GMoBye/vfL0i7fn14XPd6He8QWz1X9epNiSQZAwwN33RTCeBEjZUV5KiIzmRifzBGTe9bLkNr3OX98HeII/x5LBeHiWMgZ/GKAm+y11DfL6Ts9LGg1mnbLcJ4rERvokA1HfWDnnmvFrpmoQ50NcZhOd30otIL/pDSW4XjskXDOzv2u4uNVCdWdQvT6J9O+pO6PKS2S0cNO1ZJn8p1S/BD07bdVB/1sL9K/+DX2icDS4WV1fAfG4mbpB3htKTGQx3DEH5cdqz2VFPa58p4MEQeHslAp0mdRu5iBpuPCjg4w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by SA1PR12MB5658.namprd12.prod.outlook.com
+ (2603:10b6:806:235::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 14:59:22 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 14:59:22 +0000
+Date: Mon, 7 Dec 2026 10:59:20 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Justin Stitt <justinstitt@google.com>,
+	linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org,
+	linux-efi@vger.kernel.org, linux-riscv@lists.infradead.org,
+	llvm@lists.linux.dev, Mark Rutland <mark.rutland@arm.com>,
+	Bill Wendling <morbo@google.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Will Deacon <will@kernel.org>, linux-integrity@vger.kernel.org,
+	patches@lists.linux.dev,
+	Piotr =?utf-8?B?S3LDs2w=?= <piotr.krol@3mdeb.com>,
+	Ross Philipson <ross.philipson@gmail.com>
+Subject: Re: [PATCH v3 10/11] efi/arm64: Add a way to detect if SMCC 1.1 can
+ be used
+Message-ID: <20261207145920.GB17448@nvidia.com>
+References: <0-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+ <10-v3-22d1a1eb7d2e+17de-arm64_drtm_jgg@nvidia.com>
+ <20261202132126.00003151@oss.qualcomm.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202132126.00003151@oss.qualcomm.com>
+X-ClientProxiedBy: SJ2P221CA0010.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:a03:5db::19) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -77,68 +115,99 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 07 Dec 2026 15:40:36 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: 
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
-Cc: "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- linux-efi@vger.kernel.org
-Message-Id: <be8419e0-10f7-44c9-b21f-1fd008cfd6fb@app.fastmail.com>
-In-Reply-To: <20261207141105.707421-2-u.kleine-koenig@baylibre.com>
-References: <20261207141105.707421-2-u.kleine-koenig@baylibre.com>
-Subject: Re: [PATCH] efi: efi_embedded_fw.h: Don't include <linux/mod_devicetable.h>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|SA1PR12MB5658:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8dda59e1-6a50-400b-073d-08df5472ad77
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|7416014|22082099003|18002099003|10067099003|56012099006|261022105027099003|261021123027099003|261026121527099003|261028144727099003|261026140227099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	tVtjB0B4B3u/e56sYnMRb4PI83JCB7IM3EAeHijZm80uxFSEWMvNHFdrzEJzMxEQdCq0CxiQLL3jv9IK8xwGDlfjJDT1STqPNrdSYmhyR55QVac8FYMu7d/IPjvzdDsb++hb/dgL/54YqsxJ31AgRsB5mfEnd5gh+WBC5lMi5/8azdmDd/DOlLLTFBz9Okzgi1XEchJHy9oEHbVssJZq9cym7hWvI2UqA9f+BRXHyN0hrIvfzzjz51Yy0p5R1WcxQc+CPcC8TNXla8GE5wxMDSdZoSujxB1o8580AbZChvwZn9w3BnVxgPWkUEkyqzggI+TXF+Z3+vrHfLk9xJ7RKvfJ4KT1iCKMPyoQAIyjQFCPTopU7vjLrue/Tg+06xSEuTaN8wLQpFhQ9SIo8pYzebisH8AZkQ6aCrtMcFV1MHtJwP38mEA63ik+q4cXZ0S92jnI44goNbbwyjQ5sqrjM8pOdlDJD2LsQ742WzTwVq4uRpPmYKtcsqsc36Xk/fAZvUofdjnKHI1E6Bl3GJUj7gCujhORAKt6TJzMNlzWTNaWPExrHkGE4Giv5ZtPtHkgRTxGXWeSltbpalrcPDDMwbL+iNZ3Niv4tWuWK7tb0jCB/HdZj1sTc1ZN+Zdq4SlZ5rEF7CLf0RPZZ5mBsgCWV/jXdYYGhxM1z4VFj32tXos=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261022105027099003)(261021123027099003)(261026121527099003)(261028144727099003)(261026140227099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?SvaVx1jJih+0D6rTXti1QCF2v9A958xsBAFWvwqIqyQNFxccSH+zA+hVu+U7?=
+ =?us-ascii?Q?6eV6KBLQbzM1HD9UefoE7n5Zg53mQYMdNzE7gfghFGZRP5JQt6usiBRMVulW?=
+ =?us-ascii?Q?uK5+PW23Gx6nScGt+AnIB7yGAIHVklDKIpHZVoLWDotyn2MrLpEhQ2Jkvoae?=
+ =?us-ascii?Q?bDF21hJ+yZ1UixbudpmVJbXDYN96Xqrquy9viuC4jgy9J57KTQQa5V9HAR/w?=
+ =?us-ascii?Q?b/Ztb8BvfEPeAGZCf04gCURdVPUj9I5okczOWBRgYRMjV+V+3XnDFL2yVdMK?=
+ =?us-ascii?Q?QlRcBtGLEZWgvp9oJK1Df7HPDJN7wfNUuOTRV3yC+I4aD0U4HwTXhAgdPonx?=
+ =?us-ascii?Q?UXpKO3eDD4vVyQ5av6ZwICFR6Ap7c8ZfcRdxr1Vs1AEzP5WPox6DJZZAspAG?=
+ =?us-ascii?Q?2d6PxhFuER4dmpfiSsZkM6psGZCNQifz9R0eA5+xLuGLuy0sYri6HDCXHJde?=
+ =?us-ascii?Q?gmx7GVg5ht95shsA9OVzQdMCaf5Cwibck97Zal0/J2C1eNkClGLey1kg20Ei?=
+ =?us-ascii?Q?CwneIRt2occx7drMnkzxRN+5DduWsB2ZLpgL76F9ljUlM7q5K+bGfWOTuBYh?=
+ =?us-ascii?Q?7ultcY8O0OnaqGcjD46kybOGkjtVIP27tggcAo1betpYR+hxNU2IH2p9kKcz?=
+ =?us-ascii?Q?tdHtavq+LBtM0VLpmK//hGhmuWxRK0787Wbp08ACroz65f8fqpkXi03AJNAD?=
+ =?us-ascii?Q?71wcJX0fhMnxFSVTpGM8CkmXUZyIhdIXKXm+oEpFJIy5m6D4gjFYzs9xA9ww?=
+ =?us-ascii?Q?2eytE95lZlOsrgl3fv0S1LGqOAQxBAc120oiu8BkXJbGzKnlzvOU9RulbMeP?=
+ =?us-ascii?Q?ctnFVRhFmnAkZxH+6tDwuciMQ9qa8bTzUIvKpAAuExWLnPTa3NKfDhanMIqi?=
+ =?us-ascii?Q?lTHvVet3Kv8ylp3wp0CVGtouAbMONZqF8vsIYIACjCjAiycWov4uCjjPDu+i?=
+ =?us-ascii?Q?WDq1juP7PCsSiI7b7B5rNCbYLuh/ViRzxcKWqerliIVSQzIn34UkkiPlxnOT?=
+ =?us-ascii?Q?ECQq4f9HGMhVWWywzLUDD5GXLkuPBpfJ9O6yk7l0Q5cqJ2fdM3hie/itgmDt?=
+ =?us-ascii?Q?1q5WOpIal2dPyIcbOadowkg7j9YhBg//6f5uKFkIFC21Ib0MSL8RDtFj4Te8?=
+ =?us-ascii?Q?QyDYXijUy4UQKQ7Uva0qhzGSC6a29HmYO0vcNelXIfMVg/4RB+uKbnlNPJKr?=
+ =?us-ascii?Q?EraWrYgCC/17qFLRWC8yH2h1ZFM320XWtxI2Z3oEyoJ3M2kaQxpF76iwcUHl?=
+ =?us-ascii?Q?QJ6th7E2DHOFcXVZhtY0iQNn7l8QfOfvpyjRmePFy2KjAJVVvmpLy+1wUOY/?=
+ =?us-ascii?Q?qcDzmg0l9IhZVZHQIesWv33CzabO+MmIYnciK2MFMRs0idJDhl/5HX3KqEmc?=
+ =?us-ascii?Q?cRxVxnTJFaR675WzEsRlXJyUNoSLoopIrzqfeZFhsCBBhJS5rz/RYO/kxFuF?=
+ =?us-ascii?Q?WNvBOJG5hb0En8eA3TyYbNj8kJjBLRtDWBjTJbr0eJ4Vo9cnEHfnpApYAPv6?=
+ =?us-ascii?Q?33UZ5d1pWRPmYecRxbq0rcgOZr6CX36hkTRb/csZnDJwL1YR0NEUkuWvo77k?=
+ =?us-ascii?Q?+irXRhWlY910pwxb2gaGyg2PYAXpD0WGrKAxQWBUYyHqbBRCjie/2ClXzluT?=
+ =?us-ascii?Q?U4wBa9G0XLmBxKvqRbjkmGA1nZhumZQKX3zVr2FNeV6DV2lY8WwNGjKxtgPR?=
+ =?us-ascii?Q?Ori4dJsKIflFHJA29g0lzV04cVJknLcLR0n56AjgsW7KI9Z+?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8dda59e1-6a50-400b-073d-08df5472ad77
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 14:59:22.4644
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: uAze/fogZ13wkhmi8nFXF5PFIcZDNI+EXvy4phAb0eMbIvJOss4B/qsOm1KBDQjv
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB5658
 
+On Wed, Dec 02, 2026 at 01:21:26PM -0800, Jonathan Cameron wrote:
+> On Fri, 20 Nov 2026 13:52:03 -0400
+> > +static const struct acpi_table_fadt *
+> > +efi_acpi_find_fadt(const struct acpi_table_xsdt *xsdt)
+> > +{
+> > +	u32 nr_entries;
+> > +	u32 i;
+> > +
+> > +	nr_entries = (xsdt->header.length -
+> > +		      offsetof(struct acpi_table_xsdt, table_offset_entry)) /
+> > +		     sizeof(xsdt->table_offset_entry[0]);
+> > +	for (i = 0; i < nr_entries; i++) {
+> 
+> Might as well do
+> 
+> 	for (u32 i = 0; 
 
+Is it allowed? I can't keep straight what some parts of the kernel
+will allow and others will not..
 
-On Mon, 7 Dec 2026, at 15:11, Uwe Kleine-K=C3=B6nig wrote:
-> The consumers of <linux/efi_embedded_fw.h> get a definition of all
-> *_device_id structures via <linux/mod_devicetable.h> despite only
-> needing dmi_system_id:
->
-> 	$ grep -Eho=20
-> "\<(acpi_device_id|amba_id|ap_device_id|apr_device_id|auxiliary_device=
-_id|bcma_device_id|ccw_device_id|cdx_device_id|coreboot_device_id|css_de=
-vice_id|dfl_device_id|dmi_(device|system)_id|eisa_device_id|fsl_mc_devic=
-e_id|hda_device_id|hid_device_id|hv_vmbus_device_id|i2c_device_id|i3c_de=
-vice_id|ieee1394_device_id|input_device_id|ipack_device_id|isapnp_device=
-_id|ishtp_device_id|mcb_device_id|mdio_device_id|mei_cl_device_id|mhi_de=
-vice_id|mips_cdmm_device_id|of_device_id|parisc_device_id|pci_device_id|=
-pci_epf_device_id|pcmcia_device_id|platform_device_id|pnp_(card_)?device=
-_id|rio_device_id|rpmsg_device_id|sdio_device_id|sdw_device_id|serio_dev=
-ice_id|slim_device_id|spi_device_id|spmi_device_id|ssam_device_id|ssb_de=
-vice_id|tb_service_id|tee_client_device_id|typec_device_id|ulpi_device_i=
-d|usb_device_id|vchiq_device_id|vio_device_id|virtio_device_id|wmi_devic=
-e_id|x86_(cpu|device)_id|zorro_device_id|cpu_feature)\>"=20
-> include/linux/efi_embedded_fw.h $(git grep -l efi_embedded_fw.h) | sor=
-t=20
-> | uniq -c
-> 	      9 dmi_system_id
->
-> So replace the include of <linux/mod_devicetable.h> by just
-> <linux/device-id/dmi.h> which is a cheaper way to get dmi_system_id and
-> gets us one step closer to remove <linux/mod_devicetable.h>
->
-> Signed-off-by: Uwe Kleine-K=C3=B6nig <u.kleine-koenig@baylibre.com>
-> ---
->  include/linux/efi_embedded_fw.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/include/linux/efi_embedded_fw.h b/include/linux/efi_embed=
-ded_fw.h
-> index a97a12bb2c9e..fb1f4b066e1e 100644
-> --- a/include/linux/efi_embedded_fw.h
-> +++ b/include/linux/efi_embedded_fw.h
-> @@ -3,7 +3,7 @@
->  #define _LINUX_EFI_EMBEDDED_FW_H
->=20
->  #include <linux/list.h>
-> -#include <linux/mod_devicetable.h>
-> +#include <linux/device-id/dmi.h>
->=20
->  #define EFI_EMBEDDED_FW_PREFIX_LEN		8
->=20
->
+> > +	if (rsdp->revision < 2) {
+> > +		efi_err("DRTM: ACPI RSDP revision does not provide an XSDT\n");
+> > +		return false;
+> > +	}
+> > +
+> > +	length = rsdp->length;
+> > +	if (length < sizeof(*rsdp)) {
+> > +		efi_err("DRTM: ACPI RSDP length is invalid\n");
+> > +		return false;
+> > +	}
+> > +	if (!efi_acpi_checksum_valid(rsdp, offsetof(struct acpi_table_rsdp,
+> > +						    length))) {
+> 
+> Could use acpi_rsdp_common instead of offset in the combined structure.
+> Not sure it is much clearer though.
 
-Thanks, I'll queue this up for v7.5
+Lets just delete the one, it looks pointless to check the 1.0 checksum
+when immediately before we check the 2.0 checksum in the next lines
+which overlaps it.
+
+Thanks,
+Jason
