@@ -1,77 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796851271;
-	b=yZLagiqb/lKZ4tN54QnVihoXiX8kbF/kuC16E2VFF4toXvZPTPC8k2AdGjmRUcZvwDcK
-	 emqT9O29wyEFg2t0jdCYxeztbJEfBM25xXLOvlSCPV6wnHGYpJwcFZw580Y3TG5zv8BB9
-	 CRhQqwMVrmp1HAh3ztP4JVtknNJpd3JB3SxedNPYMCwiDVHGrqgLTIk0gKCoxazdBJeZ6
-	 XWSiv+ZS71lg/FYTu7CfZnlwtq/a7c1Y9To3tAeCoJs85c7/T0OexRWHIUdDxBfHChkmC
-	 2FS+jWRkxOMtC5q6tjcE3Xbs6McNxAQhBMteCPhSvG9dztYELcs6G1nrk3U0KGL6r0g==
+	t=1796853636;
+	b=kGnb9Ep25tCwRqDBIoYHmFhtKEkKDIMlwGTv7j0+xA1ItSNGVsqCY25ulrh84KBFXtyg
+	 NT5sexZI/5ZkrI0sozGul9liuGNjX4xMMW1SDP3cDc3JCJ0Rl4SfMUOP3n3JyP3fG9cUO
+	 NwEKgVrES68FGBZ9VDIuJ4Hb6FkiOBxPpvNmaObUWDtClHjZ4ReRx4+isOPUVq+bJQT4T
+	 lqxiY8b/o9M6Qb9J9IDD+qtpLl9ksw7d6WnwlBmwI+06KGw1v3J81zCrpBVTQlCriPgH0
+	 1xYhT04U7YEeOX8KklRmSlnKWT0V0ubWxAVQbw+gRuQ0p0h+3xuTidCprEWdFduJWYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796851271;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=TEkrfXMsEaX3bCXjibRtpifGJ07ScP8FlkxA5dRxJkk=;
-	b=efcEZKDS27m4AQmQzw3jPiTC4GCwjbaBRNnUcnhK41fa8pRoxdYqTqwsz0zddPdh+sF4
-	 ChuUsi0XOy2DmE8OYytSPTUSR86xKPAonb+5LMg8B4YI3C+etEVr76m8vuB7K/Et6hMcz
-	 mAEVdJqF/mlJKs3TlqNBiq4znwbyu0vcCAbMyUj1ZTpspnXkviRgLc1j/+w33dUjgWybB
-	 FF4SPSm2YNEW7Ep/9OGnhk7YEz8ohF/YiQhhDtN6D/YY7umsLm5hIImKx/A6BqMrW23bB
-	 c8iesTRJpc9DxJ82ASPggkhwchfq8Vvq9M5+9W0tlkIC8YPeWiwx2oSuUrVBYIoWAPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796853636;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=60LTTC9bDxfTMVK0Wb2YUPdZ/XtN9mk6vVcWrm4fvE0=;
+	b=p5tg7e6GIuEwUc1OIOAhuykHDBb/hWcOibVlDH1QCXGpKMyUe2WHNC6WL6o2YVcdEJDq
+	 Vkf8iIdsGAZ4Pswrv0MCPL6n9foZIcQoCyQ3TpKE9ii53OBhH9FzinWLD952Ki7ZTaWw2
+	 /Jlkxl65843KUIeptAQpJkkxk3BqLCwzqQSOo+7KkIKD21xsjSrIpl9dCYsB5tny8xNch
+	 SS7WtDnfaya+pWw7ptvJSyPXDhuO09WnevNqyGT6RAeN6FqAp91HukSP/Qy6+CNpLoi34
+	 NnajGAlw1fkJHAkh6LxbsDPIn6t3S307wnEg3d3iDc7oMaMm48AhgiiZ0WK7e53Gx+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=WlXvOvCG;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhxqcNub;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 884D9606A31D
-	for <linux-efi@vger.kernel.org>; Wed,  9 Dec 2026 21:21:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 884D9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44906606A31D
+	for <linux-efi@vger.kernel.org>; Wed,  9 Dec 2026 22:00:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmx.de header.i=deller@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=WlXvOvCG
-DKIM2-Signature:  i=1; m=1; t=1796851268;
- mf=PGRlbGxlckBnbXguZGU+;
- rt=PGxpbnV4LWVmaUB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:B/lJA4mxblvkD9Ul4cw893w6EkFw
-   x0GdnGZmlCY7Uk8sXOsWIslwmV/sin1qqcpgIL2TTanEXol+3I9stmh23XsXP7om0elOSypiu9+
-   DhsI5HPN1Uuip7SFpihcRVx3fC7noCBfwfaUB1oWfhxuCRPbVqHxiNCxrEfSdnmgV4w7wJHIz3S
-   uK2v3hu+tlOzbWd5EPwKVvVSgxTTPU9bTswbOiXJoPYjNeFuLzdHUWqeFyJ7D8u0aD2aqainR8r
-   yWbbie25ZEkSlxlKlV7ZPkPsRxcQy/53RbcQTb/E0jsKIDp3Nm4Ftw4jV5aBx5nsXqlDcCQmmj4
-   N/Pto2kW3FcDAA==;
-Message-Instance:  m=1;
- h=sha256:
-   a4d5AxHrxAu/f973WuMxj91bSJzLSZs9jvehpvIMq+I=:
-   DqXj5xFAoeAAtFB7L6aHZcHmFxgVSxMwctgLFpXLYB8=,
-  sha512:
-   R98VtfqoXm5fQPgVZqFfWENoj1mI+qc+34KgyHqQX5s79HgG30q50EywW+UxqvR+DnRJ9fZRR9zz2QyCUZsBGw==:
-   g6nOyJk1MHurZk0jXqG6iahaz9tey8a4Bd8iDXwMNz0l51fGxhHvvr16ptS1vuXJFoDclnOgrsiRZrFl8Rn2UA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796851259; x=1797456059; i=deller@gmx.de;
-	bh=TEkrfXMsEaX3bCXjibRtpifGJ07ScP8FlkxA5dRxJkk=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=WlXvOvCGGF2vjjYfnWC46cchisRWRWK2NWfi72XGqrw7bxPvuuuXO4F6iXR6NUtv
-	 9Gny5hgmjP4T5kihKAM0qMdbx1J9l7fWyATga3noE9tFmHWrIEeqJKZqci9Ped7m9
-	 xRMU4PNXcIMX/7OYAT0bLX/KsMRVeu5+/I4kATYpMhBpKJ1C/T619snSZWeZ9XEuy
-	 6vhyMXizCC0YFR31l2kCOs7TrPRsthn2ENd6Xru5ChVbVF7/lqPtPdHL2/ikw1zPc
-	 I7TlT5mY+hhOKPc3LT1PRagsjeWjJuCXjMy3IigpF8xYpEmnRCGtpo1nf8PWcgH9K
-	 ib+JTm0cDHz5Ys6o0A==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MQ5rO-1xoYG3259U-00YCTd; Wed, 09
- Dec 2026 22:20:59 +0100
-Message-ID: <8ea51ac8-fd8c-4eca-8e8c-05d581839e38@gmx.de>
-Date: Wed, 9 Dec 2026 22:20:58 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fhxqcNub
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3475E1F00A14;
+	Wed,  9 Dec 2026 22:00:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796853635;
+	bh=60LTTC9bDxfTMVK0Wb2YUPdZ/XtN9mk6vVcWrm4fvE0=;
+	h=Date:From:To:Cc:Subject;
+	b=fhxqcNubyPGLdSVfLloUmQFDDDgg8I8XvrrbrpKHmkoC89Gq6RnzkWdgOecpct00C
+	 4NTBW7zI4bssTHLSumhC2ROAQCUwSJEXtJx07j19lmUMoBMutYKqadYDE5g/ZGOFBA
+	 t/n/9ptQkCit2juweinYIgcVco8LlFq1plW1pkYjUNG/1BAPGhKd039hvdv6Xn6VuQ
+	 5a2RZ8eKadt/GvTVqzSwVWc7aywIYFY1rdyQzsISwfgM21RsStR78E3b2MIQrh4oOq
+	 UjmHmJvrmQI0AyWRHWFK6Hl996mtLaNcczJ6PO0QyhMxMUWMxq0UqcDEtatpn+udru
+	 iYExsP2e8R3sw==
+Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
+	by mailfauth.stl.internal (Postfix) with ESMTP id BA285780043;
+	Wed,  9 Dec 2026 17:00:34 -0500 (EST)
+Received: from stl-imap-13 ([10.204.2.104])
+  by stl-compute-04.internal (MEProxy); Wed, 09 Dec 2026 17:00:34 -0500
+X-ME-Sender: <xms:gs8Za1-LEIPiV_KlNlQgPfy-SUTv3ViJ_0qj9g_i9IdpkS6KsiVIgQ>
+    <xme:gs8Za0iFZWQmltvl8RUIYmccgrIk54veBe808svL7NQAkZIaHliRFgJRqfPz5-Sey
+    CKESUigVps2zB5kpqaMak_wzWhuDCCpr_7T8YfQI1YeefCYwISSATKa>
+X-ME-Proxy-Cause: dmFkZTExS02TUr/3uDCkJKNIalRADLLJR8com41Mr1tTuk04ZTi/YkIcpK7MLGT3l801ad
+    Jm0wPeFIWvYFMU2pFrhwIJiQvPT5qyFQvm8wvqP4yol0nbd22HEB07iYKF/jTnCZraYx7Q
+    mk80qTlqzJwMwQwUDetV/oty6cvqfVWSlpD8b21nPEZmcxZ+Akla+0W6sCzBKIZA3TaduD
+    MwJTpmcBa73Hvdf64yEqqEuWLnIcDtkuMDbA5QRmBT8lb0jXPM93hTdYIRGVhrcjwTXr2M
+    fZzBREoLOsxkk0Y9xW/R4Ifzq2xu0SOmGz65RcbYSJ2O5/bTDc+tySla4NP1GeAPSq95i1
+    7kCKUqgpl/dXu45hmJQ3t5LuIaimYp4yG91fiYzaNzLDfIYMK/XSreYnf4+CMWjbJHRZHh
+    cpDEsRhdXeZ2Uwu7oHPM1Vj75nZG5zRjiyP0uKgLQmelFMmrUkgaVv0Jfa2z7C50t0Kodi
+    izJP4q5z+Q+hDGYo9evRS6xudLnWv9AaCs667vCpqPPB95FSgWRDPU1pYtLI7kbztct71A
+    KGS3EtnhYkZm0l6KmBM5f0/1I+5dHr5zKzTfJYojHBPAIhJ488SdYsR5s7PwIc7GCW/+Gr
+    WN3cD/b+1MFnU92Dkifa4/abFHR2T4CO3tQuzVbTppqBJRyNGIWkUKZZ2OAQ
+X-ME-Proxy: <xmx:gs8Za3hFYet3xqAI7fuYyEUBwiKoW8LXATjAMjWvuh2nPz7N1xivFQ>
+    <xmx:gs8Za82gNMJrdgz0v7PKCr0SEbRsvHMEEKPs0c8WUYG9zbW-xrplYw>
+    <xmx:gs8Za9btRY8u4iurSURLr5_4srq9Vony6QhuFgskKVrIQVsOGY7G6g>
+    <xmx:gs8Za679SJvEwZoZereg3sNP8hdcJ9mrjdW6B_HVe8AQsUDCDYwg2w>
+    <xmx:gs8ZazL4YtEj7wl1SLonju77TNUqy9yT2DIVqaCE2rXVj-89n-KD8uK0>
+Feedback-ID: iccae4b50:Fastmail
+Received: by mailuser.stl.internal (Postfix, from userid 501)
+	id 72748F60088; Wed,  9 Dec 2026 17:00:34 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -81,248 +77,242 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] efi: earlycon: unmap framebuffer when the console is
- unregistered
-To: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Cc: linux-efi@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org
-References: <20261125-efi-earlycon-v1-0-49ac2c0a430b@yandex-team.ru>
- <20261125-efi-earlycon-v1-1-49ac2c0a430b@yandex-team.ru>
- <f50af535-f2d7-42e3-b106-55022d1c9a31@gmx.de> <86ld5yuw50.fsf@yandex-team.ru>
-From: Helge Deller <deller@gmx.de>
-Content-Language: en-US
-Autocrypt: addr=deller@gmx.de; keydata=
- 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
-In-Reply-To: <86ld5yuw50.fsf@yandex-team.ru>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:vHV4+cNma9hVOEBth9RlfGpru7moNm1BkcUNXNuYUYsw0ixJHe9
- tM3jNSxBp9dKUH0VRmKwgdZCuAH3xy93dEy+JMADD8qglqOcg1xUNPEo948lJ8hvXmckFSp
- x02ccrZE/NyClZ3LSPtbAWZ1S+kxqXPVD4xqpCfxRj/TQT3BSvbuLujoN9asjQApXk22OMR
- V0FSDwybQ74p29Pww5TjA==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:TVvbKkURF2U=;aZ4jnmZbP3gLEtZ7YxXX15Pdf3H
- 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
- rS+Rb6ucn+yM76KsowpySKMD
+X-ThreadId: AKe_6UP43yc7
+Date: Wed, 09 Dec 2026 17:00:14 -0500
+From: "Chris Mason" <mason@kernel.org>
+To: akpm@linux-foundation.org, david@kernel.org, ljs@kernel.org,
+ linux-mm@kvack.org
+Cc: liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, surenb@google.com,
+ mhocko@suse.com, jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev,
+ oleg@redhat.com, kees@kernel.org, peterz@infradead.org, mingo@redhat.com,
+ juri.lelli@redhat.com, vincent.guittot@linaro.org, dietmar.eggemann@arm.com,
+ rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+ vschneid@redhat.com, kprateek.nayak@amd.com, tglx@kernel.org, bp@alien8.de,
+ dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
+ ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org,
+ tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261209214808.21440-1-mason@kernel.org>
+Subject: [PATCH] mm: make mm_count an atomic_long_t
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On 12/9/26 19:00, Mikhail Rudenko wrote:
->=20
-> Hi Helger,
-> and thanks for looking into this!
->=20
-> On 2026-12-09 at 16:13 +01, Helge Deller <deller@gmx.de> wrote:
->=20
->> On 11/25/26 18:03, Mikhail Rudenko wrote:
->>> EFI earlycon currently unmaps its framebuffer at a late initcall only =
-if
->>> the boot console has already been unregistered. With keep_bootcon, the
->>> console is still registered at that point, so the mapping is retained.
->>> Move the unmap to the console exit callback. This ties the mapping's
->>> lifetime to the console's lifetime and releases it after console write=
-rs
->>> have stopped. Clear the saved console pointer on exit.
->>> Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
->>> ---
->>>    drivers/firmware/efi/earlycon.c | 12 +++++++-----
->>>    1 file changed, 7 insertions(+), 5 deletions(-)
->>> diff --git a/drivers/firmware/efi/earlycon.c
->>> b/drivers/firmware/efi/earlycon.c
->>> index 3d060d59968cf..3a6eaf5481f40 100644
->>> --- a/drivers/firmware/efi/earlycon.c
->>> +++ b/drivers/firmware/efi/earlycon.c
->>> @@ -14,7 +14,7 @@
->>>      #include <asm/early_ioremap.h>
->>>    -static const struct console *earlycon_console __initdata;
->>> +static struct console *earlycon_console;
->>>    static const struct font_desc *font;
->>>    static u16 cur_line_y, max_line_y;
->>>    static u32 efi_x_array[1024];
->>> @@ -44,14 +44,15 @@ static int __init efi_earlycon_remap_fb(void)
->>>    }
->>>    early_initcall(efi_earlycon_remap_fb);
->>>    -static int __init efi_earlycon_unmap_fb(void)
->>> +static int efi_earlycon_exit(struct console *con)
->>>    {
->>> -	/* unmap the bootconsole fb unless keep_bootcon left it registered *=
-/
->>> -	if (efi_fb && !console_is_registered(earlycon_console))
->>> +	if (efi_fb) {
->>>    		memunmap(efi_fb);
->>> +		efi_fb =3D NULL;
->>> +	}
->>> +	WRITE_ONCE(earlycon_console, NULL);
->>
->> Why are you using WRITE_ONCE() and READ_ONCE() to access earlycon_conso=
-le?
->> It's a native pointer, so normal read/write should be sufficient, or am=
- I missing something?
->=20
-> Well, it's a piece of global mutable state not protected by locking, so
-> READ_ONCE()/WRITE_ONCE() justs make this intent clear. For example,
-> efi_earlycon_unregister() may be called multiple times from different
-> drivers, one of them eventually calling efi_earlycon_exit().
+Once an mm_struct has more than 2^32 references, mmdrop() frees it
+while it's still in use.
 
-Yes, but READ_ONCE() does not provide any better locking either, since
-it's just a 4 (or 8-byte) "unsigned long" type variable (actually pointer)
-which is read/written by assembly anyway once in one asm statement.
-So, in this case I don't see any benefits of using READ/WRITE_ONCE().
- =20
-> But looking at it again, we could just skip `WRITE_ONCE(earlycon_console=
-,
-> NULL)` part, so earlycon_console will be constant after
-> efi_earlycon_setup(), and READ_ONCE() is not needed also. This works,
-> because struct console for ealrycon is a static object and the pointer
-> stays valid after unregister.
->=20
-> Also, unregister_console() checks if console is registered and
-> unregisters while holding console_mutex, so concurrent
-> efi_earlycon_unregister() calls do not result in a race, and
-> efi_earlycon_exit() is not called more than once.
->=20
-> What do you think? I like it more and would take this path in v2.
-Yes, I'm happy to take the v2 series.
+mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
+Files like /proc/<pid>/mem hold a reference to the mm while open:
 
-Thanks!
-Helge
+    open 2^32 such files
+      proc_mem_open()
+        mmgrab()               /* mm_count wraps back to 1 */
+    close one of them
+      mem_release()
+        mmdrop()               /* mm_count drops to 0 */
+          __mmdrop()           /* frees the mm while it's in use */
+
+The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
+
+Fixes: 6d08f2c71397 ("proc: make sure mem_open() doesn't pin the target's memory")
+Signed-off-by: Chris Mason <mason@kernel.org>
+---
+This is an AI generated fix, on top of v7.4-rc6.
+
+ arch/x86/kernel/tboot.c    | 2 +-
+ drivers/firmware/efi/efi.c | 2 +-
+ fs/proc/task_nommu.c       | 4 ++--
+ include/linux/mm_types.h   | 5 ++++-
+ include/linux/sched/mm.h   | 8 ++++----
+ kernel/fork.c              | 2 +-
+ mm/debug.c                 | 4 ++--
+ mm/init-mm.c               | 2 +-
+ mm/mmap_lock.c             | 2 +-
+ mm/mmu_notifier.c          | 4 ++--
+ 10 files changed, 19 insertions(+), 16 deletions(-)
+
+diff --git a/arch/x86/kernel/tboot.c b/arch/x86/kernel/tboot.c
+index 46b8f1f16676e..f60bf3a606c70 100644
+--- a/arch/x86/kernel/tboot.c
++++ b/arch/x86/kernel/tboot.c
+@@ -98,7 +98,7 @@ static struct mm_struct tboot_mm = {
+ 	.mm_mt          = MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, tboot_mm.mmap_lock),
+ 	.pgd            = swapper_pg_dir,
+ 	.mm_users       = ATOMIC_INIT(2),
+-	.mm_count       = ATOMIC_INIT(1),
++	.mm_count       = ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq = SEQCNT_ZERO(tboot_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(init_mm)
+ 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
+index 355d4cb0404e6..40c4df39a28be 100644
+--- a/drivers/firmware/efi/efi.c
++++ b/drivers/firmware/efi/efi.c
+@@ -62,7 +62,7 @@ extern unsigned long primary_display_table;
+ struct mm_struct efi_mm = {
+ 	.mm_mt			= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, efi_mm.mmap_lock),
+ 	.mm_users		= ATOMIC_INIT(2),
+-	.mm_count		= ATOMIC_INIT(1),
++	.mm_count		= ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq      = SEQCNT_ZERO(efi_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(efi_mm)
+ 	.page_table_lock	= __SPIN_LOCK_UNLOCKED(efi_mm.page_table_lock),
+diff --git a/fs/proc/task_nommu.c b/fs/proc/task_nommu.c
+index d362919f4f688..6873040da5bac 100644
+--- a/fs/proc/task_nommu.c
++++ b/fs/proc/task_nommu.c
+@@ -37,7 +37,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
+ 			size = vma->vm_end - vma->vm_start;
+ 		}
+ 
+-		if (atomic_read(&mm->mm_count) > 1 ||
++		if (atomic_long_read(&mm->mm_count) > 1 ||
+ 		    is_nommu_shared_mapping(vma->vm_flags)) {
+ 			sbytes += size;
+ 		} else {
+@@ -47,7 +47,7 @@ void task_mem(struct seq_file *m, struct mm_struct *mm)
+ 		}
+ 	}
+ 
+-	if (atomic_read(&mm->mm_count) > 1)
++	if (atomic_long_read(&mm->mm_count) > 1)
+ 		sbytes += kobjsize(mm);
+ 	else
+ 		bytes += kobjsize(mm);
+diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+index 1ed35d258d2e3..8bed6e47bd1dc 100644
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -1224,8 +1224,11 @@ struct mm_struct {
+ 			 *
+ 			 * Use mmgrab()/mmdrop() to modify. When this drops to
+ 			 * 0, the &struct mm_struct is freed.
++			 *
++			 * User space can take more references than fit in an
++			 * int, for example by opening files in /proc/<pid>/.
+ 			 */
+-			atomic_t mm_count;
++			atomic_long_t mm_count;
+ 		} ____cacheline_aligned_in_smp;
+ 
+ 		struct maple_tree mm_mt;
+diff --git a/include/linux/sched/mm.h b/include/linux/sched/mm.h
+index d7c6a942aa7e0..2e5ca2b4d61b4 100644
+--- a/include/linux/sched/mm.h
++++ b/include/linux/sched/mm.h
+@@ -34,7 +34,7 @@ extern struct mm_struct *mm_alloc(void);
+  */
+ static inline void mmgrab(struct mm_struct *mm)
+ {
+-	atomic_inc(&mm->mm_count);
++	atomic_long_inc(&mm->mm_count);
+ }
+ 
+ static inline void smp_mb__after_mmgrab(void)
+@@ -47,11 +47,11 @@ extern void __mmdrop(struct mm_struct *mm);
+ static inline void mmdrop(struct mm_struct *mm)
+ {
+ 	/*
+-	 * The implicit full barrier implied by atomic_dec_and_test() is
++	 * The implicit full barrier implied by atomic_long_dec_and_test() is
+ 	 * required by the membarrier system call before returning to
+ 	 * user-space, after storing to rq->curr.
+ 	 */
+-	if (unlikely(atomic_dec_and_test(&mm->mm_count)))
++	if (unlikely(atomic_long_dec_and_test(&mm->mm_count)))
+ 		__mmdrop(mm);
+ }
+ 
+@@ -74,7 +74,7 @@ static inline void __mmdrop_delayed(struct rcu_head *rhp)
+ static inline void mmdrop_sched(struct mm_struct *mm)
+ {
+ 	/* Provides a full memory barrier. See mmdrop() */
+-	if (atomic_dec_and_test(&mm->mm_count))
++	if (atomic_long_dec_and_test(&mm->mm_count))
+ 		call_rcu(&mm->delayed_drop, __mmdrop_delayed);
+ }
+ #else
+diff --git a/kernel/fork.c b/kernel/fork.c
+index 6d7ca36f26117..e49df08f2d133 100644
+--- a/kernel/fork.c
++++ b/kernel/fork.c
+@@ -1076,7 +1076,7 @@ static struct mm_struct *mm_init(struct mm_struct *mm, struct task_struct *p)
+ 	mt_init_flags(&mm->mm_mt, MM_MT_FLAGS);
+ 	mt_set_external_lock(&mm->mm_mt, &mm->mmap_lock);
+ 	atomic_set(&mm->mm_users, 1);
+-	atomic_set(&mm->mm_count, 1);
++	atomic_long_set(&mm->mm_count, 1);
+ 	seqcount_init(&mm->write_protect_seq);
+ 	mmap_init_lock(mm);
+ 	INIT_LIST_HEAD(&mm->mmlist);
+diff --git a/mm/debug.c b/mm/debug.c
+index 655e6bcc0e8d9..d000878154fec 100644
+--- a/mm/debug.c
++++ b/mm/debug.c
+@@ -172,7 +172,7 @@ void dump_mm(const struct mm_struct *mm)
+ {
+ 	pr_emerg("mm %px task_size %lu\n"
+ 		"mmap_base %lu mmap_legacy_base %lu\n"
+-		"pgd %px mm_users %d mm_count %d pgtables_bytes %lu map_count %d\n"
++		"pgd %px mm_users %d mm_count %ld pgtables_bytes %lu map_count %d\n"
+ 		"hiwater_rss %lx hiwater_vm %lx total_vm %lx locked_vm %lx\n"
+ 		"pinned_vm %llx data_vm %lx exec_vm %lx stack_vm %lx\n"
+ 		"start_code %lx end_code %lx start_data %lx end_data %lx\n"
+@@ -198,7 +198,7 @@ void dump_mm(const struct mm_struct *mm)
+ 		mm, mm->task_size,
+ 		mm->mmap_base, mm->mmap_legacy_base,
+ 		mm->pgd, atomic_read(&mm->mm_users),
+-		atomic_read(&mm->mm_count),
++		atomic_long_read(&mm->mm_count),
+ 		mm_pgtables_bytes(mm),
+ 		mm->map_count,
+ 		mm->hiwater_rss, mm->hiwater_vm, mm->total_vm, mm->locked_vm,
+diff --git a/mm/init-mm.c b/mm/init-mm.c
+index a1bb2c2d0284a..c48d3b1b0af65 100644
+--- a/mm/init-mm.c
++++ b/mm/init-mm.c
+@@ -33,7 +33,7 @@ struct mm_struct init_mm = {
+ 	.mm_mt		= MTREE_INIT_EXT(mm_mt, MM_MT_FLAGS, init_mm.mmap_lock),
+ 	.pgd		= swapper_pg_dir,
+ 	.mm_users	= ATOMIC_INIT(2),
+-	.mm_count	= ATOMIC_INIT(1),
++	.mm_count	= ATOMIC_LONG_INIT(1),
+ 	.write_protect_seq = SEQCNT_ZERO(init_mm.write_protect_seq),
+ 	MMAP_LOCK_INITIALIZER(init_mm)
+ 	.page_table_lock =  __SPIN_LOCK_UNLOCKED(init_mm.page_table_lock),
+diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
+index 9f2c66df0a896..e569dfa2f8f21 100644
+--- a/mm/mmap_lock.c
++++ b/mm/mmap_lock.c
+@@ -569,7 +569,7 @@ static void mmdrop_async_fn(struct work_struct *work)
+ 
+ void mmdrop_async(struct mm_struct *mm)
+ {
+-	if (unlikely(atomic_dec_and_test(&mm->mm_count))) {
++	if (unlikely(atomic_long_dec_and_test(&mm->mm_count))) {
+ 		INIT_WORK(&mm->async_put_work, mmdrop_async_fn);
+ 		schedule_work(&mm->async_put_work);
+ 	}
+diff --git a/mm/mmu_notifier.c b/mm/mmu_notifier.c
+index a7bae5de5fedc..dbd179630bc86 100644
+--- a/mm/mmu_notifier.c
++++ b/mm/mmu_notifier.c
+@@ -852,7 +852,7 @@ void __mmu_notifier_subscriptions_destroy(struct mm_struct *mm)
+ void mmu_notifier_unregister(struct mmu_notifier *subscription,
+ 			     struct mm_struct *mm)
+ {
+-	BUG_ON(atomic_read(&mm->mm_count) <= 0);
++	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+ 
+ 	if (!hlist_unhashed(&subscription->hlist)) {
+ 		/*
+@@ -885,7 +885,7 @@ void mmu_notifier_unregister(struct mmu_notifier *subscription,
+ 	 */
+ 	synchronize_srcu(&srcu);
+ 
+-	BUG_ON(atomic_read(&mm->mm_count) <= 0);
++	BUG_ON(atomic_long_read(&mm->mm_count) <= 0);
+ 
+ 	mmdrop(mm);
+ }
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
