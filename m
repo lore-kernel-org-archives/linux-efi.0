@@ -1,58 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979981;
-	b=u/5DUrWpBDIzTi4x5jE4bAwVUfH9Ff89tG8MxtmfiFwKRzoLilmamCD8eboAZ/t+Hcwv
-	 PEBJH7ZNkEuCNgvnyxPoabfwf3Hr6GBUSrtAotna8JHixuz8HvbyDytcA2leB3KUxaXh9
-	 zjmnF2A4uAljRfvsnJV7Id/1t2uxenI/QOy718uLNp8iGiCyTiNCahoawPY+/6DIfDzCb
-	 Yg6EqZa2hRJprUERol5cg/Z/S20iP3VZWkGGRBL/LgZHje5nVCpYeW/qHnIDVX4hP4PBH
-	 cwvbDzzJH4VBo9DiKYTo6Zp31iFdxeH83glZw1zCx+tXj15aRv5v76EMRV/2triSXHg==
+	t=1796983445;
+	b=Ze+diNAz2avdFTKa+lMewm+6gVxqOWg4u1CbzzYx1/eev5uknZ2ObDxDxgSgu5ua8TgT
+	 xl2fmmH2sE5X6ek+xkyK7u0uJ2GGPa+hllsnpIaID3Nl0kmy93blpxJPzaRB8T10K5eGw
+	 t51p2u9Ax5Akufmkv+wi38v2bhSCAmQNh5g2kh1MfSi6TzGLYTc2nG8dDzivSbdlPO9YV
+	 KpsmQjo5vvaJ5uOffc7HMDZ6VPtRA7WcfggN033aobTA+xq0nyXf/pBEP6Zg1UUPUaM65
+	 k9DyVMfTCpBrzkSboo1jKQkDqxheUpV373TtElzrrxWi/rifNsIPz7gLx7VCDkfjkxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979981;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=73vMF3p4ZLFnq1KY+t0AQwy9zg4zWDi4pJyEEMS8/jA=;
-	b=d2tidXAelf055Trj8FRlrx5QIsx6+HxiIg/y16OxHwXeILUDxOla/eRXgZ0+0kbv8Qcx
-	 DUU5eH15sbwaxX/TDdtt/tfqK162PO0BvU5MoOSJUEQLm/FuFlOoUWBc1hMTUdLTSkiGH
-	 7EgxcbRGtWEkfYsBQUIjdhq/WiX+uOjCB7QTDK3DRbWh4dH50lGzMqbCK1PW/NxH8LGgw
-	 ohNmn3U24ROMZT2qAQX9asKwZxwnNVWEFY3OVMfFVGdmO3blSIQLA484MBZuWbv9+kq9s
-	 aXgNOKRKNvXOrt8a4BCe6Ih/z3PHg2oLGIaUkEQz8DdIMZPDAewhhAsHaNzwB/mpuzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983445;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=XkbL5KtnAKehL5JbdYyuxPoOePb4A0M9GzuPc6BH5Ls=;
+	b=d9NiIvcjEwNz7jJphHRVFq2FheSy4b7PiNopW9acxgC1v5/zWyGP/OXIEAzq4U6WpE6b
+	 8UeQo2km9NCvxaNwsfIizLCHPWod1L/KhrKy1RBAHAVUKQmnZ4u7h1speIaxBfQYoe84w
+	 BrKvAzgRGH9Ac6XO3oJB33g3HvH3Aq36uc7mR1T/mxkSTMwB82TogOWXZRRzirBdWcuMQ
+	 wo3BHx00vnSWgJ+gnKhTvauQrbdFI+w3PlEit0FcjdHwifbKXrwR/qekAWH+ZOeTlvyyL
+	 +G0BM3m3k5nGLUx61jPlPB0Fs73vt9IJ9QB6puXhlAFFcBCoeNrAX3J9cRXcKozmbJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XfT4JDcZ;
-	arc=none smtp.remote-ip=115.124.28.148
-Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MlJRgK/p";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D12606A687;
-	Fri, 11 Dec 2026 09:06:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86D12606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA9ED606A330;
+	Fri, 11 Dec 2026 10:04:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XfT4JDcZ
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796979972; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=73vMF3p4ZLFnq1KY+t0AQwy9zg4zWDi4pJyEEMS8/jA=;
-	b=XfT4JDcZLHfKPs2dRHNOxJ+JKnfJx8f8HkHGWyOKP8OaZLJO2IP33/SgEjSF3SMWlFAbELNikoDPSSIUWGWrUOV7HfWIagoO7MYfJBw5JCSxmgPmThtdgLn256vo31QS0HkBmgI2jO4Vk1nlFlpZTSHsusiMFyYHuNxASWDCXwg=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1014825|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00433421-0.000234641-0.995431;FP=7452938609178639599|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLVPrXt_1796979971;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLVPrXt_1796979971 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 17:06:11 +0800
-From: Guanglei Zhu <zhugl3@xiaopeng.com>
-To: ardb@kernel.org
-Cc: linux-efi@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	guozh23@xiaopeng.com,
-	Liu Chao <liuc63@xiaopeng.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] efi: memmap: refuse a memory map without a descriptor size
-Date: Fri, 11 Dec 2026 17:06:11 +0800
-Message-ID: <20261211090611.1807226-1-zhugl3@xiaopeng.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlJRgK/p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9CDA1F00A11;
+	Fri, 11 Dec 2026 10:04:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796983445;
+	bh=XkbL5KtnAKehL5JbdYyuxPoOePb4A0M9GzuPc6BH5Ls=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=MlJRgK/pM1Z0web7uhsWIl1lul4gac/S0Mi8WHLmbbxyhIhH4r0bMlmpdBNiOqdJk
+	 DekhbIa6SuxZ1rXFrCZr34HCv0MG8DlTCu5gQ3ftsjrDU9NUt0mzUbhRyb2lGHYcst
+	 lrqE3AZV6hnzUOcGeaj93vBj4UqOrTUAwz6oEMzX0xZATqfdaMNajiH5geff3qa121
+	 mHIkob2xJGicN0nkIsCUfF7nFgAgFAPNWnR1AbFjopCDQe9KITWKjZc3n97Uj87BDx
+	 xjCCR/L9VkyWcYVZVu4vQuwzsSVSqVOaHFJA/Ws7HxNzhseJhQrCbz4vS00UUQE+qN
+	 j2GiUDQkq5bnQ==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 166E2198003A;
+	Fri, 11 Dec 2026 05:04:03 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 05:04:03 -0500
+X-ME-Sender: <xms:kcoba5t4Tpadd7duBRkr7LLCJAaiDK6UYjawRAjgHu7EnpTqJ9ealg>
+    <xme:kcoba9RvN_QLXd3gOG9qqOQQphDkiRPHOFgur8Ag6A8lfVUsM8NWX7BhEH-Rz2NzX
+    Lm_B3OXzxrLsHjcSh40IcICudZSf8V6LsnICdqmNXM9lYqe0KGKMa_B>
+X-ME-Proxy-Cause: dmFkZTGqWCyfcipxEq/6a1u1GUiHQfi9+eZuEAKovPiHDK1wb83xVMwX25aJutrtlBa/0d
+    MuV0HPmeeHfUJA/jJdeIzVfnjnLt5zlM5+K+aSHlRA4xY8lYIWvcY/S/Efh8Y3QhdhzAOq
+    spRGrJ87v/3COXlhOhbQcrp/MVgxETZ1b9VQCmVBPoOzG82O5oZupjlC3aQvEu9oHydsT5
+    EW7vTMiiBiTmU/z2IAEZkKQD8KupXl9Gctie04I53cdL/+lCq6uAmKgY4ELggxnwHAjPd8
+    0XpGpJY5fiR9HClLtE/kXvEqgG5SKmELsrm5FAXwbH46OvwzNA67fEMFPCPwtgIcYVAkV7
+    TyxJeCgNKAnq15phk6QVtTCN3CsoviQB5Vd1G3qBpQkPSzI1cs2nIwvShNcNKtUt/R0HJ8
+    6v6HA4YL4P34fR9D7EAB2c9hdkQHqP6OEpPKE+ZjR+4l9U4eXtGCJP92gj0kuaDWviBuPP
+    eNHVQIeULLQUwxsDnGgpwdUDbyiScgJoMeWAS9qz97TcRXFiehZFKnyBXm2UuYkuCuZOzA
+    W9wgvyMnLpqlFz7pYcSSFN1OpYEb0tSlonE6FacryJmZl3C8zKox1aXIvBvOFAOwzPNROc
+    iyLHCyp7y8W1GDuanaRBNWcsKxvNxPgRZ9KLl5LLgtMDkps2OH4P6rFs47fA
+X-ME-Proxy: <xmx:k8oba7QHcV0O5xbvRQdvsaivNvTyaADtlYHPEvk88A_Bq2kzvL_LRw>
+    <xmx:k8oba_ADyobw8ZCjHOzaf9QdSdYYtdpPu7qGwr5-LPhDNmqGKk-tNA>
+    <xmx:k8obazEpEZAaPrY18rF6YZITYMC4CitilwJO1zU6fxdQninm-pTv_g>
+    <xmx:k8obaxD-K8heeZ_uqQUFA3f8weLw-M4PNumhr3z3nXf2BwvS-UhHRQ>
+    <xmx:k8obazVhch-KvTk2Gp6lImsQzijgyYlVL38sZk9BytPqUCDNnHTGCSzT>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 79CDBF80093; Fri, 11 Dec 2026 05:04:01 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -62,58 +77,51 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 11:03:40 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Guanglei Zhu" <zhugl3@xiaopeng.com>
+Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "Guo Zihao" <guozh23@xiaopeng.com>, "Liu Chao" <liuc63@xiaopeng.com>,
+ stable@vger.kernel.org
+Message-Id: <3b006bf6-103a-470d-be02-ecc84fdedb58@app.fastmail.com>
+In-Reply-To: <20261211090611.1807226-1-zhugl3@xiaopeng.com>
+References: <20261211090611.1807226-1-zhugl3@xiaopeng.com>
+Subject: Re: [PATCH] efi: memmap: refuse a memory map without a descriptor size
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-From: Liu Chao <liuc63@xiaopeng.com>
 
-__efi_memmap_init() takes the size of the memory map and the size of one
-of its descriptors from the boot stub, from a DT parameter or from the
-setup data on x86, and computes the number of descriptors with them:
+On Fri, 11 Dec 2026, at 10:06, Guanglei Zhu wrote:
+> From: Liu Chao <liuc63@xiaopeng.com>
+>
+> __efi_memmap_init() takes the size of the memory map and the size of one
+> of its descriptors from the boot stub, from a DT parameter or from the
+> setup data on x86, and computes the number of descriptors with them:
+>
+>     map.phys_map = data->phys_map;
+>     map.nr_map = data->size / data->desc_size;
+>     map.map_end = map.map + data->size;
+>
+> Nothing checks that a descriptor size was provided.  Dividing by a zero
+> desc_size is undefined behaviour: x86 raises a division error, other
+> architectures need not trap at all, and no architecture is required to
+> produce a particular result.  This runs during early boot, before there
+> is any way to report what happened.
+>
+> Refuse to map a memory map whose descriptor size is zero, so that the
+> division is never reached.  Refusing the map is all this change does; it
+> makes no claim about how the caller continues to boot afterwards.
+>
+> Fixes: 9479c7cebfb5 ("efi: Refactor efi_memmap_init_early() into 
+> arch-neutral code")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+> Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+>
+> ---
+>  drivers/firmware/efi/memmap.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+>
 
-    map.phys_map = data->phys_map;
-    map.nr_map = data->size / data->desc_size;
-    map.map_end = map.map + data->size;
-
-Nothing checks that a descriptor size was provided.  Dividing by a zero
-desc_size is undefined behaviour: x86 raises a division error, other
-architectures need not trap at all, and no architecture is required to
-produce a particular result.  This runs during early boot, before there
-is any way to report what happened.
-
-Refuse to map a memory map whose descriptor size is zero, so that the
-division is never reached.  Refusing the map is all this change does; it
-makes no claim about how the caller continues to boot afterwards.
-
-Fixes: 9479c7cebfb5 ("efi: Refactor efi_memmap_init_early() into arch-neutral code")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
-
----
- drivers/firmware/efi/memmap.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-Verified by compiling an x86-64 allmodconfig kernel with this
-change applied; populating the early memory map requires firmware
-cooperation and was not exercised at runtime.
-diff --git a/drivers/firmware/efi/memmap.c b/drivers/firmware/efi/memmap.c
-index f1c04d7..92de9a6 100644
---- a/drivers/firmware/efi/memmap.c
-+++ b/drivers/firmware/efi/memmap.c
-@@ -37,6 +37,13 @@ int __init __efi_memmap_init(struct efi_memory_map_data *data)
- 
- 	phys_map = data->phys_map;
- 
-+	/* The number of descriptors is computed from the size of one */
-+	if (!data->desc_size) {
-+		pr_err("Memory map has no descriptor size! phys_map=%pa, size=0x%lx\n",
-+		       &phys_map, data->size);
-+		return -EINVAL;
-+	}
-+
- 	if (data->flags & EFI_MEMMAP_LATE)
- 		map.map = memremap(phys_map, data->size, MEMREMAP_WB);
- 	else
--- 
-2.43.0
-
+You forgot to explain why this is needed. Surely, if the memory map
+is corrupted, EFI boot is going to be broken anyway?
