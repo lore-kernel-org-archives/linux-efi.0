@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796939767;
-	b=ojEHog9tLR8YMtdZCT6lQwK2/8JHwmcu+UPlhNtWlNg/CuE1MsH6Rx9nblOV63X0wckn
-	 XRgGDkNys73LBjOOtmio/9jmUvW6Lp/wa9sUlpAer4wEhYSK9hwb0DgZEH/ojZCaOxv1q
-	 XepOVRIUxnAYHWsnw4ujyl9Nc7kiKklwEOL+yZk3oKT5gDiS41+0kRutSK5fNDllgez55
-	 deQaaJLAaOFH8oDW+h3EO3FBLksBEuPn4xsTuBjYYAta3yOgcm/y7aWI7VK601Qm79yj7
-	 TwsRy4kVxhcyUx5W09BLAIzBMTs7NKrcxRDVLaArJNI4iALVrJbVoNC0CesAf8DITpw==
+	t=1796979980;
+	b=DMniTy7VDS/Xlq3c8UpT31YT114fq7p6CjIi6vIWWvaSuDI3FdGn1F1ayddp2XSJ6/nw
+	 hChShEJBXD4zUECI4XY348p6tEcIbJ+VUgjfzQytE0cnNHoA4Ll2ndYhzrYfdfeBL9Jm0
+	 M8aOT0uSALZwSy1Tr+Rjvw5w/8WYcEMXfljEEarVq6lyY5ipjNcu641ffwXE5YrX5jgWr
+	 HQW46y/X+WuHussZd9tFtL/+9ABTWeMgLcNE9XhDFLWbP1xR1jGkm+kzr4cJ57IlUII3J
+	 /OsHoYRhp/5Z42DxLda8ms1VYjxKVgq7wDaQCPlVQOP+a8WzSVWinma2khz31ps4XEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796939767;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
-	 References:User-agent:From:To:Cc:Subject:Date:In-reply-to:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=GD/IkjnXNXL4NFy+OzLT6zAiCrZNWwsipss0vdMwrEk=;
-	b=Ewvx8GgMxj6lcYc0LwxkCLZt+/LvfoFG1g2YGvfFn3XJ6qkaEVfcxAtX7Nzv8WUEFBkY
-	 xXQ/XVnB10XGkSJGREloGh2FedB2tklxeuSUI6xy65yVttFoaNM+Pgc0ehvXGmUgimjyb
-	 5/EQNQNRDf0EBOVXjtmEXcpVCfB9/RuQz12YMmq2ksci0WPzs+VZeUa1TgsC/id0ogzdC
-	 7+P+lIUBz2unoOkkBlY+fFh25jDpIGXzP7dBC2uF68cHBB184CDgGmR4wPfhToT2KdYsG
-	 mIoD9ioqIUvrNk05dW0SwK5QcYw+ATDe/QMOhAE5SXRvf5PfDX1w7ksriB+JfhFgDeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979980;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=L/LeWNeCV+lY19TwKiZWF5ifsRkvMpaoOIe3MVHLzk0=;
+	b=aG4fGggQz41AGORmVtc/7pWFZ1USqMVVl7bYYpZ4AHfZ4H4AIJulTqI+YjDau7vJNwpx
+	 /3Ym3C55B1dJTMkTU3tgV9Z3Aq0SSoBRs2CAcMZ+sjbDV87Y/P4Xt00YVDVP+Ttgytk3j
+	 3iVkaZMR8HeLbuOU5OMqlwl0gCStQf3hkmcvK8Lh+8EfRjG+N2OOm/ZIrt47mri+69/Zq
+	 rC1YRMMnvJgEY67zD9NvZWfy+cNOjENrw9m2pYfaxbZrJXsPV9/P/Dz8EGJ2vvgf2rQ7N
+	 vFJxdXj/6BCSNKMDdtbXTaardQtYcZS6owWQQOJsoNaxcFjmbG419VnJMu1KEHrTdiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex-team.ru;
-	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=AmU5f1Nx;
-	arc=none smtp.remote-ip=178.154.239.200
-Received: from forwardcorp1d.mail.yandex.net (forwardcorp1d.mail.yandex.net [178.154.239.200])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=UoUI1OOf;
+	arc=none smtp.remote-ip=115.124.28.197
+Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2021606A31D;
-	Thu, 10 Dec 2026 21:56:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2021606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CCA606A686;
+	Fri, 11 Dec 2026 09:06:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7CCA606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=AmU5f1Nx
-Received: from mail-nwsmtp-smtp-corp-main-57 (mail-nwsmtp-smtp-corp-main-57.yp-c.yandex.net)
-	by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id 1159380E74;
-	Fri, 11 Dec 2026 00:56:02 +0300 (MSK)
-Received: from i115078296
-	by mail-nwsmtp-smtp-corp-main-57 with ESMTPSA id wtbkXX1ZQ0U0-0wG99PIP;
-	Fri, 11 Dec 2026 00:56:01 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1796939761;
-	bh=GD/IkjnXNXL4NFy+OzLT6zAiCrZNWwsipss0vdMwrEk=;
-	h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
-	b=AmU5f1Nx+tMd2A6vfc98cK2/HfOpbN+oMazhrY+O9Jz3fmt1OxC05smnVqpO7JzZe
-	 hPEAwaz0MkRG2g3pSRL9p8BuYLUw96Xj8k0cqAoOhy76tWcwGtXh6att8xTk0UFp/Z
-	 Cf2gB9TTet8F3tQqUgikrp4tHfOKNkU6Oe2dGACA=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-57; dkim=pass header.i=@yandex-team.ru
-References: <20261210-efi-earlycon-v3-0-126a3425417c@yandex-team.ru>
- <20261210-efi-earlycon-v3-3-126a3425417c@yandex-team.ru>
- <306859a9-e548-4939-9130-7f1d0adc8251@app.fastmail.com>
-User-agent: mu4e 1.10.9; emacs 31.1
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>, Thomas Zimmermann
- <tzimmermann@suse.de>, Javier Martinez Canillas <javierm@redhat.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
- <mripard@kernel.org>, David Airlie <airlied@gmail.com>, Simona Vetter
- <simona@ffwll.ch>, Peter Jones <pjones@redhat.com>, Helge Deller
- <deller@gmx.de>, Hans de Goede <hansg@kernel.org>, Jonathan Corbet
- <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, linux-efi@vger.kernel.org,
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
- linux-fbdev@vger.kernel.org, linux-doc@vger.kernel.org
-Subject: Re: [PATCH v3 3/3] video: aperture: hand off EFI earlycon on
- aperture ackquisition
-Date: Fri, 11 Dec 2026 00:26:48 +0300
-In-reply-to: <306859a9-e548-4939-9130-7f1d0adc8251@app.fastmail.com>
-Message-ID: <868q1wvlzm.fsf@yandex-team.ru>
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=UoUI1OOf
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796979971; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=L/LeWNeCV+lY19TwKiZWF5ifsRkvMpaoOIe3MVHLzk0=;
+	b=UoUI1OOfTD7LwNgad0xn4kMIn7WKHwWrerCmsPMgKlenxVDfYQWRQL/TGc3ADwpgfFZI0dhDutFSbNN2IE9wXOty2oXkjTF/WQ+eJhkKqJDJpK1qllBe2xyPnR8pcHFqXEcmxSp8ZDxRvgLOmTot4rCB8SUuRoBhZNTfpr28e/s=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07917192|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.04516-0.00164009-0.9532;FP=12645555962961553663|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLYmfOL_1796979970;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLYmfOL_1796979970 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 11 Dec 2026 17:06:10 +0800
+From: Guanglei Zhu <zhugl3@xiaopeng.com>
+To: ardb@kernel.org
+Cc: linux-efi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	guozh23@xiaopeng.com,
+	Liu Chao <liuc63@xiaopeng.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] efi: memattr: compare the region sizes without adding the addresses
+Date: Fri, 11 Dec 2026 17:06:10 +0800
+Message-ID: <20261211090610.1807210-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -78,53 +62,75 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
+From: Liu Chao <liuc63@xiaopeng.com>
 
-Hi Ard,
+entry_is_valid() looks for the EFI memory map region that contains the
+start of the entry that is being validated, and then checks that the
+region also contains its end:
 
-On 2026-12-10 at 18:48 +01, "Ard Biesheuvel" <ardb@kernel.org> wrote:
+    if (md_paddr > in_paddr || (in_paddr - md_paddr) >= md_size)
+            continue;
+    ...
+    if (md_paddr + md_size < in_paddr + in_size) {
+            pr_warn("Entry covers multiple EFI memory map regions\n");
+            return false;
+    }
 
-> On Thu, 10 Dec 2026, at 18:41, Mikhail Rudenko wrote:
->> With keep_bootcon, EFI earlycon can keep writing to the firmware
->> framebuffer while a graphics driver takes over. Add a handoff option
->> that unregisters it after framebuffer/drm device successfully acquires
->> its aperture or when a conflicting-device removal helper is
->> called. The option opt-in, default behavior is preserved.
->>
->> When handoff option is effective, unregister the EFI earlycon when a
->> graphics device driver ackquires aperture (unless it was unregistered
->> earlier).
->>
->
-> Why would we ever want non-handoff behavior? Shouldn't we just do this
-> by default?
+Both ends are computed by adding a size to a start address, and either
+addition wraps around at the top of the physical address space, so the
+comparison can be wrong in both directions:
 
-This series tries to be backward compatible and require explicit opt-in
-for the new feature. This way we don't break existing users' workflow,
-but at the same time we can be quite liberal in what we implement:
-i.e. prefer simplicity and do the easiest thing (nothing) in cases like
-failed FB/DRM probes and multiple GPUs.
+ - a region that ends at the top, where md_paddr + md_size becomes 0, is
+   smaller than the end of any entry that stays below the top, so an
+   entry that the region covers is rejected and the permissions of the
+   Memory Attributes Table are not applied to it;
 
-On the other hand, if we could drop compatibility (this is a debugging
-feature after all, and compatibility guarantee is not that strong, I
-guess), I would've done it like this:
+ - an entry that ends at the top, where in_paddr + in_size becomes small,
+   is compared with the end of a region that stays below the top, so an
+   entry that sticks out of its region is accepted and the permissions of
+   the table are applied to pages outside the region the entry matched.
 
-1. "earlycon=efifb" does handoff like this series implements
-(specifically, handoff at real FB/DRM probe, not dummycon).
-2. "earlycon=efifb keep_bootcon" disables handoff.
+The distance between the two start addresses is known to be smaller than
+the size of the region at this point, so compare what is left of the
+region with the size of the entry instead; neither value can wrap.
 
-One drawback here is that we'll porbably need to teach generic
-register_console() to exempt EFI earlycon from conventional boot console
-unregistration rules.
+This changes the comparison only.  It is not claimed that firmware
+produces either layout, nor that a wrong verdict has any consequence
+beyond the permissions of the affected pages.
 
-As you can see, there both pro and contra arguments for changing the
-default. I don't have a strong opinion at this point. What do you think?
+Fixes: 10f0d2f57705 ("efi: Implement generic support for the Memory Attributes table")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
-> (note that this is a question, not an invitation to respin the series
-> with that change without any discussion whatsoever)
+---
+ drivers/firmware/efi/memattr.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
+Verified by compiling an x86-64 allmodconfig kernel with this
+change applied; the memattr table walk requires a firmware-provided
+EFI memory attributes table and was not exercised at runtime.
+diff --git a/drivers/firmware/efi/memattr.c b/drivers/firmware/efi/memattr.c
+index 5edbffd..6628a80 100644
+--- a/drivers/firmware/efi/memattr.c
++++ b/drivers/firmware/efi/memattr.c
+@@ -131,9 +131,12 @@ static bool entry_is_valid(const efi_memory_desc_t *in, efi_memory_desc_t *out)
+ 
+ 		/*
+ 		 * This entry covers the start of @in, check whether
+-		 * it covers the end as well.
++		 * it covers the end as well.  The distance from the start of
++		 * the region to the start of @in is smaller than its size, so
++		 * compare what is left of the region with the size of @in
++		 * instead of adding both to their start addresses.
+ 		 */
+-		if (md_paddr + md_size < in_paddr + in_size) {
++		if (in_size > md_size - (in_paddr - md_paddr)) {
+ 			pr_warn("Entry covers multiple EFI memory map regions\n");
+ 			return false;
+ 		}
+-- 
+2.43.0
 
---
-Best regards,
-Mikhail Rudenko
