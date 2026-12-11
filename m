@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796985493;
-	b=t+q+3vE15hfbscO8KiRCFCb13vyPSfcaCKTr0HD0xRbpcnMBq+aXTluuDUF/0CjyiZ8a
-	 4pgHzcekUkwzorprIIBMsLZi5cSkK7nmB8kcwl/zrGCclxy/a0CXv+S3IndReB7vZM9Ad
-	 17MJyW8mooFxEozE8xnsqSWFlr7ea70t+Z86f6BlJW9qOCIcnInh6YIEIFY1o9t+OUPo7
-	 H0VJyoAuLBcigfJ7c+ARI1LEUJI71VTDgCZu5XQgwRHMfzrKNsYV9bwTbhVYmKGpt8kYN
-	 K1s0SZQZK62yJ6P2nZJcNcsXPAU4Oyj1fuZMpmlzw5tQEYiEfX02ACBj6GSOYje97Gw==
+	t=1796985743;
+	b=tAP44u7VeU1D+jkdXzPiLiekUo81Z4iAZbjByTxCIqo7UvD+6lAxEGddWoceuaS6DQbg
+	 6uZ//JJPWOSXwuw8w39JC+ZY7uV+dlOOOSmEYKckE3HeQXaBSKA9Em6oHncVy7HE2iMVf
+	 BsK27yjyUO8VRWVwBqTuF9xCTfinyeUjFrGOKCj+nFsRf/9PFTKUvaqf1BtWRIwqOTldX
+	 UlyjfsrmXjYM8lcaSYFv5gnzEyZ0LTkq7PDKqDTAApSyC40AsP35z98bF7P9+mQckEvTc
+	 z4s0Xd+gzOkzVLNruDvirzT378te/D7MUb9RJ9tyh/Q6ZEwgXw8imCev0OyHo6K2/HQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796985493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985743;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kcVnm18QmuAExptWR9Pm1tY7z8hEztXN8G8T3nUrsbw=;
-	b=z++MOcfc8laDXOpIDk5t30TRsBpOKOEdEb8C1VnJ9l5jO57lHwj7gRLHP2Dz8SSHaj6J
-	 SFaJKaq2YWJ89tNlkqoyrhHa+zGmTI7UwIh/NH3poPeVmucEU7btp4RB82t5ZMTGr5EK6
-	 YNyH8QAyhv2fdDj+bEW0X9FahdwdakxG7nHXKuxWcmNIyiwz0U1Tk1XegY4RVbVZWvJKR
-	 cTG/pislEnkPEHJll0dfelz4faXh7SPumIvWjR5HfmL7Vm5IxF35giZt7v5aDpw7NplgW
-	 qzHfwezaNDrBKqhNdfw+bYBnAomDxhx0umFsSP4S2iluT4nTRXy2wHOAwAu21E+bkxw==
+	bh=y7iTULzHc1zWxOOGczu7XSF+kN0RqYpkSH+olvM/jws=;
+	b=XEt+xIp6346Dma5+IjckOUK+5Zzs+RhmBkyAngqe+ivbsHaItzCMl5cXbL+54cW8AiMd
+	 FyTN5kzzFmaXWRb2VBwKKUZN/NrPf+maut7jQpS0Og9w+CKUQotcJpXnjKe1XrbBxppl/
+	 Vz6IvZsqtcljyY5lWU8Iubk4K/wuScGGsi/QeEvAvExnZQFLOUUPNKfWlh306El2/KdQW
+	 qi4U/llvEE/RCApHmFGEtVXjEndcfKARxNeDg2pR8PNptxayttD+CYrdF77c89gVoCahN
+	 eYrSK5TXYosvmTbfqQFktRs5Y0jn5aViCQ4nuoOp1rLiosL/e/iXNh/c6p2Y0ejLAtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgxQ1gvk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3+iRNUN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C9F6606A31D
-	for <linux-efi@vger.kernel.org>; Fri, 11 Dec 2026 10:38:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A33E606A325
+	for <linux-efi@vger.kernel.org>; Fri, 11 Dec 2026 10:42:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgxQ1gvk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB2331F0092B;
-	Fri, 11 Dec 2026 10:38:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c3+iRNUN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 36AC11F0093B;
+	Fri, 11 Dec 2026 10:42:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796985493;
-	bh=kcVnm18QmuAExptWR9Pm1tY7z8hEztXN8G8T3nUrsbw=;
+	s=k20260515; t=1796985743;
+	bh=y7iTULzHc1zWxOOGczu7XSF+kN0RqYpkSH+olvM/jws=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hgxQ1gvkp9uKgQKY+RNwXT2dW54/zCB/+jX+NRTbL8HZKwgD+k5XtpqM5DSDbayEc
-	 QFelXQb9HM0POA8HycR27LZdqxJIei6KBUz96lGeLPvyCGuONbzI/h9jfkYZBuJAID
-	 2xA4WosvnWVQiyJMvqhQ3uXt8+rjhpcsdVds/1G2WZJ9r9140NXAe5uFon7REiBrg+
-	 37P4BQ62GaJzv5hX2bpZRVUXXs4/A5fxhx6Us1ARHcr/sPmcLbJyKa0sH/+xCtHRw3
-	 N/cYJsTwBfZG9G2bg2QFfZkqrLz5lLuAbAomQm+FTuRfkuXjYPQJDGsssc/W7voWnN
-	 ahOzyByNvNB/g==
-Message-ID: <sashiko-outbox-263116@kernel.org>
+	b=c3+iRNUNwBOPQ5Z8pPbWonEoOmvxB3XCFd2ZiZOIbT3rbzQdHhv5r3dKnHLwwUgwL
+	 FGVWZkeo+piGcNWjANEG/355BqAaqCAB8aKkL7bYkpvJuKQb+k+dqSAqigzzRFzCmv
+	 R/izd4rAgFWwYH5vzxrpVyRg611rEWt74SAjlczawfsLdnWrDg7qAetJvK00UkQIxd
+	 nkaO2GzHAxJATSFBJku+rqslLokQZ0RN763J2WMbwLhsY4QwZUHNdO3V13lDWpI0R5
+	 2KI7VMgHphFEo2mSl9TDW76Iqdv0BGhsv4hJv0Am7Yf+CTa1dAY5S6jLOgntaH88O/
+	 DpAFSRgiu1cMQ==
+Message-ID: <sashiko-outbox-263129@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] efi: fdtparams: reject a DT parameter with an
- unexpected length
+Subject: Re: [PATCH] efi/cper: check the context information record before
+ its size is used
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Guanglei Zhu" <zhugl3@xiaopeng.com>, ardb@kernel.org
 Cc: guozh23@xiaopeng.com, linux-efi@vger.kernel.org, "Liu Chao" <liuc63@xiaopeng.com>
-In-Reply-To: <20261211101646.1859696-1-zhugl3@xiaopeng.com>
-References: <20261211101646.1859696-1-zhugl3@xiaopeng.com>
+In-Reply-To: <20261211101645.1859675-1-zhugl3@xiaopeng.com>
+References: <20261211101645.1859675-1-zhugl3@xiaopeng.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-efi@vger.kernel.org
@@ -60,75 +60,87 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 10:38:12 +0000
+Date: Fri, 11 Dec 2026 10:42:22 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] efi: efi_get_fdt_prop() overloads return 1 causing contradictory
-  DT logs
-- [Low] efi: missing Fixes trailer for commit e457ed516a67 in fdtparams
-  bug fix
+- [Low] efi/cper: pr_err() in cper_print_proc_arm() overrides caller log
+  level
+- [Low] efi/cper: missing Fixes trailer for commit 2f74f09bce4f
 --
 
-commit 88545a31b4e034a15916a5d5c12220a5c1131891
+commit edce8cbaebd57a76f52d00d42dd5538a2a4cc4e7
 Author: Liu Chao <liuc63@xiaopeng.com>
 
-> efi: fdtparams: reject a DT parameter with an unexpected length
+> efi/cper: check the context information record before its size is used
 >
-> efi_get_fdt_prop() reads a DT property as a 32 or a 64 bit value:
+> cper_print_proc_arm() walks the context information records of a
+> processor error section and takes the size of each one from the record
+> itself:
 >
->     prop =3D fdt_getprop(fdt, node, pname, &len);
->     if (!prop)
->             return 1;
+>     for (i =3D 0; i < proc->context_info_num; i++) {
+>             int size =3D ALIGN(sizeof(*ctx_info) + ctx_info->size, 16);
 >
->     val =3D (len =3D=3D 4) ? (u64)be32_to_cpup(prop) : get_unaligned_be64=
-(prop);
+>             printk("%sContext info structure %d:\n", pfx, i);
+>             if (len < size) {
 >
-> Only properties of exactly four bytes take the 32 bit path, everything
-> else is read as eight bytes, so a property that is shorter than that, be
-> it written by hand in a board file or the result of a truncated blob, is
-> read past its end.
+> The length that is left in the section is only compared afterwards, so a
+> record whose count says there is one more entry than the section holds
+> makes the driver read the size field past the end of the section, and the
+> size is then used to advance the pointer through the record.
 >
-> Refuse a property whose length is neither of the two.
+> Check that the header of the record is inside the section, and that the
+> register block it describes fits as well, before either is used.
 >
 > Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 > Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
 [Severity: Low]
-This fixes an out-of-bounds read introduced when efi_get_fdt_prop() was
-added.  Should this include:
+This fixes an out-of-bounds read of ctx_info->size in cper_print_proc_arm().
+Should this include:
 
-  Fixes: e457ed516a67 ("efi/arm: Rewrite FDT param discovery routines")
+  Fixes: 2f74f09bce4f ("efi: parse ARM processor error")
 
-> diff --git a/drivers/firmware/efi/fdtparams.c b/drivers/firmware/efi/fdtp=
-arams.c
-> index b815d2a754eef..007ff57139b32 100644
-> --- a/drivers/firmware/efi/fdtparams.c
-> +++ b/drivers/firmware/efi/fdtparams.c
-> @@ -68,6 +68,12 @@ static int __init efi_get_fdt_prop(const void *fdt, in=
-t node, const char *pname,
->  	if (!prop)
->  		return 1;
+> diff --git a/drivers/firmware/efi/cper-arm.c b/drivers/firmware/efi/cper-=
+arm.c
+> index b21cb1232d820..42bfa4f23dd66 100644
+> --- a/drivers/firmware/efi/cper-arm.c
+> +++ b/drivers/firmware/efi/cper-arm.c
+> @@ -313,8 +313,17 @@ void cper_print_proc_arm(const char *pfx,
+>  	ctx_info =3D (struct cper_arm_ctx_info *)err_info;
+>  	max_ctx_type =3D ARRAY_SIZE(arm_reg_ctx_strs) - 1;
+>  	for (i =3D 0; i < proc->context_info_num; i++) {
+> -		int size =3D ALIGN(sizeof(*ctx_info) + ctx_info->size, 16);
+> +		int size;
 > =20
-> +	if (len !=3D 4 && len !=3D 8) {
-> +		pr_err("DT property '%s' has an unexpected length %d\n",
-> +		       pname, len);
-> +		return 1;
-> +	}
+> +		if (len < sizeof(*ctx_info) ||
+> +		    ctx_info->size > len - sizeof(*ctx_info)) {
+> +			pr_err("%ssection length is too small\n", newpfx);
+> +			pr_err("%sfirmware-generated error record is incorrect\n",
+> +			       pfx);
+> +			return;
+> +		}
+> +
+> +		size =3D ALIGN(sizeof(*ctx_info) + ctx_info->size, 16);
+>  		printk("%sContext info structure %d:\n", pfx, i);
+>  		if (len < size) {
+>  			printk("%ssection length is too small\n", newpfx);
 
 [Severity: Low]
-Does returning 1 here cause efi_get_fdt_params() to log contradictory
-messages?
+Does pr_err() override the log level already embedded in pfx and newpfx?
 
-efi_get_fdt_params() treats any non-zero return from efi_get_fdt_prop() as
-a missing property, so when a property exists with an unexpected length it
-follows the length error with "Can't find property ... in DT!" (or "UEFI
-not found." for the system table property).
+Callers such as __ghes_panic() embed a KERN_* level (KERN_EMERG) at the sta=
+rt
+of pfx, and printk_parse_prefix() keeps only the first prefix.  Using pr_er=
+r()
+prepends KERN_ERR and downgrades panic diagnostics instead of preserving the
+caller's level with printk() like the rest of cper_print_proc_arm().
 
-Returning distinct error codes (such as -ENOENT when !prop and -EINVAL for
-an invalid length) and handling them in efi_get_fdt_params() would avoid
-the contradictory diagnostic.
+Returning before the Context info structure header is printed also emits the
+indented newpfx line without its parent structure index.  Printing the head=
+er
+first and using printk() here would avoid both issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211101646.1859=
-696-1-zhugl3@xiaopeng.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211101645.1859=
+675-1-zhugl3@xiaopeng.com?part=3D1
