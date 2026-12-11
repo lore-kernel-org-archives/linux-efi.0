@@ -1,73 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983578;
-	b=bTfSrdCvIzOLb8DnpfpybLwgRpw1SGFnchQT9XNz+lrKxWBbA0eO7G2/geRdenA2Tiny
-	 emk7MpWYA8EVxMUwVF9zPs4bCCnvO1LCQD6CStOF6kKUREDBoN3NdFjsxx/DvZnAwGbZ7
-	 UHHhu/X0NYZ1WUIsnrBalMYgRRUQfJM+ZQg0/7BogPitDbH3Xo8ruNz0gI6a0vZWO4dAm
-	 ZSHR4FNcAPAQEryEZ5h/4+/QElv5SN/YIX3dTD0ILjp/Lr877Hkmrm/KkUAKpZ8yEBMRo
-	 TvxLvGORigFWclUN+anAMXdg0dubFpmWi4FabtsDqmplUQqTMBZrlDIsRy1JhHVlYAg==
+	t=1796984214;
+	b=CkcJhEJkEXX6fc5zDEsLrTPqlKITRKSJwjEPUhqxjEdjQlCcqa/lhgXFCbtqJdDsSGi6
+	 mt+N0MBqPtvsmJ8dcT2v+WMuzseJ//sOEluFr59rf59PlO8rQ4PpwBgMxK4++oex/1J2P
+	 CfOyQhf88jIuwDsvrFyLRiw9qJuVUzKtUTmKBvSk5GBmkWx7pDxFVjNBL/qIHlg/SsWOf
+	 y5y81uTDEHzX6DhQCd3ituEDoqX6sVYdyqMtj7g4W9ZILVrqq+9q7VIyunhNG3dhfjEzo
+	 CYzqG/pCAJ8pzbdj8DvtS4Y0JnWMO+7HKABSFeRMY3npM9Ymyr1/WsnRpaRHNPwnE5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983578;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=OlKb5FlFdKWGdnk1EYtil7s68wJwLfs4gLLUCz+TE6s=;
-	b=1MvWrPU+JGF8U5LGf9MpMIb/VpaMIecfkzIu9g+SF4XTUVdbsXW6mvbanLXpQQ/2s7xJ
-	 s4R5OWDfKVtwMJSH0GHGY8UUgeOxhAy8wExOQYPiIjGntXDY9V4hvW41kVNqv1vCdqGTl
-	 P6LO7ocnI5YTzLuVnEuUxMQav/scW3WybUhlMab5TDlD0TIbnY7CrPox4dkirp7uZapqK
-	 oVYt5ZiyJl6LI1fMcKTkVyiaGylmN5XVHpq6KdUeJDQ4gJkZuyAMi/SB2nRUrzPia7MLZ
-	 OPj0P/Dcoxe1kldrzciTOzthgtoxDjmGnNGAv4yPj3Sf9CBUzpfM9tC+uofiBd5XKRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984214;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=WgPUd8yeLnX0bhoAlzNyCsz4g/a2iz1Y2YLP7qNPEXw=;
+	b=jtMyhE/10lSQFXuxox1awiBwkkA/rbVsmeuCNJJp4lonOwam+WNxGAKVckX7qvtiEZ0K
+	 PDF4Wz5PENHUMq8+wIwCzGF/Oq3UR253qwSe8ph3k5HlWfXe+ZnhRhk89JBCymemqh9m0
+	 MLXSx40Szeqa5YlMhq8xxNW6A40YQFzFQDvcmrNS/G647OC+MkjU93YXRzj09VyielJhz
+	 ixkiM/XFUMM0+8/G6bJdjiwCQWnFxnmzs3f61GrJT7yVSN3CgOfciNuh2KU8lP7twKeXY
+	 nZIGMAK7UGS2WONTBGrRsbUeaBT6vxU3rkBSJgodTHuQml57AYiY6TSdmZcRH8QrkEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kss6vtrj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=o3m0M2AV;
+	arc=none smtp.remote-ip=115.124.28.195
+Received: from out28-195.mail.aliyun.com (out28-195.mail.aliyun.com [115.124.28.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89105606A31D
-	for <linux-efi@vger.kernel.org>; Fri, 11 Dec 2026 10:06:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E542606A338;
+	Fri, 11 Dec 2026 10:16:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E542606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kss6vtrj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9FC1F0093B;
-	Fri, 11 Dec 2026 10:06:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796983578;
-	bh=OlKb5FlFdKWGdnk1EYtil7s68wJwLfs4gLLUCz+TE6s=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=kss6vtrjbATFfz3BRoexqK1jUwg1t9jAyHas3Kk/ODvLiS7kJiPnWW4xibN/TrIgJ
-	 VtBWnPtViIAwcAK/6xC+QyPs9VXnugFAQcDfo/x6+8x3h+iDAgcbLsSmbGNpZXkwHg
-	 SdtBc8pEc9wAxcLxZfao4oQ+KvnhF5AgvG/sTBe6dyjW45gsZPAeiNiv0QjxqtlGNN
-	 Vf7ClowhX5DOMQa3WcRLP6WgylOLh4JQZaImt5wvPo0JsdZbnXXWO3ak8JiovCM8vN
-	 nkPHEb+xcobuJM1yEcggtTJ+qTFSOkcXl2AHSPdcrR4zLvgfkEIg0NRb/WWrOuSFiz
-	 vQv9ihjGmIfjw==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 00BFE198003A;
-	Fri, 11 Dec 2026 05:06:16 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 05:06:16 -0500
-X-ME-Sender: <xms:Fssba2oz_XBn-YZVuah7h5DVaK5EqndhvaYWGtWmZ-hn8ONECxA89g>
-    <xme:Fssba_fzRsWsQtNBIjgug5RmlUcAXP6TP7dxld1OopSPbOXGXWQ-9ZQPcBDO0r6Y2
-    7KuMAGiGWWGQIbOhm9WTT46TayXAOdIcQwVFvWYX_GYzGb2JVGDZ5bS>
-X-ME-Proxy-Cause: dmFkZTFOXp0ox3NuTcBNPG0PzO4CVcOrQSe4BeeNQ0rjDKdtTDj/yNTwgowJF2VEpT5Vgg
-    wsB4tHymTTauzqMgMdhaYHf53X+mww7AqYX6hxdlKTfZxsc/pSnBSMe/SDenjJVphNfwDL
-    VvrM55zIMpLwlAr7zVL/s4AdOj+GRTJOlLU6p+ueH31yLsCRs3vu14vjbE1XFGzI/LG/yQ
-    yk3YAlr3iUadW3FZeEVf/XUY0xxqJXxaad0fZVK4CMK4AdYOMjC92hMgyfWwqh3JgTkc79
-    CVMQ1ch+LpGEeUc4uiomSeFlLERgWSKJS3Pl7EzUPIzdGkrmVnSAb6avR16JI74vZK51jC
-    2YDWpFIW/md7d1glnVB93Gz2A6XQYjCEcUuej2CqNPMU/CisoEeDIvqBVc+yfg7ttflSFB
-    cJx+abWdoCeVOZanCZHmeu1B+XWXnQ7oL97zcnvInH57eAeX3BlbAq/QcjhAxipZIqZZzz
-    DzYkJoaFjvdxMAOhnle6Vg5fApdmhBuP9jEgXVk4yR7YXvbf5JA7dLdJeL51JdYgZcDADy
-    o1tfkrLF41oPUXH5VDiYy2bqiUDSzo+XhHcxx+Q+2vQyaIOmtD1vRPEdCID6mvDdp7qLYM
-    8dHxE6yuxmgZOdFXkgQQc6qjPhnRWqL95CiI3yPXicGOYX7jWw8Hmr0kWVBw
-X-ME-Proxy: <xmx:F8sba9M0_-M0IpWR4cu-6pAqeu8SWWL_5j9tuPB59asvDdIrvLMJWQ>
-    <xmx:F8sbayMUcQhaUaJFASyIMygBN6a4WnUdA8gE1dT-GRs0S5sB8JX15A>
-    <xmx:F8sba-jgxAX5X37P4e-xk4Yf1bujCPwWRry9KSz9ka7VrSTbvfRkBg>
-    <xmx:F8sba_ugc2skgGd1c4__ZmeTM7H_DU-k-adGLzdNIOx5lgvxAEer0A>
-    <xmx:F8sba0Th9fsE0_wcJqfcka-EptWvwmbsT2o6HXzluqqQI0KYBPCHzwWC>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id DA5D5F800A0; Fri, 11 Dec 2026 05:06:14 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=o3m0M2AV
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1796984205; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=WgPUd8yeLnX0bhoAlzNyCsz4g/a2iz1Y2YLP7qNPEXw=;
+	b=o3m0M2AVyZ8VSmMJH2nwHGi052f5jNBZ7KxnV+G182w7MrqiwvXmr9W+ayzXWIQDelv27Do661GZ6HnzeoH9RDknQS6d2mYemd+1G8uMUoGPHtCeWiVTgdj2faoM8AhrEF4Q1MNPlmsRqH8EJajxLuEw5/zofFIpWcuMKCPXXpk=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_enroll_verification|0.00723854-0.000738199-0.992023;FP=9181831047864194163|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033024159255;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLVQunz_1796984204;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLVQunz_1796984204 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 11 Dec 2026 18:16:44 +0800
+From: Guanglei Zhu <zhugl3@xiaopeng.com>
+To: ardb@kernel.org
+Cc: guozh23@xiaopeng.com,
+	linux-efi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Liu Chao <liuc63@xiaopeng.com>,
+	Guanglei Zhu <zhugl3@xiaopeng.com>
+Subject: [PATCH] efi/cper: bound the CXL protocol error dump by the section length
+Date: Fri, 11 Dec 2026 18:16:44 +0800
+Message-ID: <20261211101644.1859654-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -77,58 +62,104 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 11:05:54 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Guanglei Zhu" <zhugl3@xiaopeng.com>
-Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
- "Guo Zihao" <guozh23@xiaopeng.com>, "Liu Chao" <liuc63@xiaopeng.com>,
- stable@vger.kernel.org
-Message-Id: <9c195e07-4aa8-43b8-a697-d651d7d7b6f5@app.fastmail.com>
-In-Reply-To: <20261211090610.1807210-1-zhugl3@xiaopeng.com>
-References: <20261211090610.1807210-1-zhugl3@xiaopeng.com>
-Subject: Re: [PATCH] efi: memattr: compare the region sizes without adding the
- addresses
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+From: Liu Chao <liuc63@xiaopeng.com>
 
-On Fri, 11 Dec 2026, at 10:06, Guanglei Zhu wrote:
-> From: Liu Chao <liuc63@xiaopeng.com>
->
-> entry_is_valid() looks for the EFI memory map region that contains the
-> start of the entry that is being validated, and then checks that the
-> region also contains its end:
->
->     if (md_paddr > in_paddr || (in_paddr - md_paddr) >= md_size)
->             continue;
->     ...
->     if (md_paddr + md_size < in_paddr + in_size) {
->             pr_warn("Entry covers multiple EFI memory map regions\n");
->             return false;
->     }
->
-> Both ends are computed by adding a size to a start address, and either
-> addition wraps around at the top of the physical address space, so the
-> comparison can be wrong in both directions:
->
->  - a region that ends at the top, where md_paddr + md_size becomes 0, is
->    smaller than the end of any entry that stays below the top, so an
->    entry that the region covers is rejected and the permissions of the
->    Memory Attributes Table are not applied to it;
->
->  - an entry that ends at the top, where in_paddr + in_size becomes small,
->    is compared with the end of a region that stays below the top, so an
->    entry that sticks out of its region is accepted and the permissions of
->    the table are applied to pages outside the region the entry matched.
->
-> The distance between the two start addresses is known to be smaller than
-> the size of the region at this point, so compare what is left of the
-> region with the size of the entry instead; neither value can wrap.
->
-> This changes the comparison only.  It is not claimed that firmware
-> produces either layout, nor that a wrong verdict has any consequence
-> beyond the permissions of the affected pages.
->
+cxl_cper_print_prot_err() dumps the DVSEC and the error log of a CXL
+protocol error section, taking both sizes from the section itself:
 
-Can you give a concrete example of how this wraparound might occur?
+    print_hex_dump(pfx, "", DUMP_PREFIX_OFFSET, 16, 4, (prot_err + 1),
+                   prot_err->dvsec_len, 0);
+    ...
+    size_t size = sizeof(*prot_err) + prot_err->dvsec_len;
+    cxl_ras = (struct cxl_ras_capability_regs *)((long)prot_err + size);
+
+The caller only checks that the section holds the fixed part of the
+record, and the function is not told how long the section is, so a record
+that declares a DVSEC longer than the section makes the log dump read past
+the end of the section, and the error log is then read through a pointer
+that is outside of it as well.
+
+Pass the length of the section to the printer, as the ARM printer already
+gets, and refuse to dump either part when it does not fit.
+
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
+---
+ drivers/firmware/efi/cper.c     |  3 ++-
+ drivers/firmware/efi/cper_cxl.c | 13 ++++++++++++-
+ include/linux/cper.h            |  3 ++-
+ 3 files changed, 16 insertions(+), 3 deletions(-)
+
+Verified by compiling an x86-64 allmodconfig kernel with this
+change applied (zero warnings).
+Requires a firmware-generated CPER record with a CXL protocol error section; not exercised at runtime.
+diff --git a/drivers/firmware/efi/cper.c b/drivers/firmware/efi/cper.c
+index 13b3e72c3b62..b303afa37abc 100644
+--- a/drivers/firmware/efi/cper.c
++++ b/drivers/firmware/efi/cper.c
+@@ -712,7 +712,8 @@ cper_estatus_print_section(const char *pfx, struct acpi_hest_generic_data *gdata
+ 
+ 		printk("%ssection_type: CXL Protocol Error\n", newpfx);
+ 		if (gdata->error_data_length >= sizeof(*prot_err))
+-			cxl_cper_print_prot_err(newpfx, prot_err);
++			cxl_cper_print_prot_err(newpfx, prot_err,
++						gdata->error_data_length);
+ 		else
+ 			goto err_section_too_small;
+ 	} else {
+diff --git a/drivers/firmware/efi/cper_cxl.c b/drivers/firmware/efi/cper_cxl.c
+index 8a7667faf953..1b2ca7417df6 100644
+--- a/drivers/firmware/efi/cper_cxl.c
++++ b/drivers/firmware/efi/cper_cxl.c
+@@ -22,7 +22,8 @@ static const char * const prot_err_agent_type_strs[] = {
+ };
+ 
+ void cxl_cper_print_prot_err(const char *pfx,
+-			     const struct cxl_cper_sec_prot_err *prot_err)
++			     const struct cxl_cper_sec_prot_err *prot_err,
++			     u32 length)
+ {
+ 	if (prot_err->valid_bits & PROT_ERR_VALID_AGENT_TYPE)
+ 		pr_info("%s agent_type: %d, %s\n", pfx, prot_err->agent_type,
+@@ -124,6 +125,11 @@ void cxl_cper_print_prot_err(const char *pfx,
+ 	if (prot_err->valid_bits & PROT_ERR_VALID_DVSEC) {
+ 		pr_info("%s DVSEC length: 0x%04x\n", pfx, prot_err->dvsec_len);
+ 
++		if (prot_err->dvsec_len > length - sizeof(*prot_err)) {
++			pr_info("%ssection length is too small\n", pfx);
++			return;
++		}
++
+ 		pr_info("%s CXL DVSEC:\n", pfx);
+ 		print_hex_dump(pfx, "", DUMP_PREFIX_OFFSET, 16, 4, (prot_err + 1),
+ 			       prot_err->dvsec_len, 0);
+@@ -133,6 +139,11 @@ void cxl_cper_print_prot_err(const char *pfx,
+ 		size_t size = sizeof(*prot_err) + prot_err->dvsec_len;
+ 		struct cxl_ras_capability_regs *cxl_ras;
+ 
++		if (size > length || length - size < sizeof(*cxl_ras)) {
++			pr_info("%ssection length is too small\n", pfx);
++			return;
++		}
++
+ 		pr_info("%s Error log length: 0x%04x\n", pfx, prot_err->err_len);
+ 
+ 		pr_info("%s CXL Error Log:\n", pfx);
+diff --git a/include/linux/cper.h b/include/linux/cper.h
+index 440b35e459e5..8665620f0b6a 100644
+--- a/include/linux/cper.h
++++ b/include/linux/cper.h
+@@ -610,6 +610,7 @@ int cper_estatus_check(const struct acpi_hest_generic_status *estatus);
+ 
+ struct cxl_cper_sec_prot_err;
+ void cxl_cper_print_prot_err(const char *pfx,
+-			     const struct cxl_cper_sec_prot_err *prot_err);
++			     const struct cxl_cper_sec_prot_err *prot_err,
++			     u32 length);
+ 
+ #endif
+-- 
+2.50.1
 
