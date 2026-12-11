@@ -1,102 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796994767;
-	b=1g1+vbhy12Q10daXIs44QXJTP5PFrjb+jwbtpHzkYHPWfVNMzUKQzI9omeGuEfLCRVOk
-	 g7VWgQIyG7sbUk9O7RmsnhwHcF0/nYlVEQQtVQN71qhEK1XTOGwEIVRqeYrpGbN79eIhM
-	 DzRU3T/GTpMJZMXQDmNWv/6oLihjJiYS30MGTAg+uHWmY9Ja/Ruo502juEOb/PtVYJwR5
-	 iEgEWntMuV6Y/SFY0pJN7y0KYezLzSPLWz7eXOt3B1iXAITaqUA/k3RMWj/nc0GmPDNnC
-	 2M1gduKKCwg0gMgBIhezPbPGSe59l6uZKl29U4nAD3IcYmrJaMmGUmu4Bq9n3ANVPiw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796994767;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=sDA9dMQo7nXUDJVNRR2WYJHiMaNZAVI1Tm5p7dEdv9E=;
-	b=QmFHyX3/4wCTWuAuspOZCeRDB6X35+/xETFUaEmnCVj6O0MEbzXOljBRXThT3Mdyn/oO
-	 WqAIpd964RfkC2rp6bRUArVufZQiGBOD8FBW6lnb6WQFHVXAgWhBGwixJP6EXB7uuMk2I
-	 rnOokFWIAleoIoVxTmsq2mPbq9pSdGYvpMwYzKf3tE8S4zi6fPEOjWv0yT7xvK3ynOehU
-	 XbtE8Jz50FY7O2VeuHHLgZYi/9LavOGeLkrgJvivXv6hPA2WYOmhScSlqG+wsnR7xN+AF
-	 q/euPqKkpUGeF2BAlG1gBV13/O3hYpF+Z789y0i8W5YkPePiTmbR+hwZqcnztHn+r5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l2hV3NIh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.53
-Received: from mail-lf1-f53.google.com (mail-lf1-f53.google.com [209.85.167.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796996525;
+	b=PZ46KYg8dsFfYLuXxICmL+Kbv6xEs4U/Zd3smpo3/QffYNX8b4+PRgUg8pjxRl595z9I
+	 8hL3GDZ5BP0JoMI8VmgzatEBqoxRhbdMxrPmlNKvmfUPxw9gGQr0zQOqC47vaRsPq5hSQ
+	 ro8M5dC3oV4o492QuPR1k2e3pBByWcVRfPzEyG42KOJCoHjh9awaWat7N63Dep7KRtgLq
+	 e6cLXDqzZ5PRImit/VCZOqa1n6u+2VpnlzqD7GoR6AlMvVPlHrnIysg+0f8jUvEU1M1YJ
+	 oKGfvhVsJ2iOogbZyKqJNJACfGcO5XnPUKScH9t1l5IasW2i+hx7boNdIQZI7qIhrMg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996525;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=jsDaxFihb+suqzoLQd/TkIYgRQG1gZ7oKS+BNjMqQsE=;
+	b=l1sF9Ynb8aTt8aiMNZIKs6685BMg3F+kseJKCGa0wSHJp97zTh6MIfoJ7t5fOdRl9+gB
+	 2DkxmeFQ+bLwhJiaYv9NqijCtMFg9glQBl6Lr1x5O0JR5fHFTKB7X1Voc57E7Yb1h2pR3
+	 Of38eLa408t/76/Irov57bPnahi2XS46BmkpI2uCU3cWlyivLJfiJJRd+/NifmkLI55Yl
+	 qlc0Jwd/OiOHubIPQf/siCOSWyn34ddvjbKVYhhbNsxNw5X7fHkBeFFehAojUyNiunfIN
+	 HTp7Kha/pd/LGUPE4+VrktjwDTDKQ+IxTY0C9oaLq3TyYJTlbThtgzf8iummEknMoBw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5ZuXYh3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 177B8606A33E
-	for <linux-efi@vger.kernel.org>; Fri, 11 Dec 2026 13:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 177B8606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F74606A336;
+	Fri, 11 Dec 2026 13:42:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l2hV3NIh
-Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c39f4c0791so60123e87.1
-        for <linux-efi@vger.kernel.org>; Fri, 11 Dec 2026 05:12:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796994765; cv=none;
-        d=google.com; s=arc-20260327;
-        b=N3TtHIFBTa7VUtbBjJYKGZpn1/uk4ANAX7/o98DN0MVp6zxBjf/xvqUL8I1Negh4oX
-         O5Koq8R2gcwBlDL+BF5gcnqnlpN+L4Em0h7J0oO67Ye+ilhBhDdx5o6AWRSl7QSqU/Sh
-         toWO7dRTdzFFuwN7LubYxo9SFvuSDt3rTVfdPs4cbvebcsXttFevjV41p3X0wNRCEOCd
-         zIeAxoPvBoK2uWqnANWUhIHU9O0whUE/CdIxkoOSoI3NpYNIXnDnlBOuL7KdIoA+W96G
-         8lZvKCs04WXMDN2ecNthpwvyc0NhXz4lEu0rlnjdlgDjTMhqf/Od1A3Z/eQ2A4xtR349
-         VXOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=sDA9dMQo7nXUDJVNRR2WYJHiMaNZAVI1Tm5p7dEdv9E=;
-        fh=W4kB7hajV2S+0DEmGF4DjYLxy8KNG00RE+Fyir/HZ88=;
-        b=WoS8VEOR5acbscGmvbUImWKNdTxCi+uTvaC4wNp46vPEGrJ8QEPrlqwWduf7SU3zz4
-         HWMzbiEEw5U5geoWN/Misnnrl1jiTdum5rm0Vn0nFF6xuf+lzAbeNNhO3DFGB3I04cYC
-         tAICZkLHfoK+TIfbgDwV1K3Ydb+fu/4PCD4Hq2Cd7xAArEhub28xXpOYZ1W1TH6/DF8b
-         uUGl0aVZ9xC9nPKaMAlF76RNeRAaEC/xaCDJvGenRi5SUjETSXE6Fi/QD0qn+U8cQvGZ
-         oPbgL4N41ANAa4j443QCANSmv8RhMGNDnEWKdZgLc9EzMZddErpcqtEh+ODSmbr0IqS6
-         GQMw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796994765; x=1797599565; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=sDA9dMQo7nXUDJVNRR2WYJHiMaNZAVI1Tm5p7dEdv9E=;
-        b=l2hV3NIhTWES7nl6i5iNaIShWtzyQFGjjNSf8AYqY8XxoJiXJ9sbZcSafzbyULrMs7
-         n3770X++cF/w6nJaolUWhQZbCtyvOwBwyDYnef7sH8GALpA8n0X+0e4Z9wpj94Dvp3qW
-         36e3WB7QNdkx1IMma62LicXU5rXHY4nbH3p6QR9xtovYzP1VilB9TaacfzGQaJc/hhKJ
-         wakzu6P24wT5WyOgAHpN/OV4feK+Oo77oTJYRVOXNDXocpCcCeRDSOaCUvbwxxwP18fc
-         bPuHivXNH9oBCCyLeL2kGzFqcViHTixp6/I8KYAkZ1ttJIjaFj0BpJyth4I8FWIf1S9v
-         BDrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796994765; x=1797599565;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sDA9dMQo7nXUDJVNRR2WYJHiMaNZAVI1Tm5p7dEdv9E=;
-        b=HQijTKHhPoHSGmtGvhWmJjrbNsOjeqG8p+uPkEOWLJ5wvs5zbmnhkS5kjqcaXwHPOH
-         9lsCaU7L5MM2YL2xRwtUQfFcF6KCEOkMAukhHRawdWya5xMjqD81kWtQv4N6EGPsmiKk
-         w9MsI4JXnVkKTSJdeMBkQxfZNo8IY2V3I70j79lZgeUmlJZJzDDIR1ef26nFmcGA7MFK
-         aPTuMFsfjSA0iiesom4ijGfHF9CPSDSXdKsvFHEIbs1Mg2OZgbDA5qumrkY8kFJU7/YZ
-         bIHByiNJvr172oqO8q9q9RZKAJoQGwGm2/BIF9i4c3TqrvlqE9BWgdr4rWpD/tZTNDwc
-         QmSw==
-X-Forwarded-Encrypted: i=1; AL+hErHYmvVTd0FgHNQkv0U41z5U2MTHA8pTM2p5vD5tX9cxNRVzYc5VmoVKOCkBXcpOD50R30JoFugZzOw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFHVw6LKFCwZCLH4qlhfk8SakFcsV7c3EyCxdyLjpTX4zKYxotr
-	a36gviIfsgFsSS8UYm7G4Non0xpusrcFlO3F0XubkZrESYjNSbR94yc9MqfiM9G5mVI+B73ENdh
-	izNDY8ScHdp31d0gh+3kXF38ASXwgqCA=
-X-Gm-Gg: AZFdTZfnbDxxbVk2yMt2JQGz2t12Ih/3AJfmLI4cPwBlF2dpVhno1W7spV5ZOGJT0iU
-	xOsHi/YxVuH8LScINLMLt87edpwy8j/InJGN3WfOwQt+Auq55TKTrqhIXheNs4u7fNVR/1BDc/e
-	8iK2LzMBZEWRG61mWuGyLQq/EqfWQVpcXQfA+UAWAj+sPbfcdtSMUUSFQOTlVAhioXCWZE6PPer
-	7gpWq9hsfYkf903sjNMEiy54uU4OMmkCmw052gTBB7qNIe69WIsshNr3tOM4tfOCf3TdP4ovZY+
-	spjLA+Z4s+kaSk1+WwJRRq9VbnGr7izTC3Q/DgBnXB0hImMEyVFNRX38J75jJoJFhVTJDLMHER4
-	YyG1DoH/bCQbZSpWVN+lj8Uun7L5r4adeY+DItiEBeZ5zLPfV7c1Wc83LHBBhkbNYi0VMAxzsw/
-	PYWwJKRBSTSn+CtSBS9wfLsFmzeTFJv6X9vGujH6z2c5BTozQPc3UIA/IeocM5eE17q38O+bjZF
-	Fs7PNodW0TkLve6A9MVIcYA/DUj7yBBR5azUtOnVvBGeUdTMEz3oCQvsEFz0fUbTulNp50M
-X-Received: by 2002:a05:6512:3da9:b0:5c3:3a8b:9e9 with SMTP id
- 2adb3069b0e04-5c5055a963bmr674333e87.4.1796994765149; Fri, 11 Dec 2026
- 05:12:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C5ZuXYh3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80ECF1F0092B;
+	Fri, 11 Dec 2026 13:42:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796996525;
+	bh=jsDaxFihb+suqzoLQd/TkIYgRQG1gZ7oKS+BNjMqQsE=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=C5ZuXYh3PsnTumLEhqZfMZwfY3hc1I9REp6uJv+cexyQJLElXd3QL6+irq0m6Nndu
+	 VmB9S3E0g5trQDuBu+4f/wVK/NaKvYmFrXIh0CXS4k9C5d4M8qp+g9dJfIIQHe4xSf
+	 FzUSGo2el1089aBMjfdT2wBVRjKKa6ZXjLBbI499vl3m9KZmUdkCYJIsmRMYLi3Bgd
+	 oHjHpthBcSX/fO42TtluPdFkFWEt/+HQGIlpltzU36ZuCB7xW/I0npdhgjdUwDHuAn
+	 wSudwLULH+5/4LeG9wKhDyQ/nFN0YuuZ33QynaFhtdNF34HfoZTdwKfxktGDxwct3V
+	 pt5uQwlrOjxqg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id CB193198003A;
+	Fri, 11 Dec 2026 08:42:02 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Fri, 11 Dec 2026 08:42:02 -0500
+X-ME-Sender: <xms:p_0ba6RXSAV3ocrGPG7F36vNt0lVR7YEDVAzVMP0Us_6vzqSw_s1hA>
+    <xme:p_0ba6l8SR102FdYjk0pTxyDjUOy1UYF-6RYZ47SvONYq1J4G8TrOYybF3E1yGD_q
+    rldZS6vcSesYhUNaCDw9DjsYTg7Qi5Is-uo1Q3m520SD7X96vvUkHui>
+X-ME-Proxy-Cause: dmFkZTE9wePEdGuHu+AOKAoI8h+1lEwmKfjq4fHYc8h6FWATEFYAHv0jfOtQOZ4DwSYf3D
+    0DjLUm33vdf84+hUZ4pkqHjDb6WNqWh0Q6QMJq4NBbkIaYVFMS1PrkekSs1tUjkS56qlOZ
+    asqA/x/Ea83o6gGfMm4qyPrG6hIU6aqgif1azmb+So4rSis+F1wGhWtCHT6CdX5ZsgZg6q
+    eilcXojiC+aP0YZ/JZgtM5wqSbjBBFD8glAlIzc0+rQdAV5xFbIM3RCKjowwFr0zpBl2jY
+    KoxM4paSwQG7VikbgEmXoatl5QMdD7qfut9hbayD1OoDXiYURVjPM4rSMVifqqRF5lnWlw
+    7GxF+ycK+/lvVDspjDdgvjqLzMMhzW81bTvKH7y9zquZDTGh15MwdapW2CtQ480JV+aE9/
+    Q7dV1fOYve9WHS1awuSowH/L0CSvVtDBHBlwAnDhR6Z58E1PsW2UAQpieH94hEu1OmJMws
+    a7+MbQdmHKn7eY3hwqO1cHYfvedqyYA3N53OCQxgoZHpmZNqJ+YdhozI1wFSgbcYJo6JuR
+    MRD7zAPLdxmk5ItdouQMG+zMuOQBBhfCP5ksO/pHedkBcZTt1f7Ltu5lDVkHSkqM8kamfM
+    qhobYt/fJwgqW/GAidJzcRsyPLRxj20AETfwJGUyQhCtAmEhmAWtyiWLVQ0Q
+X-ME-Proxy: <xmx:qv0ba0Y4VPSLlmsLO3qFvcxiENVkiddYYLlyhH0m3qxUo8YySmAn8A>
+    <xmx:qv0ba-XeHdseoixjFIFheql_3hhjK07OxpeJ-p28c5-7onOWrIDJ9w>
+    <xmx:qv0ba7AYwGZ2X4Y9J_m1kMWLJ6FCa7yFXrrbLmjz-w7SWf-xKhjixQ>
+    <xmx:qv0bayITHBn0ogbHYQOejuFI3SKvRbZD1kMSICK9amxMLMriwV2Cag>
+    <xmx:qv0baxuBDmA-NtNThdYw1h0RxC5iJE6F4vM2IGaOvJsV2yko9yJGQmf2>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id E2155F80093; Fri, 11 Dec 2026 08:41:59 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -106,50 +77,67 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Date: Fri, 11 Dec 2026 14:41:39 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Miguel Ojeda" <miguel.ojeda.sandonis@gmail.com>
+Cc: rust-for-linux@vger.kernel.org, linux-efi@vger.kernel.org,
+ "Boqun Feng" <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ "Benno Lossin" <lossin@kernel.org>,
+ "Andreas Hindborg" <a.hindborg@kernel.org>,
+ "Alice Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>,
+ "Danilo Krummrich" <dakr@kernel.org>,
+ "Daniel Almeida" <daniel.almeida@collabora.com>,
+ "Tamir Duberstein" <tamird@kernel.org>,
+ "Alexandre Courbot" <acourbot@nvidia.com>,
+ =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Message-Id: <f5bb9a4e-2579-485c-a216-cb622d130253@app.fastmail.com>
+In-Reply-To: 
+ <CANiq72knULRii8=wmw-479P2n9N2Eqgmkw43buecFeGPJ8S_jg@mail.gmail.com>
 References: <20261123171042.62348-2-ardb@kernel.org>
-In-Reply-To: <20261123171042.62348-2-ardb@kernel.org>
-From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
-Date: Fri, 11 Dec 2026 14:12:33 +0100
-X-Gm-Features: Aa3M54rXdKxqXWlrOhM_sYXDKARH8-XW3kY1noM67MaGBcruSt-lNyvacpBZgVo
-Message-ID: <CANiq72knULRii8=wmw-479P2n9N2Eqgmkw43buecFeGPJ8S_jg@mail.gmail.com>
+ <CANiq72knULRii8=wmw-479P2n9N2Eqgmkw43buecFeGPJ8S_jg@mail.gmail.com>
 Subject: Re: [PATCH] rust: Omit visibility pragma when calling bindgen
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: rust-for-linux@vger.kernel.org, linux-efi@vger.kernel.org, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 23, 2026 at 6:11=E2=80=AFPM Ard Biesheuvel <ardb@kernel.org> wr=
-ote:
->
-> bindgen is used to create Rust FFI definitions from Linux kernel
-> headers, so that Rust code can call into C code.
->
-> bindgen is a generic tool that is typically used on C library headers in
-> user space, where hidden ELF symbols are never part of the public
-> library API, and therefore ignored.
->
-> The situation in the kernel is different: hidden visibility is used when
-> using PIC codegen, to force the compiler to omit GOT slots for
-> references to symbols with global linkage (and to allow the "i" inline
-> asm constraint to be used with global objects).
->
-> So withhold the #pragma when __BINDGEN__ is defined, so that bindgen
-> does not disregard the kernel's hidden symbols.
->
-> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
 
-Ard: I guess you meant for this to go through `rust-next` given the
-title, so I will pick it, but if you were planning to send it via e.g.
-efi or tip or akpm, please let me know, thanks!
+On Fri, 11 Dec 2026, at 14:12, Miguel Ojeda wrote:
+> On Mon, Nov 23, 2026 at 6:11=E2=80=AFPM Ard Biesheuvel <ardb@kernel.or=
+g> wrote:
+>>
+>> bindgen is used to create Rust FFI definitions from Linux kernel
+>> headers, so that Rust code can call into C code.
+>>
+>> bindgen is a generic tool that is typically used on C library headers=
+ in
+>> user space, where hidden ELF symbols are never part of the public
+>> library API, and therefore ignored.
+>>
+>> The situation in the kernel is different: hidden visibility is used w=
+hen
+>> using PIC codegen, to force the compiler to omit GOT slots for
+>> references to symbols with global linkage (and to allow the "i" inline
+>> asm constraint to be used with global objects).
+>>
+>> So withhold the #pragma when __BINDGEN__ is defined, so that bindgen
+>> does not disregard the kernel's hidden symbols.
+>>
+>> Signed-off-by: Ard Biesheuvel <ardb@kernel.org>
+>
+> Ard: I guess you meant for this to go through `rust-next` given the
+> title, so I will pick it, but if you were planning to send it via e.g.
+> efi or tip or akpm, please let me know, thanks!
+>
+> (Cc'ing the team in case someone more wants to take a look.)
+>
 
-(Cc'ing the team in case someone more wants to take a look.)
+Hi,
 
-Cheers,
-Miguel
+Yes, please pick it up. This is not currently an issue, but it results
+in very confusing errors when you do hit it, so best to have it in.
+
+--=20
+Ard.
+
+
+
