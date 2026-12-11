@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796979980;
-	b=DMniTy7VDS/Xlq3c8UpT31YT114fq7p6CjIi6vIWWvaSuDI3FdGn1F1ayddp2XSJ6/nw
-	 hChShEJBXD4zUECI4XY348p6tEcIbJ+VUgjfzQytE0cnNHoA4Ll2ndYhzrYfdfeBL9Jm0
-	 M8aOT0uSALZwSy1Tr+Rjvw5w/8WYcEMXfljEEarVq6lyY5ipjNcu641ffwXE5YrX5jgWr
-	 HQW46y/X+WuHussZd9tFtL/+9ABTWeMgLcNE9XhDFLWbP1xR1jGkm+kzr4cJ57IlUII3J
-	 /OsHoYRhp/5Z42DxLda8ms1VYjxKVgq7wDaQCPlVQOP+a8WzSVWinma2khz31ps4XEQ==
+	t=1796979981;
+	b=u/5DUrWpBDIzTi4x5jE4bAwVUfH9Ff89tG8MxtmfiFwKRzoLilmamCD8eboAZ/t+Hcwv
+	 PEBJH7ZNkEuCNgvnyxPoabfwf3Hr6GBUSrtAotna8JHixuz8HvbyDytcA2leB3KUxaXh9
+	 zjmnF2A4uAljRfvsnJV7Id/1t2uxenI/QOy718uLNp8iGiCyTiNCahoawPY+/6DIfDzCb
+	 Yg6EqZa2hRJprUERol5cg/Z/S20iP3VZWkGGRBL/LgZHje5nVCpYeW/qHnIDVX4hP4PBH
+	 cwvbDzzJH4VBo9DiKYTo6Zp31iFdxeH83glZw1zCx+tXj15aRv5v76EMRV/2triSXHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796979980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796979981;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=L/LeWNeCV+lY19TwKiZWF5ifsRkvMpaoOIe3MVHLzk0=;
-	b=aG4fGggQz41AGORmVtc/7pWFZ1USqMVVl7bYYpZ4AHfZ4H4AIJulTqI+YjDau7vJNwpx
-	 /3Ym3C55B1dJTMkTU3tgV9Z3Aq0SSoBRs2CAcMZ+sjbDV87Y/P4Xt00YVDVP+Ttgytk3j
-	 3iVkaZMR8HeLbuOU5OMqlwl0gCStQf3hkmcvK8Lh+8EfRjG+N2OOm/ZIrt47mri+69/Zq
-	 rC1YRMMnvJgEY67zD9NvZWfy+cNOjENrw9m2pYfaxbZrJXsPV9/P/Dz8EGJ2vvgf2rQ7N
-	 vFJxdXj/6BCSNKMDdtbXTaardQtYcZS6owWQQOJsoNaxcFjmbG419VnJMu1KEHrTdiw==
+	bh=73vMF3p4ZLFnq1KY+t0AQwy9zg4zWDi4pJyEEMS8/jA=;
+	b=d2tidXAelf055Trj8FRlrx5QIsx6+HxiIg/y16OxHwXeILUDxOla/eRXgZ0+0kbv8Qcx
+	 DUU5eH15sbwaxX/TDdtt/tfqK162PO0BvU5MoOSJUEQLm/FuFlOoUWBc1hMTUdLTSkiGH
+	 7EgxcbRGtWEkfYsBQUIjdhq/WiX+uOjCB7QTDK3DRbWh4dH50lGzMqbCK1PW/NxH8LGgw
+	 ohNmn3U24ROMZT2qAQX9asKwZxwnNVWEFY3OVMfFVGdmO3blSIQLA484MBZuWbv9+kq9s
+	 aXgNOKRKNvXOrt8a4BCe6Ih/z3PHg2oLGIaUkEQz8DdIMZPDAewhhAsHaNzwB/mpuzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=UoUI1OOf;
-	arc=none smtp.remote-ip=115.124.28.197
-Received: from out28-197.mail.aliyun.com (out28-197.mail.aliyun.com [115.124.28.197])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XfT4JDcZ;
+	arc=none smtp.remote-ip=115.124.28.148
+Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CCA606A686;
-	Fri, 11 Dec 2026 09:06:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7CCA606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86D12606A687;
+	Fri, 11 Dec 2026 09:06:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86D12606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=UoUI1OOf
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=XfT4JDcZ
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1796979971; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=L/LeWNeCV+lY19TwKiZWF5ifsRkvMpaoOIe3MVHLzk0=;
-	b=UoUI1OOfTD7LwNgad0xn4kMIn7WKHwWrerCmsPMgKlenxVDfYQWRQL/TGc3ADwpgfFZI0dhDutFSbNN2IE9wXOty2oXkjTF/WQ+eJhkKqJDJpK1qllBe2xyPnR8pcHFqXEcmxSp8ZDxRvgLOmTot4rCB8SUuRoBhZNTfpr28e/s=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07917192|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.04516-0.00164009-0.9532;FP=12645555962961553663|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLYmfOL_1796979970;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLYmfOL_1796979970 cluster:ay29)
+	t=1796979972; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=73vMF3p4ZLFnq1KY+t0AQwy9zg4zWDi4pJyEEMS8/jA=;
+	b=XfT4JDcZLHfKPs2dRHNOxJ+JKnfJx8f8HkHGWyOKP8OaZLJO2IP33/SgEjSF3SMWlFAbELNikoDPSSIUWGWrUOV7HfWIagoO7MYfJBw5JCSxmgPmThtdgLn256vo31QS0HkBmgI2jO4Vk1nlFlpZTSHsusiMFyYHuNxASWDCXwg=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.1014825|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00433421-0.000234641-0.995431;FP=7452938609178639599|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kLVPrXt_1796979971;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kLVPrXt_1796979971 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Fri, 11 Dec 2026 17:06:10 +0800
+          Fri, 11 Dec 2026 17:06:11 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
 To: ardb@kernel.org
 Cc: linux-efi@vger.kernel.org,
@@ -49,9 +49,9 @@ Cc: linux-efi@vger.kernel.org,
 	guozh23@xiaopeng.com,
 	Liu Chao <liuc63@xiaopeng.com>,
 	stable@vger.kernel.org
-Subject: [PATCH] efi: memattr: compare the region sizes without adding the addresses
-Date: Fri, 11 Dec 2026 17:06:10 +0800
-Message-ID: <20261211090610.1807210-1-zhugl3@xiaopeng.com>
+Subject: [PATCH] efi: memmap: refuse a memory map without a descriptor size
+Date: Fri, 11 Dec 2026 17:06:11 +0800
+Message-ID: <20261211090611.1807226-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
@@ -66,71 +66,54 @@ Content-Transfer-Encoding: 8bit
 
 From: Liu Chao <liuc63@xiaopeng.com>
 
-entry_is_valid() looks for the EFI memory map region that contains the
-start of the entry that is being validated, and then checks that the
-region also contains its end:
+__efi_memmap_init() takes the size of the memory map and the size of one
+of its descriptors from the boot stub, from a DT parameter or from the
+setup data on x86, and computes the number of descriptors with them:
 
-    if (md_paddr > in_paddr || (in_paddr - md_paddr) >= md_size)
-            continue;
-    ...
-    if (md_paddr + md_size < in_paddr + in_size) {
-            pr_warn("Entry covers multiple EFI memory map regions\n");
-            return false;
-    }
+    map.phys_map = data->phys_map;
+    map.nr_map = data->size / data->desc_size;
+    map.map_end = map.map + data->size;
 
-Both ends are computed by adding a size to a start address, and either
-addition wraps around at the top of the physical address space, so the
-comparison can be wrong in both directions:
+Nothing checks that a descriptor size was provided.  Dividing by a zero
+desc_size is undefined behaviour: x86 raises a division error, other
+architectures need not trap at all, and no architecture is required to
+produce a particular result.  This runs during early boot, before there
+is any way to report what happened.
 
- - a region that ends at the top, where md_paddr + md_size becomes 0, is
-   smaller than the end of any entry that stays below the top, so an
-   entry that the region covers is rejected and the permissions of the
-   Memory Attributes Table are not applied to it;
+Refuse to map a memory map whose descriptor size is zero, so that the
+division is never reached.  Refusing the map is all this change does; it
+makes no claim about how the caller continues to boot afterwards.
 
- - an entry that ends at the top, where in_paddr + in_size becomes small,
-   is compared with the end of a region that stays below the top, so an
-   entry that sticks out of its region is accepted and the permissions of
-   the table are applied to pages outside the region the entry matched.
-
-The distance between the two start addresses is known to be smaller than
-the size of the region at this point, so compare what is left of the
-region with the size of the entry instead; neither value can wrap.
-
-This changes the comparison only.  It is not claimed that firmware
-produces either layout, nor that a wrong verdict has any consequence
-beyond the permissions of the affected pages.
-
-Fixes: 10f0d2f57705 ("efi: Implement generic support for the Memory Attributes table")
+Fixes: 9479c7cebfb5 ("efi: Refactor efi_memmap_init_early() into arch-neutral code")
 Cc: stable@vger.kernel.org
 Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
 Signed-off-by: Guanglei Zhu <zhugl3@xiaopeng.com>
 
 ---
- drivers/firmware/efi/memattr.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/firmware/efi/memmap.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 Verified by compiling an x86-64 allmodconfig kernel with this
-change applied; the memattr table walk requires a firmware-provided
-EFI memory attributes table and was not exercised at runtime.
-diff --git a/drivers/firmware/efi/memattr.c b/drivers/firmware/efi/memattr.c
-index 5edbffd..6628a80 100644
---- a/drivers/firmware/efi/memattr.c
-+++ b/drivers/firmware/efi/memattr.c
-@@ -131,9 +131,12 @@ static bool entry_is_valid(const efi_memory_desc_t *in, efi_memory_desc_t *out)
+change applied; populating the early memory map requires firmware
+cooperation and was not exercised at runtime.
+diff --git a/drivers/firmware/efi/memmap.c b/drivers/firmware/efi/memmap.c
+index f1c04d7..92de9a6 100644
+--- a/drivers/firmware/efi/memmap.c
++++ b/drivers/firmware/efi/memmap.c
+@@ -37,6 +37,13 @@ int __init __efi_memmap_init(struct efi_memory_map_data *data)
  
- 		/*
- 		 * This entry covers the start of @in, check whether
--		 * it covers the end as well.
-+		 * it covers the end as well.  The distance from the start of
-+		 * the region to the start of @in is smaller than its size, so
-+		 * compare what is left of the region with the size of @in
-+		 * instead of adding both to their start addresses.
- 		 */
--		if (md_paddr + md_size < in_paddr + in_size) {
-+		if (in_size > md_size - (in_paddr - md_paddr)) {
- 			pr_warn("Entry covers multiple EFI memory map regions\n");
- 			return false;
- 		}
+ 	phys_map = data->phys_map;
+ 
++	/* The number of descriptors is computed from the size of one */
++	if (!data->desc_size) {
++		pr_err("Memory map has no descriptor size! phys_map=%pa, size=0x%lx\n",
++		       &phys_map, data->size);
++		return -EINVAL;
++	}
++
+ 	if (data->flags & EFI_MEMMAP_LATE)
+ 		map.map = memremap(phys_map, data->size, MEMREMAP_WB);
+ 	else
 -- 
 2.43.0
 
