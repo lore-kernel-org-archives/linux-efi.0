@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797122718;
-	b=DSQyxDN1exIEIB8gTHLmxf7+RTo9v5NC42HaFXpBedsQ75wa9hqtCA5OlmH36z8aSsx2
-	 +dkLrO5I0eOiHT471eo+xen9NqeaRZNbkuUmcNsgk5a0ZH8cpUYcVwOtDShP0tzMMULRI
-	 Dg1JggbFu32Izw+cNljEVxsZAw0emFzVEfsByBBrg1Qac9BCYkLNLBKtVfrg7oFbG2qO4
-	 AMz7VDd6jv+fHr/LJzUV/svgQ3sziuaMxCNBRjVd8gg+yw8ttcRA39c+6/DmGsL4YyAZH
-	 yzWXIg3u1VnymeWkEmklVgiw5TyQQOEVK+ozUwUPLZSclqRmExt5P+kj2XTHYCxCGxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797122718;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=xRiVWgCvMWHyyBQcQUjU4o9BXAbWk8YX95M9kKbF/RE=;
-	b=mj1EuuArUltjA0z8D/NDB99+zCce1Xg7yYvF3M+yfdZPAP4c94rQeOLDEhYZYCMF7bJe
-	 foLpT0+5zXg6HesyuTUVjqkyjqiXd4+e3S5Og353lwtGMBp4m0FOv7OGphrDFGkHrRzMD
-	 N6PfcuHbqfHp+Pi41m3MkUUi299NXYgyXAwIZe8+L4XBB7rr2SLUw4hNOA6fxqVAE97y7
-	 KfDrZckY1Gk4fj3WRK2HjD+XFQZqPV2CeEnElgBortd2jCnuTRdzUk1bxyuW1U42EHMyk
-	 XeZOP5L4JzW+8Sk0NfyEGgDZCtbs/hlpfq7GVe55SE0dfoDW8WVvLFujlf+CAd6xitA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dAQCVmY9;
-	arc=none smtp.remote-ip=95.215.58.39
-Received: from mta1.migadu.com (out-39.mta1.migadu.com [95.215.58.39])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797205790;
+	b=0jABgQ1MVRaSrMRp/7zLBMH0UQhCUvlpDXArvseybsQi4ulXcaVn5+aHQgGbfiPXLdOP
+	 tAE0SbQ+Rm7jnwsFthY0N4CSMPGag4rwvIQ/mNoEAQdTaOkW78twwOWErfAQ0m1bGg9fv
+	 K080PmkdxxauntkwaM0ThirW3rn8nU7+gm97KISd4QrUXiwynIoPGDyHDoOzKtnmrRI3k
+	 Pn2OkKDtQtIcDBuH2SXMB2W1KoW1RbJiJGgdT606WoUi3apevk1hvolIjKBI9QzIuk375
+	 e7e9PPb8uNq0FJ0HTvstAOeTMvpJh0B/lcXRpE6mt0K+JikP90VVb7UwjCmOuOj6JFA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797205790;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NMssM12qDb0pdTNR04TOS0ZEXX987Y0qsaQo2GZsxpA=;
+	b=oS0HJHhhG9LmbMSZgGsVfd8GSRe9EqNYLYxc47X7OcEQGD9KLLvY0O4EDNftcuJZiUrF
+	 4ekz/1lF3gLmBqRKLf2Cd4my7hamoNx9z9rArRjvz9D6Urei+PXKdk7JUy+Cmar1GZcfT
+	 S17y1KdJx9Ra7OWSUTXLw+zyIBlkI8YAsoE8+Gep/+2uuKFyhbRXpmdP0nXCVV3uZ8dVz
+	 efjteHf7PEzdbBeKTOnjsPuTBsZp6FQA6TvtAzm+TSw1+v5dlQjxGnAzL5kXngIjaYJqQ
+	 xqthe8cwSALQdMOKMOxTGoJRPUdD7YHMLGbg6Wc8gYPYiLuRI1YffLnYgttgLM9bnVQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na6JClMj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD0DB606A31D;
+	Sun, 13 Dec 2026 23:49:50 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Na6JClMj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797205790;
+	b=HPn1PN9Xp87PJlg3A4t978ODqAZjATozQERfWAw7aHUkAgQ8GakVER40hwGcEqcOpmql
+	 QqUO/M3hPvs/i9DUD4KnEaN8Dhdg0v+HDPK6IjjPeupHX6iKWFt7/AZPRqU2QkL5QG59r
+	 m0M7v08E8LXY2jupChG6G6lKzQlLEgxVBPdTRvT6uw2mAxyVWjF4qfJHltopMln7PUi8H
+	 wtHHqTpe2zUWCaFYN7Ze1oAoAAlSXU/IUxcNAi9QqMdOhdniMbVtJpLI1zc/9Mtx99UgO
+	 ghkuhIxpsAKCKvQ9UaBTgO0AhYRuHMvdngFGcnyfPIEnfPPoegz2gacCnE6K6ytuV+g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797205790;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=NMssM12qDb0pdTNR04TOS0ZEXX987Y0qsaQo2GZsxpA=;
+	b=QeG6dszAZguSYCAsBDzeHtmaZp1U2jQ2gwL3LFsNwlPImGrpIGmO4uzIbJvonX1UTPQS
+	 3AKESX5x3lfycB2ZE2G4mw046p61tRbuS7KDA0OCuSzJD0z5DgAT0iAEnd6zIZZ2UdvBq
+	 iIU9tKpNhDFA3pTbHYaatmy7cP5SQ5Bn3/FGJ4OEE8OcbNP24oTPylLCf6Ln223v5b9lW
+	 tIDs24IOPbReh8MZqzrk0jVZNF0V54fve9dXA8oTPsw/YsIc5IftBVcfTZ1VgT4xZdMsH
+	 4ht0Ht4PzQSEts4lHzIBxxuqscRg/S74SDL4BNx5ZzGTTDmnsZUU7hkJIr168yKENBA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85930606A31D
-	for <linux-efi@vger.kernel.org>; Sun, 13 Dec 2026 00:45:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85930606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=dAQCVmY9
-X-Envelope-To: linux-efi@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=vmoPyrveRyi9hIHKJCpy+uZyMWNRkd8iEuSy5KnXmkE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797122715; v=1; x=1797727515;
- b=dAQCVmY9h7jUv/YvhgoiZIHAoAhEalYJKABix1Uu41Thob9qA7pevFZu1S/hBHlwVfxkt2G+
- dcKlI7S1khvun+e67uvWBEEg4ye/u5U7aJFRlVeJV+nSyHgRibzvnU65iBwjJ2XDVNEblmRWHcT
- kyaPuMclrzVjJGjSn77opXU4=
-X-Envelope-To: linux-efi@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 47e0242d1df6bcb9;
-	Sun, 13 Dec 2026 00:45:14 +0000
-X-Mizu-Trace-ID: 47e0242d1df6bcb9
-X-Migadu-Flow: FLOW_OUT
-From: Atish Patra <atish.patra@linux.dev>
-Date: Sat, 12 Dec 2026 16:45:07 -0800
-Subject: [PATCH v2] efi: Make the runtime service timeout configurable
+	by smtp.kernel.org (Postfix) with ESMTPS id 1B2111F00936;
+	Sun, 13 Dec 2026 23:49:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797205790;
+	bh=NMssM12qDb0pdTNR04TOS0ZEXX987Y0qsaQo2GZsxpA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Na6JClMjI74MWAp6xFuq+baUTstlAfjlwcOwygRY8WYYqKikE2xVLmvqPqVk8kT8u
+	 trr1DFcTS7ZjeHsGdx0sakJsm8sU0ZS8x9qjSLyRqenFWkfUbQwgkRn6yQMOxNd7Yg
+	 6QmQz1eU2pbJrVI7J4pURzb80VWestG4/e1GvlVWMWVSI31OPJAWAb75E1bNQss7OF
+	 ARUMGEK9PmwO+taHdXC+HFpaLQ2X0rbJ9+WZYP3oix3CPsmmeeovAaeOvY9OgjZCgl
+	 ALyUWEwBcl2gIMnw31MWK8boeuj1U8MEQ89Nxp2E4YYAvVWyNFuozfGME3ICnx4Bby
+	 j51AR1RsT8PPg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9CBA453781;
+	Sun, 13 Dec 2026 23:49:49 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Sun, 13 Dec 2026 17:49:50 -0600
+Subject: [PATCH] efi: pstore: Skip variable names that do not fit the read
+ buffer
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -60,211 +84,85 @@ List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261213-kbug-l2405-v1-1-fc211ffdaace@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAB0vH2sC/yXMTQ5AMBBA4avIrDVp6yfiKmKhYzAI0qpIxN0Vy
+ 2/x3gWOLJODMrrA0sGO1yVAxRHg0Cw9CW6DQUudK60SMRnfi1mnMhNdkZEsMEdjEEKwWer4/GZ
+ V/dt5MxLu7wHu+wF9bYFcbgAAAA==
+X-Change-ID: 20261213-kbug-l2405-f85e08c6cbbc
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, linux-efi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797205789; l=2062;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=11gs5L2sfmlop7/0zL7yvKngb9Kc4cbU8NsGipxCUKY=;
+ b=qNvnOz5L61Djl1vT1IpuvSGEaBGWoNigheFW5is3wg9KGJPu2Vvvhb740FvU9wJ3O9wroJkgP
+ 076qyavVpiGDxtG7kz8H3h3ciRjwwQe25Xvbr2tLAf5ZvqsqOag2QHm
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261212-efi-runtime-timeout-v2-1-3c0bfb283d85@meta.com>
-X-B4-Tracking: v=1; b=H4sIAJPqHWsC/32NSw6DMAxEr4K8rqs4idLPintULIC4xQtIlQTUC
- nH3Bg7QzUhvNJ8VEkfhBPdqhciLJAlTAX2qoB/a6cUovjBopR1pIuSnYJynLCPjLmHOaM3VqEv
- HynsDpfmOJfU5Vh9N4UFSDvF7nCy0u//3FkLCvlPWebI3p0w9cm7PfRih2bbtB9mX/su1AAAA
-To: Ard Biesheuvel <ardb@kernel.org>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Breno Leitao <leitao@debian.org>, Yeoreum Yun <yeoreum.yun@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-efi@vger.kernel.org, 
- Atish Patra <atishp@meta.com>
-X-Mailer: b4 0.13.0
 
-From: Atish Patra <atishp@meta.com>
+From: Weidong Wang <weidongw@illinois.edu>
 
-Commit 60618389de92 ("efi/runtime-wrappers: bound the wait for EFI runtime
-service calls") added a fix timeout of 120s for EFI runtime service calls
-assuming firmware wedged and disables it until next boot.
-However, we found that some firmware updates legitimately take longer
-sometimes on Nvidia Grace systems with AMI firmware. The SetVariable()
-actually takes more than 120s not the UpdateCapsule(). Here is the dmesg:
+efi_pstore_read_func() converts an EFI variable name into a 66 byte
+stack buffer with ucs2_as_utf8(). For names that fill the buffer the
+result has no NUL terminator, so the sscanf() calls read past the
+buffer for names with a long numeric tail, and record->priv is left
+unterminated. Skip names that do not fit with their NUL. pstore never
+writes such names, so only variables created outside pstore are
+affected.
 
-efi: EFI runtime service 7 wedged in firmware; disabling EFI runtime services
+Found by a static analysis tool.
 
-I think it is reasonable to allow the timeout to be configurable from
-userspace while keeping the 2min as default. The previous conversation[1]
-around this was to make it configurable only for UpdateCapsule() which
-would not have helped in this case.
-
-Thus, make the timeout configurable for every service so that the userpsace
-can choose it accordingly.
-
-Link: https://lore.kernel.org/20260903113238.2291844-1-yeoreum.yun@arm.com/ [1]
-Signed-off-by: Atish Patra <atishp@meta.com>
+Fixes: 5ee9c198a420 ("efi: Add support for using efivars as a pstore backend")
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 ---
-We are already following up with Nvidia about this to investigate why
-does a SetVariable takes more than 120s during firmware upgrade.
----
-Changes in v2:
-- Addressed Sashiko's comment to enable the flag only when native runtime is setup. 
-- Link to v1: https://lore.kernel.org/r/20261211-efi-runtime-timeout-v1-1-cb046d149603@meta.com
----
- Documentation/ABI/testing/sysfs-firmware-efi | 10 ++++++
- drivers/firmware/efi/efi.c                   | 54 ++++++++++++++++++++++++++++
- drivers/firmware/efi/runtime-wrappers.c      | 12 ++-----
- include/linux/efi.h                          |  2 ++
- 4 files changed, 69 insertions(+), 9 deletions(-)
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
-diff --git a/Documentation/ABI/testing/sysfs-firmware-efi b/Documentation/ABI/testing/sysfs-firmware-efi
-index 927e362d49747..b2838fa6b1d58 100644
---- a/Documentation/ABI/testing/sysfs-firmware-efi
-+++ b/Documentation/ABI/testing/sysfs-firmware-efi
-@@ -43,3 +43,13 @@ Contact:	Gerd Hoffmann <kraxel@redhat.com>, linux-efi@vger.kernel.org
- Description:	Displays the content of the OVMF debug log buffer.  The file is
- 		only present in case the firmware supports logging to a memory
- 		buffer.
-+
-+What:		/sys/firmware/efi/runtime_timeout
-+Date:		December 2026
-+Contact:	linux-efi@vger.kernel.org
-+Description:	Number of seconds the kernel waits for an EFI runtime service
-+		call to return before declaring the firmware wedged and
-+		disabling EFI runtime services until the next boot. The
-+		default is 120. If a firmware update can legitimately take
-+		longer, the update tool may raise it accordingly. Writing 0
-+		removes the limit. Non-zero values below 120 are rejected.
-diff --git a/drivers/firmware/efi/efi.c b/drivers/firmware/efi/efi.c
-index daf578d9a328c..14e006fb1bdbd 100644
---- a/drivers/firmware/efi/efi.c
-+++ b/drivers/firmware/efi/efi.c
-@@ -74,6 +74,23 @@ struct mm_struct efi_mm = {
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/firmware/efi/efi-pstore.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/firmware/efi/efi-pstore.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/drivers/firmware/efi/efi-pstore.c b/drivers/firmware/efi/efi-pstore.c
+index a5db3534f0a6..4928effc6b65 100644
+--- a/drivers/firmware/efi/efi-pstore.c
++++ b/drivers/firmware/efi/efi-pstore.c
+@@ -197,6 +197,17 @@ static ssize_t efi_pstore_read(struct pstore_record *record)
+ 		if (efi_guidcmp(guid, LINUX_EFI_CRASH_GUID))
+ 			continue;
  
- struct workqueue_struct *efi_rts_wq;
- 
-+/*
-+ * Upper bound on how long we wait for a single EFI runtime service call to
-+ * finish before declaring firmware wedged, in jiffies. The default bounds
-+ * a reasonable userspace wait time. The firmware updates that legitimately
-+ * take longer can raise it, or remove the bound, through
-+ * /sys/firmware/efi/runtime_timeout.
-+ */
-+#define EFI_RTS_TIMEOUT		(120 * HZ)
-+unsigned long efi_rts_timeout = EFI_RTS_TIMEOUT;
++		/*
++		 * efi_pstore_read_func() parses the name as a C string from a
++		 * DUMP_NAME_LEN byte buffer. Skip names that do not fit there
++		 * with their terminating NUL; efi_pstore_write() never creates
++		 * such names. The ucs2_strnlen() check bounds the walk of
++		 * ucs2_utf8size() to the first DUMP_NAME_LEN characters.
++		 */
++		if (ucs2_strnlen(varname, DUMP_NAME_LEN) == DUMP_NAME_LEN ||
++		    ucs2_utf8size(varname) >= DUMP_NAME_LEN)
++			continue;
 +
-+/*
-+ * Set by efi_native_runtime_setup(). Paravirt (Xen) and x86 mixed mode
-+ * install runtime service callbacks that bypass efi_rts_wq, and with it
-+ * efi_rts_timeout.
-+ */
-+bool efi_rts_native __initdata;
-+
- static bool disable_runtime = IS_ENABLED(CONFIG_EFI_DISABLE_RUNTIME);
- static int __init setup_noefi(char *arg)
- {
-@@ -156,11 +173,43 @@ static ssize_t fw_platform_size_show(struct kobject *kobj,
- 	return sysfs_emit(buf, "%d\n", efi_enabled(EFI_64BIT) ? 64 : 32);
- }
- 
-+static ssize_t runtime_timeout_show(struct kobject *kobj,
-+				    const struct kobj_attribute *attr, char *buf)
-+{
-+	unsigned long timeout = READ_ONCE(efi_rts_timeout);
-+
-+	return sysfs_emit(buf, "%lu\n", timeout == MAX_SCHEDULE_TIMEOUT ? 0 : timeout / HZ);
-+}
-+
-+static ssize_t runtime_timeout_store(struct kobject *kobj,
-+				     const struct kobj_attribute *attr,
-+				     const char *buf, size_t count)
-+{
-+	unsigned long secs, timeout;
-+	int ret;
-+
-+	ret = kstrtoul(buf, 10, &secs);
-+	if (ret)
-+		return ret;
-+
-+	if (!secs)
-+		timeout = MAX_SCHEDULE_TIMEOUT;
-+	else if (secs >= EFI_RTS_TIMEOUT / HZ && secs <= MAX_SCHEDULE_TIMEOUT / HZ)
-+		timeout = secs * HZ;
-+	else
-+		return -EINVAL;
-+
-+	WRITE_ONCE(efi_rts_timeout, timeout);
-+	return count;
-+}
-+
- extern __weak const struct kobj_attribute efi_attr_fw_vendor;
- extern __weak const struct kobj_attribute efi_attr_runtime;
- extern __weak const struct kobj_attribute efi_attr_config_table;
- static const struct kobj_attribute efi_attr_fw_platform_size =
- 	__KOBJ_ATTR_RO(fw_platform_size);
-+static const struct kobj_attribute efi_attr_runtime_timeout =
-+	__KOBJ_ATTR_RW_MODE(runtime_timeout, 0644);
- 
- static const struct attribute *const efi_subsys_attrs[] = {
- 	&efi_attr_systab.attr,
-@@ -537,6 +586,11 @@ static int __init efisubsys_init(void)
- 			pr_warn("unable to register efi dynamic sysfs interface\n");
+ 		return efi_pstore_read_func(record, varname);
  	}
- 
-+	if (efi_rts_wq && efi_rts_native) {
-+		if (sysfs_create_file(efi_kobj, &efi_attr_runtime_timeout.attr))
-+			pr_warn("unable to register runtime_timeout sysfs interface\n");
-+	}
-+
- 	if (efi_rt_services_supported(EFI_RT_SUPPORTED_GET_VARIABLE |
- 				      EFI_RT_SUPPORTED_GET_NEXT_VARIABLE_NAME)) {
- 		error = generic_ops_register();
-diff --git a/drivers/firmware/efi/runtime-wrappers.c b/drivers/firmware/efi/runtime-wrappers.c
-index eea4f32e64741..91f0c6bc2d1a5 100644
---- a/drivers/firmware/efi/runtime-wrappers.c
-+++ b/drivers/firmware/efi/runtime-wrappers.c
-@@ -118,14 +118,6 @@ union efi_rts_args {
- 
- struct efi_runtime_work efi_rts_work;
- 
--/*
-- * Upper bound on how long we wait for a single EFI runtime service
-- * call to finish before declaring firmware wedged. Chosen to be longer
-- * than any plausible legitimate call (including UpdateCapsule on slow
-- * SPI-NOR) while still bounding userspace wait time.
-- */
--#define EFI_RTS_TIMEOUT		(120 * HZ)
--
- /*
-  * Set when __efi_queue_work() gives up waiting for a call that is wedged in
-  * firmware. EFI runtime services are disabled for good at that point.
-@@ -406,7 +398,7 @@ static efi_status_t __efi_queue_work(enum efi_rts_ids id,
- 	}
- 
- 	if (!wait_for_completion_timeout(&efi_rts_work.efi_rts_comp,
--					 EFI_RTS_TIMEOUT)) {
-+					 READ_ONCE(efi_rts_timeout))) {
- 		pr_err("EFI runtime service %d wedged in firmware; disabling EFI runtime services\n",
- 		       id);
- 		WRITE_ONCE(efi_rts_abandoned, true);
-@@ -697,6 +689,8 @@ void __init efi_native_runtime_setup(void)
- #if IS_ENABLED(CONFIG_LKDTM)
- 	efi.lkdtm_rt_test		    = efi_lkdtm_rt_test;
- #endif
-+
-+	efi_rts_native = true;
  }
- 
- #ifdef CONFIG_ACPI_PRMT
-diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 3ac5befcfbc05..2d4e3a0d22de9 100644
---- a/include/linux/efi.h
-+++ b/include/linux/efi.h
-@@ -1299,6 +1299,8 @@ extern struct efi_runtime_work efi_rts_work;
- 
- /* Workqueue to queue EFI Runtime Services */
- extern struct workqueue_struct *efi_rts_wq;
-+extern unsigned long efi_rts_timeout;
-+extern bool efi_rts_native;
- 
- void __noreturn efi_rts_park_worker(void);
- 
 
 ---
-base-commit: 3761befb80e3ddb736357aee306e09410a97faef
-change-id: 20261211-efi-runtime-timeout-438307be0dd3
+base-commit: 7c756181175d50200be487affa905e973f6cbaf5
+change-id: 20261213-kbug-l2405-f85e08c6cbbc
 
 Best regards,
--- 
-Atish Patra <atishp@meta.com>
+--  
+Weidong Wang <weidongw@illinois.edu>
+
 
