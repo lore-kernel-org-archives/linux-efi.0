@@ -1,58 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236553;
-	b=o+v98RD1J8l472aErzNiR12xy1aJuSvT3gVa49lx6LlI8RdHT3YnWyNQdklphBe7enCI
-	 DR8r3M+BHjOqwwfyiDZ0obKizGXysJkAQKKSWjzLb1WYxbQZ3l0RqTy0/8fb61D+h+Kvv
-	 DSvl3yhJAhe9P/ZcUyngCxRgKlQgz1iLI3zfV8fLSWVCF01KXf9f1LJf0EEZb1ytvAKD4
-	 4uzC3bYSa88heyOXTFnVRa9IuEiRYdImmRyS9t79Gzb5YCiNeMTk8ov/22XhQf1mXzMH9
-	 hX/k2pc2OKW8+fKoIu1aY8AE+IePKiFjsYPn/55/lGmaLX7zbJderObCPqsfKK5HJhA==
+	t=1797236555;
+	b=USf2cODCLDmZlyVP53fKQcHcVpAISOthqTOSWjtxhOnPIBOJKqHlx2qiXfaMg2I3Yp9p
+	 uoxpzInsR9P0P4SYhzctssWayZZWkjLNjqnK5TopB5PrMn3BAP1Rz2lSzSgzClqaP3zqd
+	 DsdRg8F4GMLiVUx/aXbwNehgr8vEsBu2Vbv9RV1mqX8AYWxlAy8GjKQdDdUGt6BPqtUNo
+	 BFMAo8sBDsGrJpqtJga+KTbfQAefHHpJJeOTLzcj6tEkONY+/9qdq5uifaT1kBhpN85o5
+	 Ccz+e8KFVZJFjAvjK5t1535clIkQTYEKIgCSNjH4G9qQOISP06J6pLTyXR/I02S5+ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236553;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236555;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=w1gzuvYCDtyl4KeXQvoy2bPRt8qVtvm7SCezJZ6Tw4g=;
-	b=KHgVqtOfRAWrt2M0nQUF6krubGM6kVVW8FjklskhEZb3ZVsfe4NeSLFDUQsQ3ICG4uC/
-	 VaAa+52mchFzeAbSGP+RgNuORfNwGk/QR5PNNf5IAPrK+sS905c2IrZKnT4YE82cdUSZI
-	 cJ22HpfzpFuId1nOTaGKG+QLIayjAuDp6wTGoxbMwRyiix4wFrg+DTn8MozhE1nSmYSOp
-	 n6dQN/oriwrrMxKhJ9g1fEnsxiWDOIL3cv+znAaZbdRO4ZNxLhIMCju7H+g0L7PZE/JGc
-	 C8dL786NsrakYBpVxs5TzGhSq9hYhMqY/C36X/B5iU3PqNypapiJ5mL/fOcfu8ClWaw==
+	bh=0he0gxLaZEa/1rkULOWNY1L8F+08kUIhZYt841BzRQ4=;
+	b=f8lmggZTagyxhst47BXPQGW/oLY7LlioQ+Q52H7N2C8ArTfDZdIzGQKpLkfsXfbc48dN
+	 TwD3+4lyLPJAwdKFu8dagbWVbLDA6u4MNQh8L0cKvm2Wo9Yp+We520jH8cBonyhHTdXG3
+	 pM9AIVAqMstM5svYH78aRt0PhyK3BjYViQu9fSJEFwSHNmWkbyno0dlIZy/sks6TJpMqK
+	 iYPm4ZRh+umUQpRCdUeEQZQ95NnmQ/R7LKSntCEYgDzcTMvXjw1KaKD3DQ+l4BL6MnXxX
+	 JebEPJuIAD00/taEEqaD13bhzG1HXJ2DOS7U/8viBpAvZnUiIW34nze7OVA1HqC2fhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=xiaopeng.com;
 	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=auLDT8Y1;
-	arc=none smtp.remote-ip=115.124.28.49
-Received: from out28-49.mail.aliyun.com (out28-49.mail.aliyun.com [115.124.28.49])
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=uHt7E11v;
+	arc=none smtp.remote-ip=115.124.28.125
+Received: from out28-125.mail.aliyun.com (out28-125.mail.aliyun.com [115.124.28.125])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B62E606A327;
-	Mon, 14 Dec 2026 08:22:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B62E606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B1A606A329;
+	Mon, 14 Dec 2026 08:22:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87B1A606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=auLDT8Y1
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=uHt7E11v
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xiaopeng.com; s=default;
-	t=1797236547; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=w1gzuvYCDtyl4KeXQvoy2bPRt8qVtvm7SCezJZ6Tw4g=;
-	b=auLDT8Y1dRctGliBP2utoJAXYruFYP6pLgLnj9PT8twkMu1TwCCJvORa+CjuiVEjhTzT0/O0yk9/pDmMRrem2p9+7hfdds2AkJ5szKVhWU6Whu/ZxQRiVdf9hdwWUKSj0aLkZoN1/m+iVZUTVA0cKZ4N4ZZONGkHzacj++FrQls=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2038448|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0815775-0.00822095-0.910202;FP=13474546309068543323|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045005058;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kNPZAm-_1797236545;
-Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNPZAm-_1797236545 cluster:ay29)
+	t=1797236546; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=0he0gxLaZEa/1rkULOWNY1L8F+08kUIhZYt841BzRQ4=;
+	b=uHt7E11vtVtpjtG7gKskOgmHAHNg3Nqs24xUqg7M6VQQzCFsAFNsS1OGsk5hX2eigYvTbeVvl6lkhg6uhW6HbX3W2KrFOBsfjgwQFAwXaqPTFzKPVTsivwMOmJ/L2IL+ER4t3C1Wa1Lz9jTFSs9NKGQfHQk8iN3IzfBdzU3PF+0=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.2098209|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.0493162-0.000225712-0.950458;FP=16640550086899997935|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033068002237;MF=zhugl3@xiaopeng.com;NM=1;PH=DS;RN=4;RT=4;SR=0;TI=SMTPD_---.kNOAFal_1797236545;
+Received: from DESKTOP-UL5U09E.xiaopeng.local(mailfrom:zhugl3@xiaopeng.com fp:SMTPD_---.kNOAFal_1797236545 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Mon, 14 Dec 2026 16:22:26 +0800
+          Mon, 14 Dec 2026 16:22:25 +0800
 From: Guanglei Zhu <zhugl3@xiaopeng.com>
 To: Ard Biesheuvel <ardb@kernel.org>
 Cc: linux-efi@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Liu Chao <liuc63@xiaopeng.com>
-Subject: Re: [PATCH] efi: memattr: compare the region sizes without adding the addresses
-Date: Mon, 14 Dec 2026 16:22:25 +0800
-Message-ID: <20261214082225.52499-1-zhugl3@xiaopeng.com>
+Subject: Re: [PATCH] efi: memmap: refuse a memory map without a descriptor size
+Date: Mon, 14 Dec 2026 16:22:24 +0800
+Message-ID: <20261214082224.52484-1-zhugl3@xiaopeng.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211090610.1807210-1-zhugl3@xiaopeng.com>
-References: <20261211090610.1807210-1-zhugl3@xiaopeng.com>
+In-Reply-To: <20261211090611.1807226-1-zhugl3@xiaopeng.com>
+References: <20261211090611.1807226-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -65,37 +65,37 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 On Fri, 11 Dec 2026, at 10:06, Guanglei Zhu wrote:
-> Can you give a concrete example of how this wraparound might occur?
+> You forgot to explain why this is needed. Surely, if the memory map
+> is corrupted, EFI boot is going to be broken anyway?
 
-Two examples, both with a region or an entry that ends at the top of the
-64 bit physical address space.  I ran them through the old and the new
-comparison in a userspace program.
+You are right that the commit message does not say what goes wrong, and
+the answer is not a crash.  It is what happens on an architecture that
+does not trap on a division by zero.
 
-1. A region ends at 2^64 and the entry lies inside it:
+  - On x86 the division raises #DE and the kernel dies inside
+    __efi_memmap_init(), before anything can be printed.
 
-       region: start 0xffffffff00000000, size 0x100000000
-       entry:  start 0xfffffffe00000000, size 0x100000000
+  - On arm64, UDIV by zero yields 0.  This is an architecture rule; I did
+    not measure it on hardware.  nr_map becomes 0 and desc_size stays 0,
+    but the map is accepted and efi_memmap_init_early() returns success,
+    so the existing panic("Unable to map EFI memory map") in efi_init()
+    is never reached.  The first walk over the map, which is
+    for_each_efi_memory_desc() in reserve_regions(), steps its cursor by
+    efi.memmap.desc_size, and with a step of 0 it never leaves the first
+    descriptor.
 
-   The end of the region, 0xffffffff00000000 + 0x100000000, wraps to 0.
-   The old comparison asks whether 0 is below the end of the entry,
-   0xffffffff00000000, which it is, so the entry is rejected with
-   "Entry covers multiple EFI memory map regions" although it is entirely
-   inside the region.  The permissions of the Memory Attributes Table are
-   then not applied to it.
+I replayed the two statements and the loop of
+for_each_efi_memory_desc_in_map() in a userspace program: on this x86-64
+host the division kills the process with SIGFPE, and with the result of
+0 for the division the loop made a million iterations without moving.
 
-2. An entry ends at 2^64 and extends past its region:
+With the check both cases take the path that already exists: the arm64
+kernel panics with "Unable to map EFI memory map", and on x86
+efi_memmap_init() returns an error and efi_init() returns early, so the
+kernel boots with EFI disabled.
 
-       region: start 0xffffffff00000000, size 0x40000000
-       entry:  start 0xffffffff00000000, size 0x100000000
-
-   The end of the entry wraps to 0.  The old comparison asks whether
-   0xffffffff40000000 is below 0, which it is not, so the entry is
-   accepted although it reaches 3 GiB past the end of its region.
-
-The patched comparison gives the opposite answer in both cases and the
-same answer as before for addresses that do not wrap.
-
-I have not seen firmware that produces either layout: both need a
-runtime services region at the top of the physical address space.  The
-patch is a robustness fix, and I am fine with dropping it if you think
-it is not worth the change.
+I have no firmware that writes a zero descriptor size.  On x86 the value
+comes from the setup data of the boot loader and on arm64 from a DT
+property written by the stub, so this is a hardening of an early boot
+path and not a fix for a reported failure.  If you think it is not worth
+carrying, I will drop the patch.
