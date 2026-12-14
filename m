@@ -1,73 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.5
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797271832;
-	b=Q8fwu+6DplgAslWVdNrhhbO4h9mMmwsGgUgpbPRvPuMQov8DDFkRCPXKQCz9XgdVsczz
-	 FdG5nblFvneDTWiWScVMjQ3k72JVbgcHCksyXphtEb5fFOAejxzriOscc5jJc9f9xDdGB
-	 5jo9u75/if8YOX6ZFUHbcWtO+Q9HlEQSvjkQ29j1OHvIb3xygQuGjzvLQgmbV5DiKnVi1
-	 jx0JGnJKEksIVi8g1WwqBjGtuH0vfLmOKsTCBJ3whzQnFYjTuYJzgGANJsu+P5gMHdvnE
-	 EMNOiolIG0ckVRI9x2OlWaQO/K0lbl4d8CNhkKbVCRdFjYj1x2aHRtPcVnpq74//H/Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797271832;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
-	 References:User-agent:From:To:Cc:Subject:Date:In-reply-to:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=FO3MVIyg+QMiE0rkaG/CaA9wIbUQG5Na41SiP1Z8UEY=;
-	b=wJUCjMfLL0FqCdwlzZKsrFtc8e4MgmVxot0b3ZzR83vSrpOaS7kmyXkBNg3k8lIx6Z9e
-	 dNwJ4jYkcwhSKkLlcJ7fJdJ6Zk5P7Z54exVdAhAowStvoF0RZ2Kpdg8lkXKzjqmc6DyjS
-	 dLn5QvaKAoIzIN64mqTfEXLE/c9pCW325+39ROLrEpj/arpPmaZr0dBVjqkbOTVhKlGVJ
-	 NhxLTGlPNHnqL2FT/YhTanLBss63nW8kQACRK3JQjJfMbgp9j2AJieMelvLPXuXvULJYV
-	 yyfDpXdhnR+9Kwtb1sH7e7j1LMeqUgQT6batSlZa9lCapk7HIhCZkCtK4TVIZT5V88g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex-team.ru;
-	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=Hk6xxddh;
-	arc=none smtp.remote-ip=93.77.172.5
-Received: from forwardcorp2e.mail.yandex.net (forwardcorp2e.mail.yandex.net [93.77.172.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797274597;
+	b=As7txbdmoKTCLfUM9A4a0n+ds7GKvcBm8RO+elQUo1WcxhKvZNbz1biFY3Um74RokDCT
+	 49YAUsrqJGCFOTNqquK8xZDy/hDkJ3LCMPSCmQXZJcB9Bhb9it1gw/K6zIsP8movjnjSF
+	 JOsMCBr0dVnB2hlroCYk4WL7C0Cg3vPsuQsZRufVRKrhgV+1oO9nqlUfRTspiSluc/858
+	 qt4NvpddWH0oM5+lZto7pc18R90+kI+cBYewEnFluAOhqIi+BIENQryAUoQBY7DPdonPJ
+	 +cD56+z1c2tjgaUw2Ao50hx5qF9eUIYa5pEVyIQHF0Xp02d8RtU+K8vNAwWyYqG/0UA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797274597;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ZzZuAR2lfJL+B6v9EC4oZtbxMIe8MW+Jg6kT5Nw/waw=;
+	b=f+RZ/PBldQ1Umob3oBjCfDs6BjoEmQSP6K3QS8Uh3tuxlk0P7llpaVRlErP/IVZm84fD
+	 kxyG6J0sX2n0bPovigEVBg6iftgVKRWfIudqLOnv+i071soPBjBS0h7vRGTwUULfnnJ3z
+	 QZ1HgE0A3ZvbguYCYx0mhvzAlQe1n5b2En9t50AIgqr7YlQ7VnHJMOPZOMwW4MClL/x4c
+	 s/7liv8NH2XtlwIo2OYEH3lWvTpChH5vCDax/JGHPD5P4yOA4eRv8/d2uXz4WJ2NolphY
+	 JqhqRRDRoWFMMlG0TgThyaQW07rLp940Q6mVmjavAnutXounzv83QKRwKPWesHed9jQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDJT2iEB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.45
+Received: from mail-lf1-f45.google.com (mail-lf1-f45.google.com [209.85.167.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0AED606A31D
-	for <linux-efi@vger.kernel.org>; Mon, 14 Dec 2026 18:10:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0AED606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4217606A31D
+	for <linux-efi@vger.kernel.org>; Mon, 14 Dec 2026 18:56:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4217606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=Hk6xxddh
-Received: from mail-nwsmtp-smtp-corp-main-37 (mail-nwsmtp-smtp-corp-main-37.yp-c.yandex.net)
-	by forwardcorp2e.mail.yandex.net (postfix) with ESMTPS id B6A90C022A;
-	Mon, 14 Dec 2026 21:10:18 +0300 (MSK)
-Received: from i115078296
-	by mail-nwsmtp-smtp-corp-main-37 with ESMTPSA id FAcHSV0VTGk0-UOTQDYgW;
-	Mon, 14 Dec 2026 21:10:18 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1797271818;
-	bh=FO3MVIyg+QMiE0rkaG/CaA9wIbUQG5Na41SiP1Z8UEY=;
-	h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
-	b=Hk6xxddhndkmnodCNF3puCWFQQFIjKz72ExduU7TtWq7T5bvMPXjG4wyBNgn5T9WQ
-	 vR24SmRNT5fDe79j+WzZRmFlXODaBU7PCg/7PbgiLCMm1DoM+p9D+jDWQAiuGZQD44
-	 Qc986HQ10cfFbzo/mrv4NuHWYHfXJhXsK+HtSS4w=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-37; dkim=pass header.i=@yandex-team.ru
-References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
- <20261214-efi-earlycon-v4-2-b4b2bb62a6e4@yandex-team.ru>
- <sashiko-outbox-268767@kernel.org>
-User-agent: mu4e 1.10.9; emacs 31.1
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-To: sashiko-reviews@lists.linux.dev
-Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias  Apalodimas
- <ilias.apalodimas@linaro.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Javier  Martinez Canillas <javierm@redhat.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime  Ripard <mripard@kernel.org>,
- David Airlie <airlied@gmail.com>, Simona  Vetter <simona@ffwll.ch>, Peter
- Jones <pjones@redhat.com>, Helge Deller <deller@gmx.de>, Hans  de Goede
- <hansg@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah  Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-efi@vger.kernel.org, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH v4 2/4] fbdev: acquire firmware framebuffer apertures
- before mapping
-Date: Mon, 14 Dec 2026 21:06:37 +0300
-In-reply-to: <sashiko-outbox-268767@kernel.org>
-Message-ID: <86h5gf91iw.fsf@yandex-team.ru>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YDJT2iEB
+Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c3a9b26481so320870e87.1
+        for <linux-efi@vger.kernel.org>; Mon, 14 Dec 2026 10:56:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797274595; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hU+emh0UpE2xYEvX2TKh/RADz+ON7Y6m79HT0yJ8908E1cdPlTf0JA2YREC1c9gOLy
+         19ps3luTFTSO9gFBGM17UjuPzWsoOj/CXgqDyWG7GgE08FBYT6YDO1mv3FosuCvTQlSZ
+         aAA5NTcViODuoJdQLY2lcWHyNVq2/JXLRN9g8ut7ZqqZbKpWPg85qq+G0YvRCepM+5cf
+         9gv/mFAH1Heu45ovFggt+vpkQCNEX5kg7hlPWbIas6VZDjDqjy/diqVxQvzG7D24FTQU
+         0xd+38KmWbHsW3VHV6NlNDG7vcIHkNIR9c80tfwpH2E36KbWLZ/DAvLsepG+CAOdnn7V
+         BfpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ZzZuAR2lfJL+B6v9EC4oZtbxMIe8MW+Jg6kT5Nw/waw=;
+        fh=xPSH4KK6tSdxrVKa51h2c6deknhoMBxNbHij9tg5xR8=;
+        b=ADeofYlpmC9nPJj3AC59MM9a/kacUZeCR18t0374rUsFDHNejjtxNbUtk9ixedQ9zt
+         /NXyDET6ELVsQxvePp/RxSrgnay36lwhbMo3aAoKAuyDS/d5nsojWZcjJ4vwonkmnN9K
+         f7yV3xs1hKWMl4+PZ9c1Wta6cugSPVQCMNNLUiYCNVumh8dflII7VQ9niU5PcvCJpWDa
+         XWkV5rwtS7S7bKkdbMITOJJm5IQRwgFqgqJVh41XrgG/Cvq/1huZv4iUoBP2xIispGxW
+         16+ooi7RAxPlVLvUSlNn+2tizTe8rPSBbeCQvTiy96RhBpd9Ehyv9mkkg5S3O1F8UgZf
+         wfAg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797274595; x=1797879395; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZzZuAR2lfJL+B6v9EC4oZtbxMIe8MW+Jg6kT5Nw/waw=;
+        b=YDJT2iEBXoQuH/PXyRnV5lUCGQ/lK/xSo7lUSCE2Rww0ghdXbk4yBarzBKNgIM2vFD
+         n/ansy4+n881axCIgIE+wcbH2BFb9VlyPlnv1UfTOx9HhtXrhWhhgGC9BDL0WIb3KtN8
+         nxFAVW8Ax9CFfwAG9eyLcisBSwGtnVUhoK9LhDY2O/6nigUiRCskz+INQ4RiY4aPThPK
+         1whXIiqcYTiWDvBXWcrtmAs1TJfm6EPS7E7/LRJnUmaSRnMby/EW/BN9M/W01l4LCZ4e
+         rAw+pm3jDroo/s5SzFmCr5RoxwQeoQSza5NHUpTMcwE+Q/DH5voMt9Bh1XJu6bCYoxYb
+         FLcQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797274595; x=1797879395;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZzZuAR2lfJL+B6v9EC4oZtbxMIe8MW+Jg6kT5Nw/waw=;
+        b=oSG02v5giITsrMre6P/XOfeUCxg9z7RD8Esg48kFb8cX3WhAYCQiXgp8HnXP71p0jg
+         DnLCCrpU9NSyJHHPMw4guIZrU8VUX/Q9ZR/tUNPuMS2hv4kn7clQ8oEfXWMNulduFtYz
+         7hQb527QvLCoLpEVXtah66jKY6bhuqco0LxolgtC+h6BcDP1AHpmu+QMu+TW6Nh4KtY6
+         sMJyXgHBNKCbDXFqVeQ9GWK5sTIVwYiNzwo2saccBpfR6xC1RylJdiu79g24QFbTEkG4
+         f4iUidCGPLR3jLWdHVVdHQY2Qiyy6akZWeu2UABF3p7iuCx3i32Kt3efQ0kP+VRx1SPM
+         gAMw==
+X-Forwarded-Encrypted: i=1; AL+hErEDffGJF1zHp2Y/jYXNJ/0A84GzY99RFgjDQfM6FVuWISaDdg/GXxi/ZjWNNQBolNvixe6OiBa77BY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGs3gu3i6O7I72nJaneDLnituOpJzrUWjH0ZtKyPABv0k58/Iw4
+	0ET9i2jaMealkCikU7/gC08pwb1K78BKdGvpyq8wGmY1jZB8sjMABehajodD5owbi2Dfzx/mGy/
+	xGDOxYBs/dgmgjd6tjXvv1ombkIQ39uU=
+X-Gm-Gg: AZFdTZfA1JQa/CXU6plrtYPPjFjZ6K+MREvdTrDi6dVsK9iyPclUamb0p7Dton/60yP
+	pEYNHHjRZoJJxASlRp0r+LBv0SYDN/lmbeZbAZT3IaonAfdCzoRUrW90NrKHX8blf2yfbfdv4lB
+	xCYfPo0HW+iUKJcNmEKQ1CSrkbBYvWyXiMAEOCGKotsprgkVQm1bgcHgzBEnsCDhM01OWu1OEZl
+	Q/KmP8scITEsjHahwVsup98awpiSEXNsNz/RzFS9EZTve+/K97WjoHCnjJ1GJlGwYNDIt+PrUMG
+	9EaFyzwmK0+UnIVepFY6fYUXOV+Yq2+2lffRbBvfEXplndz1YBBrraIosHb4gSHvep+VEZKIFN9
+	Tbklbr/ytr0vKLx4hFL1leThjAP3Q6HZat5yicfw729v5PwPcWieGl6hSBFwQZkXAdUl4gVrZBZ
+	eN3eX3bB77v5ZPAoIBWIMSFtuXWf6bcOiMggUe23FIIMzvoxgKq98ZmzgSGjmWAzT+xxZy4/FMz
+	GhzxzGU51XfEhhFPTTB7daC0vjyTv5WcIWfC9SeIZk6cVPxRKFn/ZRcQ4vVGvGUx208Cnc=
+X-Received: by 2002:a05:6512:3e14:b0:5c1:7a17:6f69 with SMTP id
+ 2adb3069b0e04-5c512836a2fmr2809024e87.6.1797274594709; Mon, 14 Dec 2026
+ 10:56:34 -0800 (PST)
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -77,82 +106,32 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261123171042.62348-2-ardb@kernel.org> <CANiq72mwRwpeDMNjC4z+n9sUvEznJ15U0-cauTyUm_exjDVeXQ@mail.gmail.com>
+In-Reply-To: <CANiq72mwRwpeDMNjC4z+n9sUvEznJ15U0-cauTyUm_exjDVeXQ@mail.gmail.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Mon, 14 Dec 2026 19:56:22 +0100
+X-Gm-Features: Aa3M54qatWiCVwu-U_yXnVZ1CQqjbomB1lkOtsQO-NjEPy9LJX3V04jTHz8HpsE
+Message-ID: <CANiq72nrEy29arR_Nkwccv+ekkrH9kvrqUmY5rJSWV5g9XM3rg@mail.gmail.com>
+Subject: Re: [PATCH] rust: Omit visibility pragma when calling bindgen
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: rust-for-linux@vger.kernel.org, linux-efi@vger.kernel.org, 
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Mon, Dec 14, 2026 at 2:26=E2=80=AFPM Miguel Ojeda
+<miguel.ojeda.sandonis@gmail.com> wrote:
+>
+> I added both as `Link:`s.
 
-On 2026-12-14 at 14:48 GMT, sashiko-bot@kernel.org wrote:
+This last bit didn't happen, but it doesn't matter, the links are here
+which is linked too from the commit.
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] fbdev: simplefb: AB-BA deadlock on -EPROBE_DEFER after early
->   aperture acquire
-> --
->
-> commit ff5bac122dfe845475322e1f30a173cf4e789057
-> Author: Mikhail Rudenko <xyzzy@yandex-team.ru>
->
-> fbdev: acquire firmware framebuffer apertures before mapping
->
-> This commit moves devm_aperture_acquire_for_platform_device() ahead of
-> framebuffer mapping in efifb_probe() and simplefb_probe() so each driver
-> claims its aperture before mapping the range.
->
->> diff --git a/drivers/video/fbdev/simplefb.c b/drivers/video/fbdev/simplefb.c
->> index 60e5dcec201ff..f682ead384bf6 100644
->> --- a/drivers/video/fbdev/simplefb.c
->> +++ b/drivers/video/fbdev/simplefb.c
->> @@ -599,6 +599,12 @@ static int simplefb_probe(struct platform_device *pdev)
->>  	par->size = info->fix.smem_len;
->>
->>  	info->fbops = &simplefb_ops;
->> +	ret = devm_aperture_acquire_for_platform_device(pdev, par->base, par->size);
->> +	if (ret) {
->> +		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
->> +		goto error_fb_release;
->> +	}
->> +
->>  	info->screen_base = ioremap_wc(info->fix.smem_start,
->>  				       info->fix.smem_len);
->>  	if (!info->screen_base) {
->
-> [Severity: High]
-> Can acquiring the aperture here introduce an ABBA deadlock between
-> device_lock(&pdev->dev) and apertures_lock when probe defers?
->
-> simplefb_clocks_get(), simplefb_regulators_get(), and
-> simplefb_attach_genpds() run after this point and can return -EPROBE_DEFER
-> on Device Tree systems.  When probe defers, really_probe() runs
-> devm_aperture_acquire_release() while still holding device_lock(&pdev->dev).
->
-> If devm_aperture_acquire_release() reads ap->dev before a concurrent native
-> GPU driver enters aperture_detach_devices() and clears ap->dev, the two
-> paths lock in opposite orders:
->
-> CPU0                              CPU1
-> ----                              ----
-> lock(&pdev->dev.mutex)
->                                   lock(&apertures_lock)
-> lock(&apertures_lock)
->                                   lock(&pdev->dev.mutex)
->
->  *** DEADLOCK ***
->
-> CPU0: __device_attach() -> really_probe() -> device_unbind_cleanup()
->       -> devm_aperture_acquire_release()
-> CPU1: aperture_detach_devices() -> aperture_detach_platform_device()
->       -> platform_device_unregister() -> device_del()
-
-This is quite non-obvious, but looks real at the first sight. I'll think
-a little more about it and probably will do as Sashiko advices below..
-
-> Both simplefb and the native GPU driver hang during boot, and any later
-> driver acquiring apertures_lock blocks as well.
-> Moving clock, regulator, and genpd acquisition ahead of
-> devm_aperture_acquire_for_platform_device(), as simpledrm_device_create()
-> does, avoids publishing the aperture across -EPROBE_DEFER since none of
-> them use info->screen_base.
-
-
---
-Best regards,
-Mikhail Rudenko
+Cheers,
+Miguel
