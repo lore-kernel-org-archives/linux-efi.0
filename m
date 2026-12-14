@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797259649;
-	b=jtMpk+mar6NsYN+lKQVHygpJJjAtScygoIYeElk/PTqb+jsPo3hwM8s5/czWyES1z9cf
-	 bg1LbZ+2BAwtoCJ0GjU7WV/r0wiy4XQu/M85qdHg+F2Kd2Rk+bR9dmxmedw4RC9G7fMZD
-	 Xf2OrfDjYZS+hbulf8IuERWOh37LhMHZ1MpErFLSbQZltlK7eEdvCCFug04K871nj4s0O
-	 jz7aXeF/dkrmgYaNMniknoizqaGrqL30saHQTL6hMkbtks/xYif0lwOw+loEy5G3iSMbf
-	 M8ugpdZw1btQZpTnbtSO+cMA9Z4ReWvnq33WN4x7hvIMBOwFkqk4xIMS+2lCpiQXTnA==
+	t=1797259738;
+	b=QmD81SU9Xg1MVHypQoEY4poVKincSl88+mh+RFJH5o0m/EBycFWiBxkvkfcqOH4z3zK8
+	 xI7HAbf/UH/2uQiJFfNfKpzMvAC7iyvOtKIFGIf40OAqrIXMGbPKIjCPblYohfEegzhyp
+	 IMC6eW7oDigvdVRbk38ZToxnA0QZ9kEEXdj53aI8POdRhVCPPNVk9cjAzkSSwD//9kGVT
+	 y43jt/gNRephzYGyrJZEJDoHiM9KfySMazWNlPdx5g/WVfgpJzYQyYRoezruLpM4YDgNz
+	 QrY2AQcRbZ037/nHYyShmXktHT1pWalQXMJvhVxmbssoIpe9G2YPMasoBL+nh1AsSVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797259649;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797259738;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=mHG1DBeQmSsIpucToIAbjCUGQlA6JCzkCyiHOq2YQm8=;
-	b=eIbfPA9TOL7VLWOCwOwKRSRrYLCASd9n2y1SnU7TjX1XkdcCikM/Xoz03JVT7eWVzcVp
-	 K2FOyAsT1Uj01eE7NcJ8/jCNZ+R5N/G/lAwZ4AEpzRW/mRmvDU5Iylg4ru+r2rCFhkm/d
-	 l9CvXIRqwD5VteC8AKdJNscl2Bf2/zhBazYcAv0vvW7Pr2cAtpo+8U4kvoFumPUH2sBjv
-	 Rj90T8y+eohcgYCLe/DRhvCfprRpf23arEsJkp+AUs+c+bk9x+fnqiVNSLB0do3iW3bHl
-	 DrAY5Pj8iBWr/v2kHnqXbjwzqFY/6eS3K51qLekEcH0oS1DVQ32LafTFqYMU1MsXEEA==
+	bh=vVLsx9r4/UFqHsgwehPTYLiI4yywllg+fSjsK+FkxDI=;
+	b=iPpNKZsso/wVpNWgSW22uiCo8fmSbwEaSK28S+brnOyi7tUjyVrqqI4CLqiMpOnOM6Gv
+	 ctkd7OTmSijp7mJyM/rGG0z8nzNTGLUxgKZkLdGvweYj2szPiQrUp+jQKCi/QAzTMZcPF
+	 uYKqvyBfeiE4xKqIhgtKT0WV6jrfENuLbthrzzd9PogvFWCXBHIEqFd3ikk6/KLJCm2tb
+	 E3A1bBkKZGJW+Lr/nS6Uef5HW/KyblUwZGXmjYVUaey1bxfPEUX8ApfELvE8gBZbkPW0w
+	 raXryVTnTqFIzrnYKvCzW1i6rCypUyqcBsduiVK/HBg7vU/pjdcNsE5xFEV86xqDTYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=duKIeGYA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mevu8muU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E47606A31D
-	for <linux-efi@vger.kernel.org>; Mon, 14 Dec 2026 14:47:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E613606A33B
+	for <linux-efi@vger.kernel.org>; Mon, 14 Dec 2026 14:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=duKIeGYA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 001EA1F01565;
-	Mon, 14 Dec 2026 14:47:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mevu8muU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38AE81F00936;
+	Mon, 14 Dec 2026 14:48:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797259648;
-	bh=mHG1DBeQmSsIpucToIAbjCUGQlA6JCzkCyiHOq2YQm8=;
+	s=k20260515; t=1797259737;
+	bh=vVLsx9r4/UFqHsgwehPTYLiI4yywllg+fSjsK+FkxDI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=duKIeGYA0DdbZKdFbdXwZ7BbGXpeuW3s5OCPFXVcvC//aCjibECpeWE+Aso5KPafp
-	 aAYxC1P94sMDHEdLlbbLgXSIg3fFVQSgz5OuEdgt3jubxib/ukhn+RWKhmMEzgnsd/
-	 /pwWZ7ePeO+Ve248wz876SbCc6kY6O1oTBb/1mpLXhIUoJNV8og9ns+32q+w7usPDx
-	 U47YUYpC+539kBn6EBeDByavKkd1TXg8kQxXGtlkfohQD+7q22UfEuTYZgGHlUOM/M
-	 k7SEOnhuSkMFs5yTkczW0G79qZCV3K44W2Sny7BGAmgpDXgVNNQgB3RIUbeBpkJj8F
-	 ZDdkrVNy5SRlg==
-Message-ID: <sashiko-outbox-268760@kernel.org>
+	b=mevu8muUy0VEuEjDkjwXz3u5t+ywGz8GtChocouJ64bz5erqAb5Saxx2Xa0ftMjTL
+	 lJM773PfcrBXWcrZRSBDoZ+J+iTdQpjEdRhFExJHi8Drf6Hnuc1kTYRqdzkPyTZN5H
+	 qgFPG2erFm48nZLhHkiS9LizrmoHJcjZj/ojzcWMiT0OL1JGT+Zr34a7YcX9HIAviR
+	 3InEQsAv5mXUTHkNznAeXKzzv90ANW+f6WZ8fJSEZD4dXGZHQzAk39Ibyjr+4Qovdi
+	 ODwTl7Vfn+fi5YBE/7uKZJX+gT7Vt3gp0j5wCELnm+bPOi21yIY2SNLyEmVvsEouYS
+	 rPOoExlWbRkeA==
+Message-ID: <sashiko-outbox-268767@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/4] video: aperture: hand off EFI earlycon on
- aperture acquisition
+Subject: Re: [PATCH v4 2/4] fbdev: acquire firmware framebuffer apertures
+ before mapping
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Mikhail Rudenko" <xyzzy@yandex-team.ru>, "Ard Biesheuvel" <ardb@kernel.org>, "Ilias
  Apalodimas" <ilias.apalodimas@linaro.org>, "Thomas Zimmermann" <tzimmermann@suse.de>, "Javier
@@ -53,9 +53,9 @@ To: "Mikhail Rudenko" <xyzzy@yandex-team.ru>, "Ard Biesheuvel" <ardb@kernel.org>
  de Goede" <hansg@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
  Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>
 Cc: linux-efi@vger.kernel.org, dri-devel@lists.freedesktop.org
-In-Reply-To: <20261214-efi-earlycon-v4-4-b4b2bb62a6e4@yandex-team.ru>
+In-Reply-To: <20261214-efi-earlycon-v4-2-b4b2bb62a6e4@yandex-team.ru>
 References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
- <20261214-efi-earlycon-v4-4-b4b2bb62a6e4@yandex-team.ru>
+ <20261214-efi-earlycon-v4-2-b4b2bb62a6e4@yandex-team.ru>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-efi@vger.kernel.org
@@ -67,183 +67,79 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 14:47:27 +0000
+Date: Mon, 14 Dec 2026 14:48:56 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] video: aperture: unconditional efi_earlycon_unregister()
-  drops primary earlycon
-- [Medium] video: devm_aperture_acquire_for_platform_device() drops
-  earlycon on defer
-- [Low] efi: earlycon: APERTURE_HELPERS select omits PCI resize and MFD
-  callers
-- [Low] efi: earlycon: TOCTOU race and repeated lock in
-  efi_earlycon_unregister()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] fbdev: simplefb: AB-BA deadlock on -EPROBE_DEFER after early
+  aperture acquire
 --
 
-commit 52a01639d0eaaab59f5948c31c4728591d7e32de
+commit ff5bac122dfe845475322e1f30a173cf4e789057
 Author: Mikhail Rudenko <xyzzy@yandex-team.ru>
 
-video: aperture: hand off EFI earlycon on aperture acquisition
+fbdev: acquire firmware framebuffer apertures before mapping
 
-This commit adds an opt-in "handoff" option to earlycon=3Defifb and
-unregisters the EFI earlycon when a graphics driver acquires a firmware
-framebuffer aperture or removes conflicting devices.
+This commit moves devm_aperture_acquire_for_platform_device() ahead of
+framebuffer mapping in efifb_probe() and simplefb_probe() so each driver
+claims its aperture before mapping the range.
 
-> diff --git a/drivers/firmware/efi/Kconfig b/drivers/firmware/efi/Kconfig
-> index 29e0729299f5b..3dcfcd64b1f32 100644
-> --- a/drivers/firmware/efi/Kconfig
-> +++ b/drivers/firmware/efi/Kconfig
-> @@ -219,6 +219,7 @@ config EFI_DISABLE_PCI_DMA
->  config EFI_EARLYCON
->  	def_bool y
->  	depends on SERIAL_EARLYCON && !ARM
-> +	select APERTURE_HELPERS if (DRM || FB || VFIO_PCI_CORE)
->  	select FONT_SUPPORT
->  	select ARCH_USE_MEMREMAP_PROT
+> diff --git a/drivers/video/fbdev/simplefb.c b/drivers/video/fbdev/simplef=
+b.c
+> index 60e5dcec201ff..f682ead384bf6 100644
+> --- a/drivers/video/fbdev/simplefb.c
+> +++ b/drivers/video/fbdev/simplefb.c
+> @@ -599,6 +599,12 @@ static int simplefb_probe(struct platform_device *pd=
+ev)
+>  	par->size =3D info->fix.smem_len;
 > =20
-
-[Severity: Low]
-Does gating APERTURE_HELPERS on (DRM || FB || VFIO_PCI_CORE) miss other
-callers of the aperture removal helpers?
-
-When those options are disabled, CONFIG_APERTURE_HELPERS stays unset and
-the aperture removal helpers compile to no-op stubs.  Resizing a VGA BAR
-in __resource_resize_store() then skips efi_earlycon_unregister() before
-clearing PCI_COMMAND_MEMORY, leaving earlycon writing to a relocated BAR.
-
-ls2k_bmc_probe() in drivers/mfd/ls2k-bmc-core.c also calls
-aperture_remove_conflicting_devices() without depending on DRM, FB, or
-VFIO_PCI_CORE.
-
-> diff --git a/drivers/firmware/efi/earlycon.c b/drivers/firmware/efi/early=
-con.c
-> index 4ff21ee4a0526..1ec2bfd42bf05 100644
-> --- a/drivers/firmware/efi/earlycon.c
-> +++ b/drivers/firmware/efi/earlycon.c
-> @@ -14,15 +14,25 @@
-> =20
->  #include <asm/early_ioremap.h>
-> =20
-> -static const struct console *earlycon_console __initdata;
-> +static struct console *earlycon_console;
->  static const struct font_desc *font;
->  static u16 cur_line_y, max_line_y;
->  static u32 efi_x_array[1024];
->  static u32 efi_x, efi_y;
->  static u64 fb_base;
->  static bool fb_wb;
-> +static bool fb_handoff;
->  static void *efi_fb;
-> =20
-> +void efi_earlycon_unregister(void)
-> +{
-> +	if (!earlycon_console || !fb_handoff)
-> +		return;
+>  	info->fbops =3D &simplefb_ops;
+> +	ret =3D devm_aperture_acquire_for_platform_device(pdev, par->base, par-=
+>size);
+> +	if (ret) {
+> +		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
+> +		goto error_fb_release;
+> +	}
 > +
-> +	if (console_is_registered(earlycon_console))
-> +		unregister_console(earlycon_console);
-> +}
-> +
+>  	info->screen_base =3D ioremap_wc(info->fix.smem_start,
+>  				       info->fix.smem_len);
+>  	if (!info->screen_base) {
 
-[Severity: Low]
-Is there a TOCTOU race between console_is_registered() and
-unregister_console() here?
+[Severity: High]
+Can acquiring the aperture here introduce an ABBA deadlock between
+device_lock(&pdev->dev) and apertures_lock when probe defers?
 
-Both functions acquire console_list_lock() separately, and the aperture
-callers do not serialize efi_earlycon_unregister().  Two concurrent callers
-can both call unregister_console(), causing the loser to log a duplicate
-"disabled" message and clear CON_ENABLED before returning -ENODEV.
-
-Because earlycon_console is never cleared after handoff, every later
-aperture helper call still takes console_list_lock().  Serializing the
-check and unregistration under console_list_lock() (or a local mutex with
-a handoff-done flag) would avoid both issues.
-
-[ ... ]
-
-> diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
-> index 2b5a1e666e9b2..249b037562103 100644
-> --- a/drivers/video/aperture.c
-> +++ b/drivers/video/aperture.c
-
-[ ... ]
-
-> @@ -240,7 +241,13 @@ int devm_aperture_acquire_for_platform_device(struct=
- platform_device *pdev,
->  					      resource_size_t base,
->  					      resource_size_t size)
->  {
-> -	return devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_pl=
-atform_device);
-> +	int ret;
-> +
-> +	ret =3D devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_p=
-latform_device);
-> +	if (!ret)
-> +		efi_earlycon_unregister();
-> +
-> +	return ret;
->  }
->  EXPORT_SYMBOL(devm_aperture_acquire_for_platform_device);
-
-[Severity: Medium]
-Can calling efi_earlycon_unregister() here permanently drop EFI earlycon
-if the platform driver defers or fails probe?
-
-devm_aperture_acquire() registers a devres action so aperture ownership is
-rolled back on failure, whereas unregister_console() runs
-efi_earlycon_exit() and unmaps efi_fb with no way to restore it.
-
-For example, simplefb_probe() calls this helper before
 simplefb_clocks_get(), simplefb_regulators_get(), and
-simplefb_attach_genpds(), which can return -EPROBE_DEFER.  If probe defers
-or fails later, no driver owns the display while earlycon is already gone.
+simplefb_attach_genpds() run after this point and can return -EPROBE_DEFER
+on Device Tree systems.  When probe defers, really_probe() runs
+devm_aperture_acquire_release() while still holding device_lock(&pdev->dev).
 
-> @@ -284,6 +291,8 @@ static void aperture_detach_devices(resource_size_t b=
-ase, resource_size_t size)
->  int aperture_remove_conflicting_devices(resource_size_t base, resource_s=
-ize_t size,
->  					const char *name)
->  {
-> +	efi_earlycon_unregister();
-> +
->  	/*
->  	 * If a driver asked to unregister a platform device registered by
->  	 * sysfb, then can be assumed that this is a driver for a display
-> @@ -349,6 +358,8 @@ int aperture_remove_conflicting_pci_devices(struct pc=
-i_dev *pdev, const char *na
->  	resource_size_t base, size;
->  	int bar, ret =3D 0;
-> =20
-> +	efi_earlycon_unregister();
-> +
->  	sysfb_disable(&pdev->dev);
-> =20
->  	for (bar =3D 0; bar < PCI_STD_NUM_BARS; ++bar) {
+If devm_aperture_acquire_release() reads ap->dev before a concurrent native
+GPU driver enters aperture_detach_devices() and clears ap->dev, the two
+paths lock in opposite orders:
 
-[Severity: Medium]
-Should efi_earlycon_unregister() check whether the device or address range
-actually conflicts with the EFI framebuffer before dropping earlycon?
+CPU0                              CPU1
+----                              ----
+lock(&pdev->dev.mutex)
+                                  lock(&apertures_lock)
+lock(&apertures_lock)
+                                  lock(&pdev->dev.mutex)
 
-In aperture_remove_conflicting_pci_devices(), sysfb_disable(&pdev->dev)
-only disables sysfb for the primary framebuffer parent and
-aperture_detach_devices() checks BAR overlap, yet
-efi_earlycon_unregister() runs unconditionally.
+ *** DEADLOCK ***
 
-On a multi-GPU system, probing a secondary GPU or binding a secondary VGA
-device to vfio-pci in vfio_pci_vga_init() then silently drops the primary
-EFI earlycon with no replacement console.
+CPU0: __device_attach() -> really_probe() -> device_unbind_cleanup()
+      -> devm_aperture_acquire_release()
+CPU1: aperture_detach_devices() -> aperture_detach_platform_device()
+      -> platform_device_unregister() -> device_del()
 
-aperture_remove_conflicting_devices() and
-devm_aperture_acquire_for_platform_device() similarly ignore (base, size),
-so acquiring a non-overlapping range such as VGA_FB_PHYS_BASE in
-vga16fb_probe() also drops earlycon.
+Both simplefb and the native GPU driver hang during boot, and any later
+driver acquiring apertures_lock blocks as well.
 
-Passing the physical range to efi_earlycon_unregister() and checking
-overlap against fb_base (per PCI memory BAR or against sysfb_parent_dev()
-in the PCI path) would restrict handoff to conflicting apertures.
+Moving clock, regulator, and genpd acquisition ahead of
+devm_aperture_acquire_for_platform_device(), as simpledrm_device_create()
+does, avoids publishing the aperture across -EPROBE_DEFER since none of
+them use info->screen_base.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-efi-earlyc=
-on-v4-0-b4b2bb62a6e4@yandex-team.ru?part=3D4
+on-v4-0-b4b2bb62a6e4@yandex-team.ru?part=3D2
