@@ -1,110 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331177;
-	b=dlbc1y/quaXKDA/PSaSxlxez627J0n1hmHEQ3KV4rBRqRiZF9oIQiESKSCkeakp3w4+H
-	 H/L+d80jef/JWE1V5+PgmLjioqOqYEHKaoXI4/2CJn6/g3AwsA/34EIHYU5y04JStnYgU
-	 0znOVjP85kmf330Sa40bor9ahCXFOMqweMFGAlf+s41G4eidg+GM7IEe3tnfY6i6oIETA
-	 jlnXzdhnQ681raL8GgfXMGeGEbO6tEWrERmrxcfMBNc/GYLSYuiwPFMsyAiFHMkdwshJL
-	 f1aPCRpZ2v2l8MJ2b6V1uIauwk4ZszoIO1Q+HusBiOZEX87DUmRjQQf6T5C0t0uN41Q==
+	t=1797332219;
+	b=N0gsIp2T4C7EZso3AQvB9M4Qv9OcP9H7nbIQ9vW4bzwYbJIDxhuyY3ixDEM054EaIU+K
+	 Pwx09Cl+ZdS91hHzlwApuT624hXl3nFNN7E58yZVUOxiwiWyihGPww2QhSOO56vv3+e2f
+	 0VjIFx8OVRgSva8PD63QvwfswZ+LNNOpym23dndWJl75nZ7aM+PKePgO5PYgf4CK8Vzv+
+	 BN84su65namQrl+Ud937c7jzJqcUu8KR6OnlFBCRJnNNUOQmIGpTcAhlTM0zuiHsthumE
+	 YRniP2CHPS5+h/KrjjxZswPG+k35K/sB7XaZc1m0nvEYgSBGtoJmSwWKV2J4F1w8MXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331177;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:
-	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=5myGJPA+jgaEmI0tmmBoskizVKiNR7rXX49DxdXhkTc=;
-	b=nYaWmmX7SihcPle9GCLI1LO2CKLEpUEn4oh4VCS0qmuqg8bsj575ps44YDolfUnLRtyu
-	 zabI3Hh2pHv8TQbdar5/n9O8oh9usdH5+YTN5gm5CNzAFtqoBvCnZTcV8jxR3cDRBfGIC
-	 w3kWSE45pavcNIo1799AbH0EO85GFXJ1qlby4ZTEL5P1boXhwPTj5hkadiMjKddmEOCP+
-	 /KCPNes6NbSXBWpq3XQtFNAfoT1nwCQb5ghWjdltG2FUnJTht5I2LFd2ANcQnUzM2h0YA
-	 KJXpfbbXR8xblbjwY+UPr/sz2zDvnfkGboLZJzk9LGeDditeKh2dUEXRRb7zcYzKJNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332219;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:
+	 References:User-agent:From:To:Cc:Subject:Date:In-reply-to:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=4PJDwTeZeu1UXM0Rn/fiVqQEWxaeGEqTM3M5UIgH26M=;
+	b=0kERZU2DK4ZEXZuSBIFiZXrG/Ogefs2KGaGSeevNSBwZCrE4hVnYN7Vu14is3zaVadiF
+	 O/NZLsfrdLILAbkvaP5Se1A8zUR4vVl9lDdp5D1CSVVgnkDCdeVq8VeOrW9k1cVjrS1FG
+	 m8NiNh2tHnh5Q2m5+NygcXEVmmvwhjCB8IaVb6SCu2CRgT+vwZZPhzMYzlhHr6T9jgRU1
+	 H6JSJ8Q7+mgntAkL7ThxyEmSg4feMjw6hPMUvGEzYE1BplFwCSdbuD5pPfb+gVzOWdAm8
+	 tnaBP+VCOk8jNO2UY3isUmt3IicY/I+awtHD2e17w1DFV44VFoVY86c8bjef+WXhiWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XIvkRKbZ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EUFvKFPo;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=yandex-team.ru;
+	spf=pass smtp.mailfrom=yandex-team.ru;
+	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=ULkggLlr;
+	arc=none smtp.remote-ip=178.154.239.207
+Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net [178.154.239.207])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB600606A324
-	for <linux-efi@vger.kernel.org>; Tue, 15 Dec 2026 10:39:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB600606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA6F6606A31F
+	for <linux-efi@vger.kernel.org>; Tue, 15 Dec 2026 10:56:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA6F6606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XIvkRKbZ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=EUFvKFPo
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF6nF291748613
-	for <linux-efi@vger.kernel.org>; Tue, 15 Dec 2026 10:39:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	5myGJPA+jgaEmI0tmmBoskizVKiNR7rXX49DxdXhkTc=; b=XIvkRKbZQ61FqgVi
-	p1gYkQhgBiNpd1R0HuIUuuoZzPh/hNPVw6nzqXEmPgmnNk9rDK/oXwULwTipPshm
-	W1kqODiJCSAH0E42gKXg4VFikHMEiqsrvyVoDQyFnEKuBFGPnoiDPHpWudZ4ElwW
-	LyEo3+vIdMYTIbBN7dZwCgi3KA2NxymqDZQHrio7KID+UhkJ5N09EDiI/oGTY2Sg
-	Pi0Afuts8WhRxPDk7jrtTQbC5JyZkjVw/W1Bbe0M+O5S/eFngzYFV+wpRof56f80
-	h2VQ2Odl4FwPizP8Hpyub1HTcENOYW9UEVGx26jR/Dup3lxUu3HYk4mI1OSx4l2D
-	1d+umw==
-Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk0ma123q-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-efi@vger.kernel.org>; Tue, 15 Dec 2026 10:39:35 +0000 (GMT)
-Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b456fee3b2so717197a91.1
-        for <linux-efi@vger.kernel.org>; Tue, 15 Dec 2026 02:39:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797331175; x=1797935975; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5myGJPA+jgaEmI0tmmBoskizVKiNR7rXX49DxdXhkTc=;
-        b=EUFvKFPoElSZO5+CSh/VFuYl5mfVWKWy8KhqsMmnC/cxrZ/dilctAmb+w8C3K4GY79
-         6b+ftu+pjhLRlJFv9hYRdyFyU6VpqvrEqSxXcGv3e+3ay74gHueC47FHboWokVl7VnTk
-         K86I/3X+wv0UMnxJO+2eh6/axU0XexrDIuWlQry8qhX/8y2c70Zciu8wI737NuRwssnF
-         Cd1X7lhByGfjkty1jB3BlqWg9mEw4C7Gqwf9rUhXFo0KN6ZoUoJ2rk4SARm8/oUtStgx
-         INDwgPBv3ZRzZZ+iePMUAkSa1oyVH56wm+gLTyXyXhTTz+cdKP3fp42eLm03NfT4m6l9
-         zzeg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797331175; x=1797935975;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=5myGJPA+jgaEmI0tmmBoskizVKiNR7rXX49DxdXhkTc=;
-        b=2Qd52R1kRzT2Uuv5QxW2k05AHdWIFWUFJMJAVpAfNaw3+BOSnfvCdZtYfkUnEODBr8
-         wDju+F9BMNw64NUmEsdwiby67SWs/N41W91Tbe/ux3YnEqiKT2xUafKaVGWCDnodMAM8
-         1MRuzNMrJ9Mr2XKUJ+eZsy4/9yv3lL7mvTn1PJAOu0zwxIqix2gjY38l7Wf7lvUKOAPo
-         feXIoMAbDYF3pEXa0mDlkNJEDK4CJlNjbh8RafhgbZKucetUJDds+Ls6k2May8o/K3Mu
-         7qcELKekSSdLWiOgE1opkBsH1eaNFzd+l/0XuIIh7N0mjYM0t3UCyq3HOkm2Wj4LoJgQ
-         kwrg==
-X-Gm-Message-State: AB4q+uE0VMvzPSZNvv3aOslkQ1VD2MLkgTfr2cj9JnAarIt+u7PM9ZUy
-	FCtrGnCJO+P56AzTd/BEN+z1zfHpLA55N9OHPGlm2i7QdVpSXpSsWHHy3lEMqb9LCJUBr+xvrDh
-	vHw9oBDqAv9lrGAsA7vTHLs+87jGLoP9gSMfP7IL9B1Strn/MxxV0biMJD82p1Qk=
-X-Gm-Gg: AZFdTZfzE3uA2YKLvF60pdDsn8+HM0ECQD1bGJTSCAFEdSzSMkWyH5n59JhatDlfOAB
-	LdnFiIrwGoH6x7vkC5O1axoPQ8hFHdbNB8Skft2oio6z3LvnNCQ1uPN2HKuIyWj99QIUVQ4BOQz
-	S5HwkuRxTAjZ8352GOSv/VCMRRtT39KRgzh9TUsRIjefNx2iE6csNFDI6vEM7/lC3l8Mu/uBqoi
-	1AP8SEEcB9vgCFqfym5g8+RdBTa2RUviPUokdLi7DIRwqGbpLT8Y9ZXsxZC3de29D65mnJAOuAT
-	v3l8omG0noiAovE+JfM0kjLyrmhb6+tNb7IR8MnYEPFwqpZneBjiKxZBMycAqnU6zQmqRkBmlhY
-	O7rwRvbXzxKkrC9wEarH6aQfLozw/094Gtn27L0XJH9wbV4Zg6ju18kc6HKassCcku7c5aPh49j
-	d3+XvCpYUklw==
-X-Received: by 2002:a17:90b:3988:b0:3b3:b0f4:1bf5 with SMTP id 98e67ed59e1d1-3b93149760bmr1731640a91.25.1797331174859;
-        Tue, 15 Dec 2026 02:39:34 -0800 (PST)
-X-Received: by 2002:a17:90b:3988:b0:3b3:b0f4:1bf5 with SMTP id 98e67ed59e1d1-3b93149760bmr1731630a91.25.1797331174386;
-        Tue, 15 Dec 2026 02:39:34 -0800 (PST)
-Received: from [10.218.26.96] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b9a35csm3009138a91.0.2026.12.15.02.39.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 02:39:34 -0800 (PST)
-Message-ID: <1b818d4a-9542-477a-bfda-3b129b25e4ce@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 16:09:29 +0530
+	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=ULkggLlr
+Received: from mail-nwsmtp-smtp-corp-main-57 (mail-nwsmtp-smtp-corp-main-57.yp-c.yandex.net)
+	by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id 4E89680236;
+	Tue, 15 Dec 2026 13:56:54 +0300 (MSK)
+Received: from i115078296
+	by mail-nwsmtp-smtp-corp-main-57 with ESMTPSA id ouVCMD1ecW20-YLPeSIRu;
+	Tue, 15 Dec 2026 13:56:53 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
+	s=default; t=1797332213;
+	bh=4PJDwTeZeu1UXM0Rn/fiVqQEWxaeGEqTM3M5UIgH26M=;
+	h=Message-ID:Date:Subject:In-reply-to:Cc:References:To:From;
+	b=ULkggLlrEYtOtXYZ6n+oYteA1VNP4J/4Nfafgh5Lv3UhRHOj5COdUHkHyG/aOnknx
+	 7mgGL0kTR1/lCOMXaz0xpk5L+OqOEYsFUxcgRQmxJGmkpoKfX0+ho9GwMxCE+3ggbF
+	 15OsRdvBJASnPplo2mbCmtwO2WCnnFPHNWu15M+A=
+Authentication-Results: mail-nwsmtp-smtp-corp-main-57; dkim=pass header.i=@yandex-team.ru
+References: <20261214-efi-earlycon-v4-0-b4b2bb62a6e4@yandex-team.ru>
+ <20261214-efi-earlycon-v4-2-b4b2bb62a6e4@yandex-team.ru>
+ <sashiko-outbox-268767@kernel.org>
+User-agent: mu4e 1.10.9; emacs 31.1
+From: Mikhail Rudenko <xyzzy@yandex-team.ru>
+To: sashiko-reviews@lists.linux.dev
+Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias  Apalodimas
+ <ilias.apalodimas@linaro.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Javier  Martinez Canillas <javierm@redhat.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime  Ripard <mripard@kernel.org>,
+ David Airlie <airlied@gmail.com>, Simona  Vetter <simona@ffwll.ch>, Peter
+ Jones <pjones@redhat.com>, Helge Deller <deller@gmx.de>, Hans  de Goede
+ <hansg@kernel.org>, Jonathan Corbet <corbet@lwn.net>, Shuah  Khan
+ <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ linux-efi@vger.kernel.org, dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v4 2/4] fbdev: acquire firmware framebuffer apertures
+ before mapping
+Date: Tue, 15 Dec 2026 13:41:34 +0300
+In-reply-to: <sashiko-outbox-268767@kernel.org>
+Message-ID: <86cxr295hq.fsf@yandex-team.ru>
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -114,90 +77,88 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] efi: efivars: Use uninterruptible down() in
- efivars_unregister()
-To: sashiko-reviews@lists.linux.dev, Ard Biesheuvel <ardb@kernel.org>,
-        Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-        Matt Fleming <matt@codeblueprint.co.uk>,
-        Sylvain Chouleur <sylvain.chouleur@intel.com>
-Cc: linux-efi@vger.kernel.org,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>
-References: <20261215-efi-null-and-lock-fix-v1-1-f53be10a348d@oss.qualcomm.com>
- <sashiko-outbox-270365@kernel.org>
-Content-Language: en-US
-From: Harshal Dev <harshal.dev@oss.qualcomm.com>
-Organization: Qualcomm
-In-Reply-To: <sashiko-outbox-270365@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MiBTYWx0ZWRfX0v19So0Pkijh
- EMmyJpPLN0axKr9C/z8hNU3x7AzeEbASSTmSk1WvUZ14xKtJJANNR7GCEAZdk/nmedzDdml5nET
- QuGLZ7wsSrO7h4T3Q4v8Au3BleUPPtQ=
-X-Proofpoint-GUID: yu5VsrOPOc3bm2VnQxN6-bgVShFKDY7n
-X-Authority-Analysis: v=2.4 cv=Qu/LTlyd c=1 sm=1 tr=0 ts=6b2118e7 cx=c_pps
- a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=StPRuVblHE7eNt8ltwwA:9 a=QEXdDO2ut3YA:10
- a=uKXjsCUrEbL0IQVhDsJ9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MiBTYWx0ZWRfX+wjsZC9Eys/V
- m2BirOH6m6X5AgedB1tsHDB+X6UJPf+Dk+iy8CQy41xJRdbr4JQASV4d1ru4dg41OLG3M3Vge9P
- iu/VXQP+y3RuEcah6isrYw37ebYfOIVhgfYYQIus9IMy4rlIa9rr6Z/KwnVT3Aa4mefAO0fcOhS
- W5hKQyWzYpINsvwPyf0eFRvpBguCTzzTJPwnHKqtqHWcIfl0Wt/ucU/SZ1xBHmL+V0HkknzrYd+
- 0ASkvK3UaRW39pcICI5uxsCZi3IjxN57m9RHfIB5nY2c0kw1FcdvDCOOdZrdMBGp6NtyrFbj7wt
- ESf0lYSr5KUDy2ios1e4eRC5R88J4ohypO/IvGhgFRqNWQbYc+QbbabdkaMqQ5V5RgTieSPdRyv
- z02JwJ89QvJyMAuiREgVusDb+Arq+eeEyYkZEVSY/BKD8u8MYj18Vr7uRtomodIu2w6HC+2MOrR
- 8+1WlINP4zJbZ7BwNWA==
-X-Proofpoint-ORIG-GUID: yu5VsrOPOc3bm2VnQxN6-bgVShFKDY7n
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501
- adultscore=0 impostorscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150042
+Content-Type: text/plain
 
 
+On 2026-12-14 at 14:48 GMT, sashiko-bot@kernel.org wrote:
 
-On 15-12-2026 03:42 pm, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [High] efi: efivars_unregister() tests void return value of down() in
->   if condition
+> - [High] fbdev: simplefb: AB-BA deadlock on -EPROBE_DEFER after early
+>   aperture acquire
 > --
-> 
-> commit 315829066ce6299f8068eec5b0cc6ae249364bb8
-> Author: Harshal Dev <harshal.dev@oss.qualcomm.com>
-> 
-> efi: efivars: Use uninterruptible down() in efivars_unregister()
-> 
-> This commit replaces down_interruptible() with down() in efivars_unregister()
-> so that driver removal waits uninterruptibly for efivars_lock.
-> 
->> diff --git a/drivers/firmware/efi/vars.c b/drivers/firmware/efi/vars.c
->> index f9c28fbdb26df..5771a09b060e4 100644
->> --- a/drivers/firmware/efi/vars.c
->> +++ b/drivers/firmware/efi/vars.c
->> @@ -105,7 +105,7 @@ int efivars_unregister(struct efivars *efivars)
->>  {
->>  	int rv;
->>  
->> -	if (down_interruptible(&efivars_lock))
->> +	if (down(&efivars_lock))
->>  		return -EINTR;
-> 
-> [Severity: High]
-> Does this compile?  down() returns void, so testing it in an if condition
-> breaks the build, and the return -EINTR branch is no longer reachable.
 >
+> commit ff5bac122dfe845475322e1f30a173cf4e789057
+> Author: Mikhail Rudenko <xyzzy@yandex-team.ru>
+>
+> fbdev: acquire firmware framebuffer apertures before mapping
+>
+> This commit moves devm_aperture_acquire_for_platform_device() ahead of
+> framebuffer mapping in efifb_probe() and simplefb_probe() so each driver
+> claims its aperture before mapping the range.
+>
+>> diff --git a/drivers/video/fbdev/simplefb.c b/drivers/video/fbdev/simplefb.c
+>> index 60e5dcec201ff..f682ead384bf6 100644
+>> --- a/drivers/video/fbdev/simplefb.c
+>> +++ b/drivers/video/fbdev/simplefb.c
+>> @@ -599,6 +599,12 @@ static int simplefb_probe(struct platform_device *pdev)
+>>  	par->size = info->fix.smem_len;
+>>
+>>  	info->fbops = &simplefb_ops;
+>> +	ret = devm_aperture_acquire_for_platform_device(pdev, par->base, par->size);
+>> +	if (ret) {
+>> +		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
+>> +		goto error_fb_release;
+>> +	}
+>> +
+>>  	info->screen_base = ioremap_wc(info->fix.smem_start,
+>>  				       info->fix.smem_len);
+>>  	if (!info->screen_base) {
+>
+> [Severity: High]
+> Can acquiring the aperture here introduce an ABBA deadlock between
+> device_lock(&pdev->dev) and apertures_lock when probe defers?
+>
+> simplefb_clocks_get(), simplefb_regulators_get(), and
+> simplefb_attach_genpds() run after this point and can return -EPROBE_DEFER
+> on Device Tree systems.  When probe defers, really_probe() runs
+> devm_aperture_acquire_release() while still holding device_lock(&pdev->dev).
+>
+> If devm_aperture_acquire_release() reads ap->dev before a concurrent native
+> GPU driver enters aperture_detach_devices() and clears ap->dev, the two
+> paths lock in opposite orders:
 
-Silly mistake on my part, I will send a v2 to resolve this once I get an
-opinion on this fix.
+Thinking more of it: this deadlock scenario is preexisting, requires
+very specific configuration (-EDEFER when probing simplefb leading to
+devm_aperture_acquire_release() with concurrent GPU driver probing at
+the same moment), and the time window is tiny. I'll reduce possible ways
+to trigger it by moving devm_aperture_acquire_for_platform_device()
+after call which can return -EDEFER, but fixing the root cause belongs
+to a seperate patch.
 
-Regards,
-Harshal
- 
+> CPU0                              CPU1
+> ----                              ----
+> lock(&pdev->dev.mutex)
+>                                   lock(&apertures_lock)
+> lock(&apertures_lock)
+>                                   lock(&pdev->dev.mutex)
+>
+>  *** DEADLOCK ***
+>
+> CPU0: __device_attach() -> really_probe() -> device_unbind_cleanup()
+>       -> devm_aperture_acquire_release()
+> CPU1: aperture_detach_devices() -> aperture_detach_platform_device()
+>       -> platform_device_unregister() -> device_del()
+>
+> Both simplefb and the native GPU driver hang during boot, and any later
+> driver acquiring apertures_lock blocks as well.
+>
+> Moving clock, regulator, and genpd acquisition ahead of
+> devm_aperture_acquire_for_platform_device(), as simpledrm_device_create()
+> does, avoids publishing the aperture across -EPROBE_DEFER since none of
+> them use info->screen_base.
 
+
+--
+Best regards,
+Mikhail Rudenko
