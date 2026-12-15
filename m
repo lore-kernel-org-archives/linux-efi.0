@@ -1,63 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=141.94.96.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310012;
-	b=3/SOSPyK0jQQQQZaSq7THoUfQgFVYvcK2vUzXJ/3Tp7oSeqBJNr+z3Z9t9Ky4s7fb3//
-	 SsBzR+bYj2yDYKvbOp/qjQbcpKTkGzqtDEVoAXTd2Ts1NxpHZvjWQlpdayhzkktEfnwXY
-	 L6xIjqQzzTZjh69pjpfUqvdSBoppVhOOa7PZQjrCRjdneRrSXFou/7CCo4ysibxLiQZ0S
-	 TCSx021Z107wmvNXkzFNh7sAwWiHK8iwc337A7x4C5k4ZMluSzhXexJ7BleHey0OIOv/O
-	 TwhDBi9hWxxYzN72KgRqfSiXmkKoaEWwUeAS6j/qNoJE2VOx/USeyJCY052/OYjW5UQ==
+	t=1797322488;
+	b=wuUAwsZFXpjtot/0gsoJodrzFmmjiIXRSRx+wT9vL83LVK+oH7DnDM3bn4vH1RS0KFqR
+	 73smBqPH24njOPw3nGhIAHGvlelurazluN7lvXMxr/Y1gFVEBSUvh4nUY7pd915kY0szP
+	 b0wbI05bHngGBFQbt6eQgt/skzP/nPnJZAkPOiOP5kBjpNZbBCMFkiSW6ufCPSl+vB8p6
+	 sROkgjySZtvidcD0TC3yQoW0njArXp1euwLmdI66CMp6Xwy4Xz39K3n/T9J6G+FFHYeC/
+	 QiIWYViIv1124GeYIjWtnVFsH9mmFExKTf08VFSO6w5JfFsaLZ1eafbhkEzBn7YXvgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310012;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=omOy7ix2v8p7mhRogFiVU30/sohsQaw1/BI63LX15lg=;
-	b=n94pYq3no2X2OR1nOIfdrFjX3d+cGDgRtoy+3ffqayhOd0rNFnxoOB5D4eOK0SBFVXKu
-	 ZKBwz8tBAJnU9ypRj0y6pDjFJ7+5ps8iJDA5Nwo/3vSSCmEXvXyqgj10LlBw/wVhIilb7
-	 Tz5B4l/GiBQDqJWcV7egpOfiTjRb5CmYhjXN+aK8/lABi2wMRYvStDIvmk787VrzsCPon
-	 vbZyrZSe4jbzyFP/+j/HRO6X9e/356JZ/y370324glaV5Xi3BxmmpZVx1gAEfKGUk18Id
-	 2RenedWzN6eo6H6cTVqhuCv+24tBiXy5u+1Hrcgtv5gvT+71+YEcRqlp0nXWY7UsLmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322488;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hHZywf3rK/eQyMccVO36e3dqLLX6YF9xBBdBB0qd2fw=;
+	b=ucSRHX3P1Zy/ZDRMxhF10Kxv+benLNPP0T1VNmbsv0rFS7yGH4l9PFC080v95xFFN1sN
+	 e1DzfR0xrT20zdiMpfwbF9PSnBxCZbo3JE4cqvSTxCdeV0EwISGeHZDBVPSBqMw8ypPy2
+	 xBxrJXVXDNJb8YuPnGRJgbzT+qDefjcKGWNkehKgcDUf8KllCp51v2W6LJtFh4Ckftkt0
+	 Bs0Kl/WYZ7HF0C1HPJahZifOV6Cxguzbi3NdOXXonyLQZUi+aradjTu9//w8wVAnVgKuT
+	 MHleoV88PfX2XO9Kv0Y1giR9e+F3+1n5hwMb8cAVfJgQ9SZ90O7Hm9VsXl6ClXGI/jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMpAPQo4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=smayr.name;
+	spf=pass smtp.mailfrom=smayr.name;
+	dkim=pass header.d=smayr.name header.i=@smayr.name header.a=rsa-sha256 header.s=gm0 header.b="vh5hFM/Z";
+	arc=none smtp.remote-ip=141.94.96.42
+Received: from o1.gomailify.com (o1.gomailify.com [141.94.96.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896D1606A31D;
-	Tue, 15 Dec 2026 04:46:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2CDC606A33E
+	for <linux-efi@vger.kernel.org>; Tue, 15 Dec 2026 08:14:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2CDC606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smayr.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smayr.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMpAPQo4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1722E1F00936;
-	Tue, 15 Dec 2026 04:46:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797310012;
-	bh=omOy7ix2v8p7mhRogFiVU30/sohsQaw1/BI63LX15lg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BMpAPQo4BlQZJsbqvfQ75KPHVw5ZZ7D1eEMp/N7i5SSJJOzWkxWoeaDobKridVgFd
-	 CVffUJ6IL1gfTu9T27fSn+BiHuCyTEKuq8pUgNKJpe/Qzd85H7qn4Txu9zw7db8QmQ
-	 vywz515KrphmI/y4vOfnKj8TeRlacGcEJsj9OCAILQP4lDu9oTPxESCkvQI2QLp61X
-	 qLKWp+Etv+4MT4zKh3d1g3q2+4LQPfVloEGhbUXr6qxd1k7px5SfG/hZGZCpVgP3Bd
-	 Zr9VxkhV8ihWqsqF5ackhOHu475d0xran5URkGmrS5TawIlVrT4jYDwGoQHzk5vl23
-	 aLU4DbisFdMnA==
-Date: Mon, 14 Dec 2026 20:46:51 -0800
-From: Kees Cook <kees@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: akpm@linux-foundation.org, david@kernel.org, ljs@kernel.org,
-	linux-mm@kvack.org, liam@infradead.org, vbabka@kernel.org,
-	rppt@kernel.org, surenb@google.com, mhocko@suse.com,
-	jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev,
-	oleg@redhat.com, peterz@infradead.org, mingo@redhat.com,
-	juri.lelli@redhat.com, vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com,
-	x86@kernel.org, hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org,
-	ilias.apalodimas@linaro.org, tboot-devel@lists.sourceforge.net,
-	linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=smayr.name header.i=@smayr.name header.a=rsa-sha256 header.s=gm0 header.b=vh5hFM/Z
+X-Envelope-To: linux-efi@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=hHZywf3rK/eQyMccVO36e3dqLLX6YF9xBBdBB0qd2fw=;
+ c=simple/simple; d=smayr.name;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=gm0;
+ t=1797322480; v=1; x=1797927280;
+ b=vh5hFM/ZsvhdaFIvplznyH1f1zzeFK8wRVlezFZWZ95LBGOKjxL8sIMrN3Oz0ANqWeGGZ25s
+ fpyEhgCdAw2kqLlnqfZCoWH92jbDDxErzdXFPvplKdSJznFAXvhV7LjmCIgY82Mbr8S2o9zeMo6
+ XTMOXLJfpVOQpq6jUD7L2eynNL0neouv0euG/n+9TGlFR6oCjHIDeavlPfe18NlbFZ6EF27Z6Bz
+ WZq1vHLPljdXJm6/YTOGBVXS4N1+wVvHSqgJ/DPdlaxTp+pvJAsvYQy7xfKaJdgAWGru+wxfPwv
+ hsFYOAN4DQwDyvkEmQt4iMOXK7wtp3EKXnsbg3bzp6/oQ==
+Received: from localhost.localdomain (81.217.57.14)
+	by mx.gomailify.com with ESMTPS id f879ef8fc4345b6d;
+	Tue, 15 Dec 2026 08:14:37 +0000
+From: Sebastian Mayr <me@smayr.name>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	x86@kernel.org,
+	Kees Cook <kees@kernel.org>,
+	linux-efi@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
-Message-ID: <202612142045.45B97A1B0@keescook>
-References: <20261209214808.21440-1-mason@kernel.org>
+Subject: Re: [PATCH] x86/efistub: Avoid placing the kernel in MTRR-uncached RAM
+Date: Tue, 15 Dec 2026 03:04:29 -0500
+Message-Id: <20261215080429.69849-1-me@smayr.name>
+X-Mailer: git-send-email 2.39.3 (Apple Git-145)
+In-Reply-To: <20261128231650.20941-1-me@smayr.name>
+References: <20261128231650.20941-1-me@smayr.name>
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -67,28 +68,12 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026 at 05:00:14PM -0500, Chris Mason wrote:
-> Once an mm_struct has more than 2^32 references, mmdrop() frees it
-> while it's still in use.
-> 
-> mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
-> Files like /proc/<pid>/mem hold a reference to the mm while open:
-> 
->     open 2^32 such files
->       proc_mem_open()
->         mmgrab()               /* mm_count wraps back to 1 */
->     close one of them
->       mem_release()
->         mmdrop()               /* mm_count drops to 0 */
->           __mmdrop()           /* frees the mm while it's in use */
-> 
-> The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
+Hi Ard,
 
-If we gain another such 64-bit user, perhaps we need refcount_long_t?
+Gentle ping before the holidays in case this got missed. Anything I can
+do to make this easier to review?
 
--- 
-Kees Cook
+Thanks,
+Sebastian
