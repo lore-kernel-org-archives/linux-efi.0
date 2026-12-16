@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.154.239.207
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437043;
-	b=kT4SiF7o6XY+wcl1OKjXFs/VJO36dn5UAPXpiqvw17np4Fk3ls+wmpXv995+xw6a6S2W
-	 JF5Q7spdP0MC4ZbWrzYrjj+IjPPQlXIbmDSGtUnrnIidB0duhGtXXXz85l8g5ANZLyUmt
-	 ps+51lRZUd3ZYF1MsLhwC89yQ4atpBmPmn6GsSsVKqZ5tCT8fLPk6g+KaUZqJQKMIo6VE
-	 +U2HKF5hL00lWeKqP0aXY1qAHh4BEbJPHy3+y+r5Uovm41k1SVbekByfYXAm3vxlJt22p
-	 S7hwyrRAGZCB16dZ2bwKyMIdwd9ISE7eZodx/jyVC9GAI+eAo/1y/wWZM12dQGlICKw==
+	t=1797437040;
+	b=TiDQCtxx86Lt8NJWGAPKK4Xiu+l3SwabvwX99GPOsUniyk+Cyty0eaVskIWzimvKumsq
+	 Ti5dMfLUp4zWJnqwZHI01MKN2FEt0y0YOHzHTQLibt0CC1R3FP64tGuWKlj6dUpW11ejb
+	 7bAtQih4TQrqD/YvvpjW4QYFga67fkyMqNzF0Fcyay0YPetlbAUzDjtEkisZQ4ThkT73Q
+	 31DJ7QQskKCyQsLnAv1KGvtH0q58vOFsJrjKl3McnsVxGuPcBpNSnAXIXWddKEJVWOclZ
+	 EVeNkcylWb/NcyiCYrYYxL0nkDvIrDurm0QgStrxAd6ZdiNUJBP3+bKsR1Xs3DSZJwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437043;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437040;
 	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=slo7j0aJT/9RULDDeEKnhLLV7PGImQo+qHhI+Ecxo/c=;
-	b=IUut3g2pF+5XAOunqpmFmmhfqF7D0aljGLav18VHQn5XWqTBM2/bXLf0TyLTJIapliiH
-	 8EmNrBw+z3YGLvF4x3UAjWAYC9nU1zZRKNvV2VYU2pTVeXMQAeHZymMHbRIIlbAx9o0me
-	 d86n8nJ/HSNzb3cFhO00biXsogR/08ijKl6zcLaN13x+jADLlnBPcXZZ9Y45jZ3ptNbqU
-	 NCsaYj3OEawPsvLCCc1zehMJHWWYpsc6AWUKQMCg6vFb4oK5DewpL1dNfaZJJJARSCeyD
-	 oYYaiBVUC740gy2PTWaVsZq7dZdBxCrlMsTy9Gs3KgGe//TX+z8BQrIDQfOm651XFrA==
+	bh=NFPFWX70XmVltGVpO7yG5y88Cxp6xMeHbavRrus/Ajw=;
+	b=ueLHHrIL/BmFWncQlQ4EBgYtPHfzG7R+p1sFobxGoEJWcAPehmC4PR3Aqoko774MYVM8
+	 B6ZLM4rpTNPFuvne3Y1dUOGRxG3Sl+ZtqjtZXZyxF1yEWyg1HXf9CwOvgmgBRVh7Lgp7d
+	 3CGoP0DawTYNVO1OAt5U6K3XUjPjUFKp1q7c8PsAQyynDnIfNR1xPN5CsZdUJAWD4EUBg
+	 5Ic6lIaQSG0Lv3o4UvSFErDe2T6mTSEh0Gk7cAuMl2BO7XwdijprPU/VRclfK7jc9xy8f
+	 WFZCKlpmPAu++ki/jxjHk4xaP4v853mqqgKvruUUvg5KK6xsZyCrO1c046+R1y6IUuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yandex-team.ru;
 	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=AdnLptz0;
-	arc=none smtp.remote-ip=178.154.239.200
-Received: from forwardcorp1d.mail.yandex.net (forwardcorp1d.mail.yandex.net [178.154.239.200])
+	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=tcwMDYRM;
+	arc=none smtp.remote-ip=178.154.239.207
+Received: from forwardcorp2d.mail.yandex.net (forwardcorp2d.mail.yandex.net [178.154.239.207])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DB9C606A68E;
-	Wed, 16 Dec 2026 16:04:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DB9C606A68E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F31606A329;
+	Wed, 16 Dec 2026 16:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F31606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=AdnLptz0
+	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=tcwMDYRM
 Received: from mail-nwsmtp-smtp-corp-main-68 (mail-nwsmtp-smtp-corp-main-68.yp-c.yandex.net)
-	by forwardcorp1d.mail.yandex.net (postfix) with ESMTPS id 838A580F39;
-	Wed, 16 Dec 2026 19:03:54 +0300 (MSK)
+	by forwardcorp2d.mail.yandex.net (postfix) with ESMTPS id C466F80885;
+	Wed, 16 Dec 2026 19:03:52 +0300 (MSK)
 Received: from [127.0.1.1]
-	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id l3co0l8aLqM0-1h2M7rJN;
-	Wed, 16 Dec 2026 19:03:53 +0300
+	by mail-nwsmtp-smtp-corp-main-68 with ESMTPSA id l3co0l8aLqM0-YoQE4vXv;
+	Wed, 16 Dec 2026 19:03:52 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1797437033;
-	bh=slo7j0aJT/9RULDDeEKnhLLV7PGImQo+qHhI+Ecxo/c=;
+	s=default; t=1797437032;
+	bh=NFPFWX70XmVltGVpO7yG5y88Cxp6xMeHbavRrus/Ajw=;
 	h=Cc:In-Reply-To:Message-Id:To:Date:References:From:Subject;
-	b=AdnLptz01GTkBkY79AX93PSr02X6KaxbI9PS7FYzd+1v8VJ8nzXVz/lOxc/gkcIHL
-	 govEny7qGfPhRezk9zpj4gfyd+KAX60JEB8YUGXnoTibhM/MmEu8FK5lC7W128Os+H
-	 Eiq0VQW3wpeNTSg7cn2SJYqacq+IG81DRSXNZGT0=
+	b=tcwMDYRMqKgPV9Ai+RbIC+UULV+REd31LslcuVsXP4bp+J5LSID/sCSHmnflvSE51
+	 ywrrv4FX4VsefJakPOlQoKK/z1gT0W4e87LjwI+IQyhAOy9tMKy2x0r6gYPBz6ajf/
+	 2CZDkZTbyEMyCs8gzWmcmcyP8O5+yDuOkZqKFKUU=
 Authentication-Results: mail-nwsmtp-smtp-corp-main-68; dkim=pass header.i=@yandex-team.ru
 From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Date: Wed, 16 Dec 2026 19:03:16 +0300
-Subject: [PATCH v5 4/4] video: aperture: hand off EFI earlycon on aperture
- acquisition
+Date: Wed, 16 Dec 2026 19:03:14 +0300
+Subject: [PATCH v5 2/4] fbdev: acquire firmware framebuffer apertures
+ before mapping
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -63,7 +63,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-efi-earlycon-v5-4-f6be4b2914b0@yandex-team.ru>
+Message-Id: <20261216-efi-earlycon-v5-2-f6be4b2914b0@yandex-team.ru>
 References: <20261216-efi-earlycon-v5-0-f6be4b2914b0@yandex-team.ru>
 In-Reply-To: <20261216-efi-earlycon-v5-0-f6be4b2914b0@yandex-team.ru>
 To: Ard Biesheuvel <ardb@kernel.org>, 
@@ -81,186 +81,106 @@ Cc: linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-doc@vger.kernel.org, Mikhail Rudenko <xyzzy@yandex-team.ru>
 X-Mailer: b4 0.15.2
 
-With keep_bootcon, EFI earlycon can keep writing to the firmware
-framebuffer while a graphics driver takes over. Add a handoff option
-that unregisters it after framebuffer/drm device successfully acquires
-its aperture or when a conflicting-device removal helper is
-called. The option is opt-in, default behavior is preserved.
-
-When handoff option is effective, unregister the EFI earlycon when a
-graphics device driver acquires aperture (unless it was unregistered
-earlier).
+efifb and simplefb acquire their framebuffer apertures after mapping
+the framebuffer. Ensure acquisition goes ahead of mapping, so each
+driver claims the range before accessing it.
 
 Acked-by: Javier Martinez Canillas <javierm@redhat.com>
 Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
 ---
- Documentation/admin-guide/kernel-parameters.txt |  5 +++-
- drivers/firmware/efi/Kconfig                    |  1 +
- drivers/firmware/efi/earlycon.c                 | 36 +++++++++++++++++++++++--
- drivers/video/aperture.c                        | 13 ++++++++-
- include/linux/efi.h                             |  7 +++++
- 5 files changed, 58 insertions(+), 4 deletions(-)
+ drivers/video/fbdev/efifb.c    | 12 +++++++-----
+ drivers/video/fbdev/simplefb.c | 22 ++++++++++++----------
+ 2 files changed, 19 insertions(+), 15 deletions(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 0b3c140babd94..829bb01cc10d0 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -1532,7 +1532,10 @@ Kernel parameters
- 			memory mapped framebuffer (if available). On cache
- 			coherent non-x86 systems that use system memory for
- 			the framebuffer, pass the 'ram' option so that it is
--			mapped with the correct attributes.
-+			mapped with the correct attributes. Pass 'handoff' with
-+			keep_bootcon to retain EFI earlycon until a graphics
-+			driver acquires a firmware framebuffer aperture. Options
-+			may be combined, e.g. earlycon=efifb,ram,handoff.
- 
- 		linflex,<addr>
- 			Use early console provided by Freescale LINFlexD UART
-diff --git a/drivers/firmware/efi/Kconfig b/drivers/firmware/efi/Kconfig
-index 29e0729299f5b..3dcfcd64b1f32 100644
---- a/drivers/firmware/efi/Kconfig
-+++ b/drivers/firmware/efi/Kconfig
-@@ -219,6 +219,7 @@ config EFI_DISABLE_PCI_DMA
- config EFI_EARLYCON
- 	def_bool y
- 	depends on SERIAL_EARLYCON && !ARM
-+	select APERTURE_HELPERS if (DRM || FB || VFIO_PCI_CORE)
- 	select FONT_SUPPORT
- 	select ARCH_USE_MEMREMAP_PROT
- 
-diff --git a/drivers/firmware/efi/earlycon.c b/drivers/firmware/efi/earlycon.c
-index 4ff21ee4a0526..1ec2bfd42bf05 100644
---- a/drivers/firmware/efi/earlycon.c
-+++ b/drivers/firmware/efi/earlycon.c
-@@ -14,15 +14,25 @@
- 
- #include <asm/early_ioremap.h>
- 
--static const struct console *earlycon_console __initdata;
-+static struct console *earlycon_console;
- static const struct font_desc *font;
- static u16 cur_line_y, max_line_y;
- static u32 efi_x_array[1024];
- static u32 efi_x, efi_y;
- static u64 fb_base;
- static bool fb_wb;
-+static bool fb_handoff;
- static void *efi_fb;
- 
-+void efi_earlycon_unregister(void)
-+{
-+	if (!earlycon_console || !fb_handoff)
-+		return;
-+
-+	if (console_is_registered(earlycon_console))
-+		unregister_console(earlycon_console);
-+}
-+
- /*
-  * EFI earlycon needs to use early_memremap() to map the framebuffer.
-  * But early_memremap() is not usable for 'earlycon=efifb keep_bootcon',
-@@ -216,6 +226,28 @@ efi_earlycon_write(struct console *con, const char *str, unsigned int num)
+diff --git a/drivers/video/fbdev/efifb.c b/drivers/video/fbdev/efifb.c
+index 6361861b3ccf3..28295829932b1 100644
+--- a/drivers/video/fbdev/efifb.c
++++ b/drivers/video/fbdev/efifb.c
+@@ -478,6 +478,13 @@ static int efifb_probe(struct platform_device *dev)
+ 			mem_flags &= md.attribute;
+ 		}
  	}
- }
- 
-+static void __init efi_earlycon_parse_options(const char *opt)
-+{
-+	fb_wb = false;
-+	fb_handoff = false;
 +
-+	if (!opt)
-+		return;
-+
-+	while (*opt) {
-+		size_t len = strcspn(opt, ",");
-+
-+		if (len == 3 && !strncmp(opt, "ram", len))
-+			fb_wb = true;
-+		else if (len == 7 && !strncmp(opt, "handoff", len))
-+			fb_handoff = true;
-+
-+		opt += len;
-+		if (*opt)
-+			opt++;
++	err = devm_aperture_acquire_for_platform_device(dev, par->base, par->size);
++	if (err) {
++		pr_err("efifb: cannot acquire aperture\n");
++		goto err_release_fb;
 +	}
-+}
 +
- static int __init efi_earlycon_setup(struct earlycon_device *device,
- 				     const char *opt)
- {
-@@ -230,7 +262,7 @@ static int __init efi_earlycon_setup(struct earlycon_device *device,
- 	if (si->capabilities & VIDEO_CAPABILITY_64BIT_BASE)
- 		fb_base |= (u64)si->ext_lfb_base << 32;
+ 	if (mem_flags & EFI_MEMORY_WC)
+ 		info->screen_base = ioremap_wc(efifb_fix.smem_start,
+ 					       efifb_fix.smem_len);
+@@ -569,11 +576,6 @@ static int efifb_probe(struct platform_device *dev)
+ 		goto err_unmap;
+ 	}
  
--	fb_wb = opt && !strcmp(opt, "ram");
-+	efi_earlycon_parse_options(opt);
+-	err = devm_aperture_acquire_for_platform_device(dev, par->base, par->size);
+-	if (err) {
+-		pr_err("efifb: cannot acquire aperture\n");
+-		goto err_fb_dealloc_cmap;
+-	}
+ 	err = devm_register_framebuffer(&dev->dev, info);
+ 	if (err < 0) {
+ 		pr_err("efifb: cannot register framebuffer\n");
+diff --git a/drivers/video/fbdev/simplefb.c b/drivers/video/fbdev/simplefb.c
+index 60e5dcec201ff..bcda04a048bde 100644
+--- a/drivers/video/fbdev/simplefb.c
++++ b/drivers/video/fbdev/simplefb.c
+@@ -599,17 +599,11 @@ static int simplefb_probe(struct platform_device *pdev)
+ 	par->size = info->fix.smem_len;
  
- 	xres = si->lfb_width;
- 	yres = si->lfb_height;
-diff --git a/drivers/video/aperture.c b/drivers/video/aperture.c
-index 2b5a1e666e9b2..249b037562103 100644
---- a/drivers/video/aperture.c
-+++ b/drivers/video/aperture.c
-@@ -2,6 +2,7 @@
+ 	info->fbops = &simplefb_ops;
+-	info->screen_base = ioremap_wc(info->fix.smem_start,
+-				       info->fix.smem_len);
+-	if (!info->screen_base) {
+-		ret = -ENOMEM;
+-		goto error_fb_release;
+-	}
+ 	info->pseudo_palette = par->palette;
  
- #include <linux/aperture.h>
- #include <linux/device.h>
-+#include <linux/efi.h>
- #include <linux/list.h>
- #include <linux/mutex.h>
- #include <linux/pci.h>
-@@ -240,7 +241,13 @@ int devm_aperture_acquire_for_platform_device(struct platform_device *pdev,
- 					      resource_size_t base,
- 					      resource_size_t size)
- {
--	return devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
-+	int ret;
+ 	ret = simplefb_clocks_get(par, pdev);
+ 	if (ret < 0)
+-		goto error_unmap;
++		goto error_fb_release;
+ 
+ 	ret = simplefb_regulators_get(par, pdev);
+ 	if (ret < 0)
+@@ -637,24 +631,32 @@ static int simplefb_probe(struct platform_device *pdev)
+ 		dev_err(&pdev->dev, "Unable to acquire aperture: %d\n", ret);
+ 		goto error_genpds;
+ 	}
 +
-+	ret = devm_aperture_acquire(&pdev->dev, base, size, aperture_detach_platform_device);
-+	if (!ret)
-+		efi_earlycon_unregister();
++	info->screen_base = ioremap_wc(info->fix.smem_start,
++				       info->fix.smem_len);
++	if (!info->screen_base) {
++		ret = -ENOMEM;
++		goto error_genpds;
++	}
 +
-+	return ret;
- }
- EXPORT_SYMBOL(devm_aperture_acquire_for_platform_device);
+ 	ret = register_framebuffer(info);
+ 	if (ret < 0) {
+ 		dev_err(&pdev->dev, "Unable to register simplefb: %d\n", ret);
+-		goto error_genpds;
++		goto error_unmap;
+ 	}
  
-@@ -284,6 +291,8 @@ static void aperture_detach_devices(resource_size_t base, resource_size_t size)
- int aperture_remove_conflicting_devices(resource_size_t base, resource_size_t size,
- 					const char *name)
- {
-+	efi_earlycon_unregister();
-+
- 	/*
- 	 * If a driver asked to unregister a platform device registered by
- 	 * sysfb, then can be assumed that this is a driver for a display
-@@ -349,6 +358,8 @@ int aperture_remove_conflicting_pci_devices(struct pci_dev *pdev, const char *na
- 	resource_size_t base, size;
- 	int bar, ret = 0;
+ 	dev_info(&pdev->dev, "fb%d: simplefb registered!\n", info->node);
  
-+	efi_earlycon_unregister();
-+
- 	sysfb_disable(&pdev->dev);
+ 	return 0;
  
- 	for (bar = 0; bar < PCI_STD_NUM_BARS; ++bar) {
-diff --git a/include/linux/efi.h b/include/linux/efi.h
-index 3ac5befcfbc05..615202866223f 100644
---- a/include/linux/efi.h
-+++ b/include/linux/efi.h
-@@ -719,6 +719,13 @@ efi_guid_to_str(const efi_guid_t *guid, char *out)
- }
- 
- extern void efi_init (void);
-+#ifdef CONFIG_EFI_EARLYCON
-+void efi_earlycon_unregister(void);
-+#else
-+static inline void efi_earlycon_unregister(void)
-+{
-+}
-+#endif
- #ifdef CONFIG_EFI
- extern void efi_enter_virtual_mode (void);	/* switch EFI to virtual mode, if possible */
- #else
++error_unmap:
++	iounmap(info->screen_base);
+ error_genpds:
+ 	simplefb_detach_genpds(par);
+ error_regulators:
+ 	simplefb_regulators_destroy(par);
+ error_clocks:
+ 	simplefb_clocks_destroy(par);
+-error_unmap:
+-	iounmap(info->screen_base);
+ error_fb_release:
+ 	framebuffer_release(info);
+ error_release_mem_region:
 
 -- 
 2.56.1
