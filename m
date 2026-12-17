@@ -1,65 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530946;
-	b=bWVfZB+WcsnhZPKiKd6doYlPLSPIwQkeGQpB0FJgCsZZXnCW9Og4QMoZijBR+UQjRMl4
-	 hWxGzwBH0r+TNdqgSkgwo+8jtvj0UAr7xEeUhkoMbzWxrF+i4oWC/7Y5GvwYzchPmCTs2
-	 /fAzJrqtDdly/kum05bTt5BlIgiKpjH904+D4GST3+Di2gempwpscuAkN1wxru+LbWb2r
-	 S2/IMbsHkhotY9SkvdGEdhnponmM4uvU5U4gWNyi5AWOO1rrocQnzcVBk6UIIxCWR9ynE
-	 cdw0qSk1iDfBIwL+1Sc0fC23OsX5+6I5bxdgBhkUT/NTP1JxrYKkvXl4r/2d3k4Jj2A==
+	t=1797533365;
+	b=UejSOC1vKrRL3KY/lOPoqfn/owtMeXJ8gt+jieksvvb/R4l8j9Ca6NTQ1s299g2FmkhM
+	 uFIAgZ58cpBsnZpHM4qZqudOLpa6E0vGdPol87/8M1Q2thp5sYlUBmrKKFf4X4nCnkhK7
+	 nFhGGQrOeh5yh6aqSExwoFuPc+8A+gLeqLDcpZpCOQmqZGrWc1YraE05Mqhng9juO0J6a
+	 Z86OE5rNWYzlBJiKmPpra2CG88bt4mofKnCApN3//2nGxVjLnjHGGcwjdxILgqqg/UrB0
+	 X/6dKAyUfF1K8u4ybC7ts6FxtuCp8InUmAzJwdgYf4IwFQF1SNNPsOiurbiudiwy38w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530946;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=/mR0blHC8ld6ySdkwcx2sKaZ8drEoqLMrMSKhlhAtqg=;
-	b=yrz3bbxf67gDLibDNrzVbQrvLsCodAqWEA1y4z2vsww48y1XPnNapRnWRGZ5fcX4wVN7
-	 jlRrTOj70cbxvOrpRRGCk4v4TwbouVU7r7uIXlPjD/nvWevETtBLr/5elK4DCxlI7XaU/
-	 00akvGc/PU6k3ZYTA7z5iqDd80i0FA5iW0U8ybm8jlSfnRQNmg6QiznRL3ESmrL5bAQ4N
-	 gS3nLyihIVSQLol6IE4/NC2EEXXpDDue7OPAQm8cxywbjtr6KN0lG8r6FvDcL3dxwDuJv
-	 tEZSRuM9wH4fyFLR2eMgq9FGP5y/K4uKnNFxuBJe7mv197RHO0I7Vzml5PN98zBebbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797533365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=TAD2oc2onS7DSTLJSifcBlY8UEib6DfuYHBQddU5nbk=;
+	b=y7GBGCoZk3SyQIUC+Zi1O44d3nuZznzmL9Z0lMb2C61HKVfLY2b8qwuRQJY4uXkQdfz9
+	 LvgTG1K6/yiUM/SS+pUgBSRCOB2D9K2O0+/m7GbrrUtcUppUJngLViBjHIX6FFEFxZmqk
+	 I3HzHRgm1mFZnF4/iBBK+dVVQ1qbKKiA00zfomzmOY0TPWdkwRMN0jcmEUKgLK6qCglAP
+	 xkWdIxIEPtgZ9sewXv8VQ+nWlxpItiGLov+RxDvC51w97tdA/f1vc3umyuMsbBdmonHcI
+	 4bDzfpTgSx+fH1Ru1XJxXocmht1HuzAYob1TvRRboA/OKcxodXFqwvG0tnc4ik8/ZYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h78QMlSy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gGHR7tvh;
+	arc=none smtp.remote-ip=209.85.216.69
+Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07C99606A31D;
-	Thu, 17 Dec 2026 18:09:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71BA1606C966
+	for <linux-efi@vger.kernel.org>; Thu, 17 Dec 2026 18:49:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71BA1606C966
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h78QMlSy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FFA21F000D9;
-	Thu, 17 Dec 2026 18:08:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797530945;
-	bh=/mR0blHC8ld6ySdkwcx2sKaZ8drEoqLMrMSKhlhAtqg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=h78QMlSyH2F8jEiBYMrtxOvtZQdbKfje3mH2L3jiffEGIGLSLYyi9l/8vQpDBEFxT
-	 OYtVDhFuhpWplgwZbGZm8XdfdVtpqyCIoBdxAQQd4ZthUgeME01j1uuKMDZ1XmMAzI
-	 4klRblXEQ4h+rCdHOvO/oXW6IDP9Lqusf9+IRJfj/p/2NQg0hHv3JhnB5Kzuup0xID
-	 jhXHqhdL8oPmDLGqQwYBqJNzSZoX0ZQt10Egyhq5yNdn8tbdaObolmziegO83u1llj
-	 1R36yz3WQJoXr7K5LngIIRd2NY8fVqjxWJdi0Z3JAw4PthxN3wjD4Q8r0FRavMjVDI
-	 OHNpOFfZe7fDA==
-Date: Thu, 17 Dec 2026 19:08:53 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Chris Mason <mason@kernel.org>, ljs@kernel.org, linux-mm@kvack.org, liam@infradead.org, 
-	vbabka@kernel.org, rppt@kernel.org, surenb@google.com, mhocko@suse.com, 
-	jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev, oleg@redhat.com, 
-	kees@kernel.org, peterz@infradead.org, mingo@redhat.com, juri.lelli@redhat.com, 
-	vincent.guittot@linaro.org, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
-	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org, 
-	hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org, ilias.apalodimas@linaro.org, 
-	tboot-devel@lists.sourceforge.net, linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
-Message-ID: <20261217-tannenwald-medium-elegant-b8894a080777@brauner>
-References: <20261209214808.21440-1-mason@kernel.org>
- <5a40575a-3340-4daf-a711-f702f6e5f8bc@kernel.org>
- <20261210104516.95c9db0b756099b8c0d9dc6a@linux-foundation.org>
- <7b2c23cb-12d3-45ee-8235-81bde37dcdbf@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gGHR7tvh
+Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b92ffca1d0so1013277a91.1
+        for <linux-efi@vger.kernel.org>; Thu, 17 Dec 2026 10:49:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797533365; x=1798138165; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TAD2oc2onS7DSTLJSifcBlY8UEib6DfuYHBQddU5nbk=;
+        b=gGHR7tvha2jvgmji7ctEM9nN+zmL11hxbwRgxfr9WxFAEeQbi2wQ65SQF+N8Jw4XLn
+         /yJvZzAL2gHqqbM35QRi0vTLyHpS85luShGNFF/1YBrCQyfUFJHqkPHwpe/O7x6KiRr/
+         27JTjhLGsyDqW80TffueVMHQtPm2E9/hrZplZSrKVDco3HiwRfGRMsMnqD9LPHfzoPy3
+         gy7UEPd+hNXPN3g6MAkUPByAvQWLR1dMKJAuHjm6y+X34T4+TgkPW7098iezw/wlfInm
+         zdNG67NXrTaZP9UayMz3+fRuHeZJBH5WWiftGjyp1FdI1TwrBAZfEiItzSjMPR2PAwRg
+         qIDQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797533365; x=1798138165;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TAD2oc2onS7DSTLJSifcBlY8UEib6DfuYHBQddU5nbk=;
+        b=xmUSPlMEHsWVloQtJ+IKeiQzXQ6YdOxFhGcj35hXITdV67x2B0bI5irp+xH2vbVE0M
+         BQcZWtp8XasCsTd/GxJXwVJztRf+hCBZVih1dEHF3+HuwJq3sNfZTKAlGm2NIZ+OQOu/
+         lchU0U2EvVyIxbYnG2H2Z0o1gcLQPOu/zJ644EBjBqI3sQzcN5f4I2+aNOuD8b5TAOQw
+         r8V7iu4fZMxAACvjs+5G74yqZhjRE4areiPZCN7S6KUWAbMk+gGX1wXBkyBLz+IrkGr0
+         M4PXcItmi4jTQso/1xhUAjKc5z57jzM87pLlX1P3fJLjRCv/GcJDwvvmrfsBaynUOV4i
+         a9Hg==
+X-Forwarded-Encrypted: i=1; AL+hErGfPKo6hsohYzLsUEEwUquiSxpL8BuHhp6zgVU174Y6ihOClrKhHrOLskNLYtVe3zhZf/WL1fI0ReA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHw+M5f7gndc8c0GxevY+83l3/GZQ0ihGVQpVjLwx9ER9VXZxLF
+	p6nAjxweoO3KzkjcyNe9p8BLMAVPCSUR/0O2nWs6qkTx9IyXzoolIk9JrzD+JY+HfXuhg8+VRBW
+	PGQpK7xbxWUAV5Jo9t0RWyPkiOhg51aKVNQ==
+X-Received: from pjvf4.prod.google.com ([2002:a17:90a:da84:b0:3a8:8d0:61eb])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:3c84:b0:3b9:60b7:c27d with SMTP id 98e67ed59e1d1-3b97025706fmr1801671a91.31.1797533364726;
+ Thu, 17 Dec 2026 10:49:24 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:49:24 +0000
+In-Reply-To: <20261214082235.52793-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -68,66 +78,38 @@ List-Subscribe: <mailto:linux-efi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <7b2c23cb-12d3-45ee-8235-81bde37dcdbf@kernel.org>
+Mime-Version: 1.0
+References: <20261211101644.1859654-1-zhugl3@xiaopeng.com> <20261214082235.52793-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261217184924.1358144-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2] efi/cper: bound the CXL protocol error dump by the
+ section length
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Guanglei Zhu <zhugl3@xiaopeng.com>, Liu Weibin <liuwb@xiaopeng.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>, linux-efi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-> > and if someone is permitted to open that
-> > many files then they can blow up 32-bit counters in vfs (dget(),
-> > mnt_get()).
-> 
-> The dentry's are per file and multiple ones can target the same MM. But yeah,
-> maybe they need similar care? @Christian?
+Hey Guanglei and Weibin,
 
-For dentries we have know about this for a very long time and it was
-never as straightforward as just widening the count because the spinlock
-and the int share one cmpxchg'd u64 and struct dentry is exactly 192 B.
+On Mon, 14 Dec 2026 16:22:35 +0800, Guanglei Zhu wrote:
+> From: Liu Weibin <liuwb@xiaopeng.com>
+>
+> cxl_cper_print_prot_err() dumps the DVSEC and the error log of a CXL
+> protocol error section, taking both sizes from the section itself:
 
-And you will all notice very very quickly if we just widen that. The
-problem is that our unbounded source used to be trivial due to negative
-dentries. I have patches from Neil in vfs-7.5.lookup which changes the
-rules so the number of children no longer touches the parent's count at
-all - something we've done for mounts years ago.
+Good to bound cxl_cper_print_prot_err() against length. A couple of
+edge cases in the new checks:
 
-Other sources are references per struct file and references due to mount
-copies. Mount copies cost twice as struct file in terms of memory.
-Practically it's limited by RLIMIT_NOFILE, file-max, and nr-open. Even
-with that completely lifted you'd be looking at 1 TB of files to wrap
-it twice that for mounts. So I'm assuming worst case: every unprivileged
-user has no limits whatsoever.
+- In PROT_ERR_VALID_ERROR_LOG, prot_err->err_len is still unchecked
+  against sizeof(*cxl_ras) or length - size, so a padded section with a
+  short or zero err_len still dumps all 88 bytes of cxl_ras past
+  err_len.
+- In PROT_ERR_VALID_DVSEC, checking sizeof(*prot_err) +
+  prot_err->dvsec_len > length directly would avoid relying on the
+  caller to keep length - sizeof(*prot_err) from underflowing.
+- Verifying 4-byte alignment on dvsec_len (or copying cxl_ras) would
+  also avoid unaligned u32 reads on cxl_ras->uncor_status etc.
 
-TL;DR for dentries it's not a convenient "just widen" it but the problem
-is a little less pronounced and we're fixing the one direct source.
-
-Then:
-
-(1) mnt->mnt_count (per-cpu, 32-bit sum)
-   Cheapest unprivileged avenue: files open on a mount you own in a
-   userns ~1 TiB and only if all limits are completely lifted
-
-(2) pipe->files (unsigned int)
-    Cheapest unprivileged way, cost: FIFO opens ~1 TiB and only if all
-    limits are completely lifted 
-
-(3) inode->i_count (atomic_t)
-    Cheapest unprivileged way, cost: tmpfs hard links in a userns tmpfs
-    ~1 TiB the shared anon inode ~2 TiB
-
-(4) sb->s_active
-    Cheapest unprivileged way cost: 2–15 TiB
-
-(5) inode->i_readcount
-    Cheapest unprivileged way, cost: 2^31+1 read-only opens with similar
-    costs as above.
-
-(6) struct file, cred, pid, namespaces, ucounts, fs_struct, files_struct
-    unaffected
-
-Easy fixes - even though it's unlikely to be a problem - for the
-non-dentry case: s_active, i_count, pipe->files and the mount counts can
-just widen without incurring cost (at least on 64-bit).
-
-Now please all go away for Christmas Holidays and leave the LLM
-spectacle alone for a couple of weeks.
+Thanks,
+Priyank
