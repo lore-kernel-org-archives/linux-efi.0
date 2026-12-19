@@ -1,75 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618490;
-	b=sQB7OA3e5RMxUrbinC11m7J0vUvYMwwLDwnrlD5BukjfXz+dOyof/Yi8jvrRASFnS/6r
-	 nGvTsWD9UrTukPai4blzHd0ulyt2XZZr03WpmlBp+TjZIMQQ48Z1vOoPNDKpBP2FrlfWH
-	 vhwZNjqIkEATq5UJsE43Nv7Oksohfg2icjJ2K5220ztJWHzwHnY8mY7ix38rw12q85eBu
-	 ERzex879WbwlGUu8Mv2xiUCvrKqnpYCVOhXbfTdZtjnsadQK5JI6fUbDuGtrEeqcKHCkY
-	 ApR4OH4QvzF7yAmVIPuyIwC8C13I3hZ5fcXsbLpyNPwX2s0E5cc5I3DCS1JTXQHMagg==
+	t=1797668561;
+	b=KvorbSihasd4Mr5m+8wS9tLoytV5XkBqCdk3yRKXH8A2nRnMqyiVWR60fM8EmkON1Aru
+	 FQaXlVyJVZa/mYx8n/DpioWWAx/nCUWFrnlVuz528zalgOP1Iu0WHGIa4wtTdWmQfWZS/
+	 fMBP9voFoWS2epZkgpt/eOqKUcz2e3m5+Xf9xRALhrPuJCoTzcQsXlV44enmt6o0ypTJe
+	 sdZnf26y8uuQOCA+sBr64xn2/AO4/f8taip15iCmyiAG82O2kM8kKntH5Ylchh3Dgh+86
+	 EgT0qDpZD0b1RJcFS45QoVLqY6BnZZuWO2CjJNFo0q0qvxUr6qXGMiT4hLikiZpR1Dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618490;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797668561;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=633Dtm5AD+qDT2YV0B6BtY8obrGV4wAP1+ofLXDAwVg=;
-	b=AQbi25J8rL7zZd2qwUZ0/KfxA+YV5wBzb4j30b8wMR/77g1exHni434BJ7GrVuTG5xjJ
-	 WjRhj/WrW2oN4TpqtH1mEUNLrM0iaKy/U74uYtA455RkwpasylWK5JCq2TYg5QzCK181S
-	 QqlBKpId9HYCX2o09ovTlTbcjMhct9EGiXO1S0Kmk2NwdtadG4riwVF6qr/UmrZTv9Usp
-	 q9vX5O8PnMuWmhQMBBUAM2SsIF80xRAgfPsdmJgGN5avHDXPTkYduu0qzj4dtj1j1BmOJ
-	 A8NiYG74DWKlFSAXGYvwTLIbDlgeTU2wgqQTYebNqjt+Lfsdy8tzDyPaXEYzTVJ748g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5jArMK0+0OK29sS0B/5UsVSlBD4JJFGZiew/DFMVsnk=;
+	b=kORWfyfLjFX1IYY7cJJbrpzrXMhHjIVENXVeXEepb8Dt+ZT3TOX+OMlqKKcJIQGNzSAD
+	 9me4r6kDGhFNERFul4zvQ5BjNZm8hfxk9kzY27zFp3DD3JXTYIDQjalH0wH/6SOVsSFQI
+	 erM6MO+DjwMDx5NV7/YGaVI8Zto3BYcRI1mtfwkghsdNHzNN5XUxcq6MG6zfI0x3r06kR
+	 WvYcLf+COBkUPaNrraJ82dlJI7dzV2dM1DBdLmp0+FD4JKBaj9BfNhw9rPRBO9SRwtyKM
+	 +RPPlyrKh1fVaApSG1ICfveQht44P6BicRzAig05ZyAeGQS4i7PwBdA8cT0QeSccWHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FFRQfkfE;
-	arc=none smtp.remote-ip=209.85.216.72
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fCI0gooN;
+	arc=none smtp.remote-ip=74.125.227.138
+Received: from mail-pj2-f10.google.com (mail-pj2-f10.google.com [74.125.227.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAF2606A698
-	for <linux-efi@vger.kernel.org>; Fri, 18 Dec 2026 18:28:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EAF2606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54786606A32F
+	for <linux-efi@vger.kernel.org>; Sat, 19 Dec 2026 08:22:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54786606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FFRQfkfE
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b99151950fso1315909a91.2
-        for <linux-efi@vger.kernel.org>; Fri, 18 Dec 2026 10:28:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fCI0gooN
+Received: by mail-pj2-f10.google.com with SMTP id 98e67ed59e1d1-3b9893509f3so871472a91.0
+        for <linux-efi@vger.kernel.org>; Sat, 19 Dec 2026 00:22:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797618489; x=1798223289; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=633Dtm5AD+qDT2YV0B6BtY8obrGV4wAP1+ofLXDAwVg=;
-        b=FFRQfkfEi/L2iVOVKoDKyGgYwxnFK5qBTHDnkBBWKrBokL9yBwn1EhuW7s15yX7Rto
-         TkBwuxfAldffp2wlo+2g3bdSZfFLrkkwqw1w4VOlTBZ8JTwr1tOn3fOhY1r0DfCGwsLI
-         VPjMdxAz/oSrzwXy4ntGUfxST2nlcyMqFZfdIwd+KWzGauBu/uSb41B1jxVsfqXiu5dJ
-         dGSK2lHpvMO8oYU0SK3hmhHoNeOFyWW27OVflZa9ShLNAIFkSDCG+t9cxpcQBcl2vWhV
-         JdJ7HBgbYnt1pvZ1er1Ih2vNAySgMj2DW6ZsQnEQJOJGlkgC4W7a/HQ0KHlWjzlwxjxs
-         DHIA==
+        d=gmail.com; s=20260707; t=1797668561; x=1798273361; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5jArMK0+0OK29sS0B/5UsVSlBD4JJFGZiew/DFMVsnk=;
+        b=fCI0gooNtfKz1mZOIfv0E7tfBXJXNr+4tP0/fEq2NYAtlOx9qQ4u2yR/pT3JwuwAqR
+         Dz9sfN9Hgk6CfEExcQBEo4cLEt/CXd+BfO9eDhpEqyZI+RwSuFHGnDXJrMinulHQ/uny
+         J281gtsQ1f+ix2VryCyAAsez0i1YHj9JvSOebYC0oVTmVuh1l9x7kuKHC50J+5g5K+qw
+         MbNRA46FtByGHBh+czQSHFQ6YnzWm2ru7ZBVEsGAhCOKQvBwT4UtnF8MsUC2m4XYo1eS
+         4qn0AUR4QZcSr3J8/ioZ5cX6BdD9odOxR0g5luEsfl0adnpGkZtDmYV8Fs+yUEZRYz3f
+         tXVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797618489; x=1798223289;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797668561; x=1798273361;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=633Dtm5AD+qDT2YV0B6BtY8obrGV4wAP1+ofLXDAwVg=;
-        b=s8YYbDWPX6E2d1jBCQ15ZtMRsCvsl44uQ8/ULb3nmv38JOyoZIKxS463vZ7A6KDEjL
-         S1Fmtywl+vKsDvEID75HN1IdJGicAWC1jAh16wyvBSZJz3HFNiAZm1BGI+Pt1SrFmYP0
-         SYzI4YWtQB6iQE/sVpcCx6E+Lm4/naeLtXg8VvLHLJYmmi6wLMXipqcxQllfGc9kM9em
-         WMC/6KEycIgdVveI7OUJ5pROLAZiIawvXBWdq/A+2b34FPwSzdhb/wIAkllUUibb/s2K
-         0H1gE5g6kZdUw9zjC6sSJiSn3HhLM9EuXZ1ewznwKKKfoGAgFgoDVM5QdHmM/QvhbHxE
-         CqNA==
-X-Forwarded-Encrypted: i=1; AL+hErGDEt1gjCvjwyn2BjueDbrvZhZsUkAP9z5R0/AH8l+sFq0o9EAOEXGVlKsuiZnDuyRI0u65+QFStjc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uElKVb56gJkNVYXNuqVBSiYAcNKvuCQAp+A+iXIyo8k7DY3efx+
-	cEUkCtfIDlJI0pMqrXPsue0SFK4KK6g/W3TvQWNg6KWX8MfmLh65Pk472qrbTk7FnFb+6fZBQze
-	hZdqqfAx810Q09rGxKcczzgPfJrTPKPCOcA==
-X-Received: from pfnj22.prod.google.com ([2002:aa7:83d6:0:b0:8bb:1b05:dd2a])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:3987:b0:3b5:a3:442c with SMTP id 98e67ed59e1d1-3b98f6b6b0amr2976682a91.48.1797618489407;
- Fri, 18 Dec 2026 10:28:09 -0800 (PST)
-Date: Fri, 18 Dec 2026 18:28:03 +0000
-In-Reply-To: <20261212-efi-runtime-timeout-v2-1-3c0bfb283d85@meta.com>
+        bh=5jArMK0+0OK29sS0B/5UsVSlBD4JJFGZiew/DFMVsnk=;
+        b=NqdpHcSe7Mvfz5e+qWr0z3vefInSXgtu7R7+P4m9Zh1g5FWlTC4OsjKAS2bxr7ftoL
+         d8rHgtkqviiTLFGzD/9akSmFYpSZAbVlBV6eawtU2fD1GJmXTaosPKcQBUIFHaJ2HE6T
+         iGT5m/OABfp/7AUvW7b46A1kurFFhvcST2DSAGXMLy/qVqIwArr20N59w5yOA+xa+Opv
+         Mz4U9p01K3JD3cBg9iXpLXsAy3Rdhd1ePaBkS7NlVwRQkiv/NMtbjIit0WkTHcvD8hRu
+         gjRGmEydUj0XfFocsZZ+JjnaESRqXAr6LcCTZuYvt8eI0rfbUYwkN7u249guLRN8FSL7
+         xnEQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKPD/Oi4lcRuIbkjUyQcgHlqCpRJt4T3TzZSe0W20IWkhcXot+jQziFPlQhyQLEYNrNWCtReOXjyw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGE2/y72LP46l2oOlC+Laio7mbWObKSY/Bc1jBvTi1lvDdaz6HY
+	bmnBlA5Ehmx/8XHpk1LY/jY+1AQKoXMf3BtjhNT7rm2fBr6Qd80DXJZg
+X-Gm-Gg: AZFdTZdRo6esFnStRtWoZwa/wlK0crZnzgJaASO1xv2zr8FJXg9A5f06YXTbJDGqGy0
+	Sz4cp2vzqwlw0i4cQxGBEvuf2lGWrEQVXVrZ6SNs6o/VmPybsfOg0eHsZF5c9eIADy4zcvaeTpM
+	SCXayiDYowp/VL+VAYsg7wcDM19aj45Uw0lz7FB84HUZR6tpjeWaplJlCuVfhHHrd475HyFgQUq
+	OjIPET4q0LMnV4u71HQH1JSvlFUtZLvaMP6Gs12oCmqmiJnmHV5T+KAqgfc8S5eaQVYKIxD9tDe
+	sUy+zq4SswQizs5ToolocKGI8VVgoZDC9tgtwgxNOg1D59C3cNs7L82gMTWaPlCGzn1NNwCLv9O
+	geQ2tHZcSQ7Dh+eVHeotQCOqy4iuMxEjsraZUF0w2f6HbH7ZBVT92msLtkig9GnjSTEzck6hP3F
+	7ahqWuvN3t9gDbgCA0shm/Yog6VAG0R2oQRJ15V3Rq4JDEhwg6Bys2exbJstpdPcpVuX9oJ8sHh
+	383m+ih4L09IbBWgaHEkS1fumxqeZw/L0IrIxtazcQWKKQdOeNzkp342DRioDn4V9Ui0uVo/tIU
+	p9k1Q9a1306VpOPlXu4MEAvnFzUZh2D961C3eA7C79km7+WveFSkryWaSXw=
+X-Received: by 2002:a17:90b:440f:b0:3ac:450b:164c with SMTP id 98e67ed59e1d1-3b9b4249f14mr974490a91.47.1797668560695;
+        Sat, 19 Dec 2026 00:22:40 -0800 (PST)
+Received: from amax.cluster.local ([115.233.223.43])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d35136esm954805a12.27.2026.12.19.00.22.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 00:22:40 -0800 (PST)
+From: l1za0.sec@gmail.com
+To: jk@ozlabs.org
+Cc: ardb@kernel.org,
+	anisse@astier.eu,
+	linux-efi@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haocheng Yu <l1za0.sec@gmail.com>,
+	Yihe Zhang <l1zao@zju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] efivarfs: initialize statfs ratelimit flags once
+Date: Sat, 19 Dec 2026 16:22:33 +0800
+Message-Id: <20261219082233.735061-1-l1za0.sec@gmail.com>
+X-Mailer: git-send-email 2.30.2
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -78,35 +98,40 @@ List-Subscribe: <mailto:linux-efi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261212-efi-runtime-timeout-v2-1-3c0bfb283d85@meta.com>
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261218182804.2255233-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v2] efi: Make the runtime service timeout configurable
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Atish Patra <atish.patra@linux.dev>
-Cc: Ard Biesheuvel <ardb@kernel.org>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
-	Breno Leitao <leitao@debian.org>, Yeoreum Yun <yeoreum.yun@arm.com>, linux-kernel@vger.kernel.org, 
-	linux-efi@vger.kernel.org, Atish Patra <atishp@meta.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hey Atish,
+From: Haocheng Yu <l1za0.sec@gmail.com>
 
-Two things to look at in v2:
+Setting ratelimit flags after every rejected request clears the internal
+initialization flag and replenishes the budget on the next call. Set the
+message flag in the initializer to preserve the active rate window.
 
-1. In runtime_timeout_store(), clamping `secs <= MAX_SCHEDULE_TIMEOUT / HZ`
-   lets userspace write values above `MAX_JIFFY_OFFSET / HZ` without
-   hitting `MAX_SCHEDULE_TIMEOUT`. When passed to
-   wait_for_completion_timeout() -> schedule_timeout(), calc_wheel_index()
-   sees `(long)(expires - clk) < 0` and expires the timer on the next
-   tick, while `do_wait_for_common()` loops and keeps re-arming it.
-   Bounding non-zero inputs to `MAX_JIFFY_OFFSET / HZ` (or a tighter cap)
-   avoids that.
+Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
+Fixes: b2326338dc68 ("efivarfs: Rate limit statfs() handler")
+Cc: stable@vger.kernel.org
+Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
+---
+diff --git a/fs/efivarfs/super.c b/fs/efivarfs/super.c
+--- a/fs/efivarfs/super.c
++++ b/fs/efivarfs/super.c
+@@ -96,12 +96,13 @@
+ 	storage_space = remaining_space = 0;
+ 	if (!sfi->mount_opts.nostatfs &&
+ 	    efi_rt_services_supported(EFI_RT_SUPPORTED_QUERY_VARIABLE_INFO)) {
+-		static DEFINE_RATELIMIT_STATE(_rs, 2 * HZ, 5);
++		static struct ratelimit_state _rs =
++			RATELIMIT_STATE_INIT_FLAGS(_rs, 2 * HZ, 5,
++						   RATELIMIT_MSG_ON_RELEASE);
+ 		static u64 storage, remaining;
+ 		static DEFINE_SPINLOCK(lock);
+ 
+ 		if (!__ratelimit(&_rs)) {
+-			ratelimit_set_flags(&_rs, RATELIMIT_MSG_ON_RELEASE);
+ 
+ 			spin_lock(&lock);
+ 			storage_space = storage;
 
-2. Because wait_for_completion_timeout() sleeps in TASK_UNINTERRUPTIBLE,
-   raising the timeout past CONFIG_DEFAULT_HUNG_TASK_TIMEOUT (120s) or
-   writing 0 will trigger hung-task warnings (or panics with
-   hung_task_panic) if a runtime call actually stalls.
-
-Thanks,
-Priyank
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.43.0
