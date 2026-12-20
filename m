@@ -1,98 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797759413;
-	b=uCAfJqUwUvyBJejXgON9hrAFnPqAANljtz8/giedt4hjzO7XxXA/WVvDvWyOBPyVFQXc
-	 mXN+ZUkI/6Qq8KoTtKKy0xbp76JKy7zAFBf6x5ET0KIzZGbm4XHWH2Qgwe+EX2G0yV3ZF
-	 wMAnViUJoF3ca7QYGowYq7I3n1c5t/SoaWipP8LbbM1A1RS+LWC0QpCklxj8NCPQ1BkWD
-	 IE88KtjhMyAJMbgxCoA7x5wZOfeDb0dI7K/+R0XLVBW/vIijScAEQLQrXYRoMtxC1u+Rg
-	 zJUV+c23Si1pBZF8ftvwRe7nJpE1H+Ai24OMJFIUbluhhyPLzK6I3sCO7fU7vWgFcjA==
+	t=1797761306;
+	b=vOElJsWrMrByKQCisgeIUJXYslySrh4u/v1LtKBy6+Gu4UyvksWnun+1hXQ3Mg3fcWWV
+	 AquzC9Nmn7BFP5K8qirWSHTwY5o70yOjy7xDAhG+KpSUsdZVeyF30NhUV2wCsX0jFQYd4
+	 o5DjAIYnBp+gfUKBESmyO/+cW0Wez2t4wnNw4ZeT16iHMOmMAGKZ/EB/B8EI0aIUB6n0B
+	 pwzE7AFdrB5u/l/PkymH+4Yi1TXzGr/dN++MBAO+XICNG5xUHzDDP+vUKFo8zCwBaVP7N
+	 X6dIKErgRQX6eBFlgkselqLI+HZWwI+GzSjkvEzot7lZ792RZZowqUQFHppImDFsU0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797759413;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8mGrd4e0v78V+zPJfak9YSwHzOY//hIxPDw2+JknVAA=;
-	b=JYyil8g0Qnz9qSn4Te+c8mO3fSEoWomXejzsKZo6jPzMMTtJHic/REl3rMLRGT/+A27g
-	 KXuUqZlOT43uZPhdlgrHgf5uWunCeq0FstWLsSxKVZt4DuGeHBSrZjlTmB2ggOsaD1KUp
-	 a2t+BVPMS4oGlqcQa1tFFmkwScSd5XZgQ5TM5S69LcKutlvlW2kPrKEmf9N5/olrVzV0j
-	 oWdh7HUuFxoK689hP1huASIL4wOq7vLvURMxfmt70PmeNZeZsQ+yQKI+tVY+asG976uGZ
-	 fad5fxYJaLafeamZeSBpH0TzjXrd/PxUIQ5Ol64EvkCx+1l52OnvT1N95VPtmu/mr+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797761306;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=TMOx4BkP47SZWwFKFRyMz2TgPWzLbn3tT4ylW6LxSuQ=;
+	b=5ZENZRevWBKGm/u6FsPDNz/8O+zMO9DroVH2ybLohGd8tnUYekeyawq/fSBelxdC8NTD
+	 M8ePCF/3VrYYolTMXJ0Snm8R/RyOYKcyEby934a5G2d3MgOxedwrG12/0pjPIQ91nKMdK
+	 xhlMQr4BNMKvCb+ZDsgkeinLbsCwVWSEicMZ7sgYqYW5yWlOQ/N2cPTT3uNwRlYwaEb6+
+	 VUfBwYptQPQnq6VQM4kxEhfEWZC6YEVp5CRzZdsN9538mHWQdNS5jp058qjJOQmj/UmKm
+	 03MzwVrFaApSBeajQUYw1IMjeLB1Xt26r3xP+XxnnSsK3UQVLNmY9LaDz+4tceO2fAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="PCyV/rED";
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfiFBIRU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9991606A32F
-	for <linux-efi@vger.kernel.org>; Sun, 20 Dec 2026 09:36:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9991606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68840606A31A
+	for <linux-efi@vger.kernel.org>; Sun, 20 Dec 2026 10:08:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PCyV/rED
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8f23caebb97so1160126b3a.3
-        for <linux-efi@vger.kernel.org>; Sun, 20 Dec 2026 01:36:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797759412; x=1798364212; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8mGrd4e0v78V+zPJfak9YSwHzOY//hIxPDw2+JknVAA=;
-        b=PCyV/rEDpQYNQ7P54gjAw9sSySuow3LOy4r7/BhWFO0CYqBnm+3CK2L/98A9HfhWrt
-         S/otHgXOW/yW3UOhIxV3Ii6tN4/QnqXMMiUhLYdBiLuUAHGXbieS/elumu2S2ALmluiF
-         hN4Woa0aOZ47kFT06aXXLp8rFTtkE7LKPJGtj2aSNXnlr1az+fjjwmSLMgvp4H6NCRMj
-         reiqqxDC8xtAMtjNDCa3Od4fTD7eFVp2lECjiZUWw485UIEEW+rRjixoMVq0juxPGLiI
-         SxFZxp4IvimvA5px2ebMNKCX/UqhlO9se8LchUMLuuAcR1d3XbGx+kFAyuzEFpNGhFcJ
-         NgqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797759412; x=1798364212;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8mGrd4e0v78V+zPJfak9YSwHzOY//hIxPDw2+JknVAA=;
-        b=2BVM2VjgCuft1ODZT6KVyVwDf6SS0j6UCDFWM7dDMesWQeX1Lec3IzGbqcQvx6szVs
-         OKd7L4XuzyGbaoGruZ4aV90LgJum59uSloGR8AmI7OjD/eTqwJlgdzVy/DlsP1Auf5iN
-         wr9b5QNVtZcNKf+bqltFS+vUtInYxS1ot/wKxDKDplmjthUWkni/4kqgtHDhwPKNyQem
-         DFSVCxgfy2QyVHOJWkKG5glzsJ4l2kiESCDOpeHtoFjXUvSxDU0CMcPLVmkbTueOv3HK
-         xQHXWgmXEsoZNN/egSkxpmaRugHes9rOFQrg0y7XYGrSlCWMWrhQIpvVYk/UaqDKvPH6
-         P7uQ==
-X-Forwarded-Encrypted: i=1; AL+hErEpjIG6pG6CbKEGQqZXcI5cP+urvsXaBiTQDBY4D51bRM9gnzLup9lq8rEv8wv3/M282ZPQtf+TVJk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZvPsMoesb2aCGHadPXs/JQVqzLn54q0U4EzKcqz3f/XUXW3jX
-	wso31mXQh0OaSo9YIWRWDim/Tc0zylAK0dg4U4kp3+0IGoID4mWPA0FV
-X-Gm-Gg: AZFdTZcZs5FK101yoEK8W3MasXaqZUJ2PlA+zMc5b4aRPI6gUagAtAB10B+ixfqmW4k
-	YsfjrywQQWDyW6UaEYU2h30oNwvhiW1FcOmt7E24fk8tSd7vopKA/ObDRsE0WrtuX6Rb+Rt9dgo
-	uNQDj8naqnsJb1Dx46chqMC0WN1ufWrSjCxDHjYEBRS/n2GS205TNwFAhRtTzNZhZxwSnaa4ga9
-	wFK416cmnNT8QeMerGWXweGsqf8331pI730HbGxRaCaOeuLvCkTXzE8FRGBQBytrIujAUqRy0ab
-	wUO87aYNTp1ACsEpAEa7T9m2jtHFLwf76Ifv4bEa4xZRgU6wdrCeMYEtXzKc1DOTG7DOcIIGcjM
-	lXezSiGDgbr0fh41Hh6fMbZuXfeO8+SzHKZMDYLzWRofG02wcKevdwnpvxT0t2xgf0l4bk5pHcx
-	Qw5GcVhtSo3Mb2l0lDuTuSwKSTraVUX7rLQ6Wom/giazpA/b7+kFedGmU5GbLdGnX0lxtx7jTLw
-	Sa8tnw/WJm1lqzj+Q2NCXN5fOHdBP/TerxfObdauaVq7xwj8eKKcq2QjG6L5tLqgVxKBqHfdIMP
-	CleDXCa9RKyaFrxPLH3TzAIjJnoxEZYXp3JMX09OaO709IIBFHmj0vCp4Yo0E3wLZBr93DDgEi8
-	qqA9pew181Hr6o9P8fU8=
-X-Received: by 2002:a05:6a00:138b:b0:8f2:3b60:ff6b with SMTP id d2e1a72fcca58-8f2460f9900mr2841746b3a.23.1797759412151;
-        Sun, 20 Dec 2026 01:36:52 -0800 (PST)
-Received: from localhost.localdomain ([2405:1202:e10d:a400:c9d5:6084:9df9:1183])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24628adf7sm2848878b3a.42.2026.12.20.01.36.49
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 20 Dec 2026 01:36:51 -0800 (PST)
-From: Haruki Maekawa <mahaerukakiwa@gmail.com>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	linux-efi@vger.kernel.org,
-	Nathan Chancellor <nathan@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	linux-hardening@vger.kernel.org,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	llvm@lists.linux.dev
-Subject: [PATCH] efi/libstub: Mark the hex digit table as nonstring
-Date: Sun, 20 Dec 2026 18:32:05 +0900
-Message-ID: <20261220093205.29219-1-mahaerukakiwa@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfiFBIRU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 90C9B1F000DA;
+	Sun, 20 Dec 2026 10:08:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797761306;
+	bh=TMOx4BkP47SZWwFKFRyMz2TgPWzLbn3tT4ylW6LxSuQ=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=KfiFBIRUuPunsQHqap/tDXV6VYw4Uloh0KOTUZsKAPKGzdLz5r89h9juGNcdc8r2I
+	 AcUKj8ialQjDQWvrwDT+fhyZp+wnUVe2DNop9O+68ccD+xfkLqeeCs61yBp8SlaQCT
+	 CYG9ybiKWTvOSzDwmfnGH8ZapouvlE5ItG+Wn4oQwT6vRpUjqdJH0l8UUZLcd7St1L
+	 lHR8/WFM3hlieJ//gHAZhIgmZtHPbNs/MV7qNhpDybzCftgIjAgxth73drm/l/HiIA
+	 +UwSr5O1KkaLmarqPhKWolFd0jYzVLOEYS/fpmiFMzn9LozJK3yDETYWouY8ECeAdO
+	 Rq+fo4MaiIxhg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id D74F01980047;
+	Sun, 20 Dec 2026 05:08:23 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Sun, 20 Dec 2026 05:08:23 -0500
+X-ME-Sender: <xms:Fakna5Ntv0Y80eCbBaVGn1-HLNCb4ZsqvZUGL89r-WcrfyJ8NWSPuA>
+    <xme:Fakna2yNBnVQtnGIQItBWqHVJI49r7MdKAIezlg75ExUoNM9KwV92rsiotZfyoZKS
+    5dc1QB3MTd-xJChO95V9Y-0pq_IIqyH_TV-ATgKtEP9Y3r1bvderoNq>
+X-ME-Proxy-Cause: dmFkZTFs2QFj4D7Wlzu0VRSaS9uYnIhUaJK3ru+Qt0lBTDtaK6iSSFKGfCyKSFWPtggPx+
+    aSJAUpM2WU6e2MZDuUp/ij7zbJuLGRKS9AVXG1ceTSnbpO7CEWY0r8Rl4OhLdl5skFjSuQ
+    GWlEMNcDozRfjD2PhWgmW0f9854MQl+dgZtEXwQmoQcIx6Nwaa/EjkjTXJ1ztG1eRXUfOc
+    1ePSKJRn22tIxA0CHl51RsmH3Cx1RIsyH8JLuSS0v/bunoYcZgP5YQ6imcCM+3Z2W6k9wH
+    Imv53TS7+01uD3JPRre/y5+7xZw7+lshhRinGP+QWTePJHCPAIWkVpjnF9qjetxVTLVfm6
+    TzvSY0Qwdr81JNLshIoeR+zHGj3MrNfAyacl8JzasTITkLw044AFbxPEcYFXM8QkV/sfn1
+    ZSm3UqapEsRKsfI+b1UBph3IZqhxzKvhBny0nLb2ZAPLdQ/s3t7WPnyy2G7tdPO2+VT7oK
+    FQgrNhWKTXKRf/RE0Ls6O2ot6We0sJRzpsqxFb4hDrqDWPOoLl47aTy77uUKsYvMPrCa95
+    BObmFV8tOgolweBfh21VDVAd6qR2DlMS27NsfTvCZ/YXqqlyU3D2BONYh34O1O6d7oAvSv
+    zPE3ykiIHdUxwpzrl9BY9okPu9z/6M9yGNz13Re7Vct0zupUrtMvp26EZRvA
+X-ME-Proxy: <xmx:F6kna_yO3XsKk6gdcnoc-D_rJLxLPIi-T_J7VtWiSlXj9JKni7exng>
+    <xmx:F6kna_dZjuZcdzARcon5dJISS80qyevqAEPOUb0NiCzrf0h2XX7PNA>
+    <xmx:F6kna076nrofABKK-nrUxnO2tW2bCFdUHojNpMor8Ih6cjK8yIR8Vg>
+    <xmx:F6kna0It8xC1D1EfNnKVLSBZC8F-6_TTFtYrgxrnZdVO20nFHXyOOQ>
+    <xmx:F6kna8zUWZ6iB5BKJXar7wBl6jq-l74cKMYfS92ytxVm8d1AX1rnpNyM>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 8A536F80093; Sun, 20 Dec 2026 05:08:21 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -102,46 +77,53 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: ASbeg1xjMyEN
+Date: Sun, 20 Dec 2026 11:08:00 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Haruki Maekawa" <mahaerukakiwa@gmail.com>
+Cc: "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ linux-efi@vger.kernel.org, "Nathan Chancellor" <nathan@kernel.org>,
+ "Kees Cook" <kees@kernel.org>, linux-hardening@vger.kernel.org,
+ "Nick Desaulniers" <ndesaulniers@google.com>,
+ "Bill Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>,
+ llvm@lists.linux.dev
+Message-Id: <d9f537ba-a11f-40c5-bd39-a1ce9294a684@app.fastmail.com>
+In-Reply-To: <20261220093205.29219-1-mahaerukakiwa@gmail.com>
+References: <20261220093205.29219-1-mahaerukakiwa@gmail.com>
+Subject: Re: [PATCH] efi/libstub: Mark the hex digit table as nonstring
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-digits[] is a lookup table of exactly 16 characters that is only ever
-indexed, never used as a C string, so it is deliberately not
-NUL-terminated. With -Wunterminated-string-initialization enabled
-(GCC 15+, Clang 21+), GCC reports:
 
-  drivers/firmware/efi/libstub/vsprintf.c:117:32: warning: initializer-string for array of 'char' truncates NUL terminator but destination lacks 'nonstring' attribute (17 chars into 16 available) [-Wunterminated-string-initialization]
 
-Annotate the array with __nonstring to document this and silence the
-warning. No functional change.
+On Sun, 20 Dec 2026, at 10:32, Haruki Maekawa wrote:
+> digits[] is a lookup table of exactly 16 characters that is only ever
+> indexed, never used as a C string, so it is deliberately not
+> NUL-terminated. With -Wunterminated-string-initialization enabled
+> (GCC 15+, Clang 21+), GCC reports:
+>
+>   drivers/firmware/efi/libstub/vsprintf.c:117:32: warning: 
+> initializer-string for array of 'char' truncates NUL terminator but 
+> destination lacks 'nonstring' attribute (17 chars into 16 available) 
+> [-Wunterminated-string-initialization]
+>
+> Annotate the array with __nonstring to document this and silence the
+> warning. No functional change.
+>
+> This addresses one of the remaining warnings tracked by KSPP #385 ahead
+> of enabling -Wunterminated-string-initialization kernel-wide.
+>
+> The change and this changelog were drafted with an AI coding assistant
+> (Claude Opus 5.5) and reviewed by the submitter. Compiled the affected
+> object with GCC 16.2 using allmodconfig for arm64, x86_64 and arm; no
+> Clang kernel build was performed.
+>
+> Link: https://github.com/KSPP/linux/issues/376
+> Link: https://github.com/KSPP/linux/issues/385
+> Signed-off-by: Haruki Maekawa <mahaerukakiwa@gmail.com>
+> ---
+>  drivers/firmware/efi/libstub/vsprintf.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
 
-This addresses one of the remaining warnings tracked by KSPP #385 ahead
-of enabling -Wunterminated-string-initialization kernel-wide.
-
-The change and this changelog were drafted with an AI coding assistant
-(Claude Opus 5.5) and reviewed by the submitter. Compiled the affected
-object with GCC 16.2 using allmodconfig for arm64, x86_64 and arm; no
-Clang kernel build was performed.
-
-Link: https://github.com/KSPP/linux/issues/376
-Link: https://github.com/KSPP/linux/issues/385
-Signed-off-by: Haruki Maekawa <mahaerukakiwa@gmail.com>
----
- drivers/firmware/efi/libstub/vsprintf.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/firmware/efi/libstub/vsprintf.c b/drivers/firmware/efi/libstub/vsprintf.c
-index 7fd6589f4..4528041e4 100644
---- a/drivers/firmware/efi/libstub/vsprintf.c
-+++ b/drivers/firmware/efi/libstub/vsprintf.c
-@@ -114,7 +114,7 @@ char *put_dec(char *end, unsigned long long n)
- }
- 
- /* we are called with base 8, 10 or 16, only, thus don't need "G..."  */
--static const char digits[16] = "0123456789ABCDEF"; /* "GHIJKLMNOPQRSTUVWXYZ"; */
-+static const char digits[16] __nonstring = "0123456789ABCDEF"; /* "GHIJKLMNOPQRSTUVWXYZ"; */
- 
- static
- char *number(char *end, unsigned long long num, int base, char locase)
--- 
-2.55.0
-
+Queued up in efi/next, thanks.
