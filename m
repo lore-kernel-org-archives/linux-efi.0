@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797956258;
-	b=NYBSzGrCoJV9F8f0x1GyM98uAGu7lnS/BYzFF8esPswpBfVr1YoaOWLL1LtMum5KpaaT
-	 9tyUUhnEeJsWZE4oHRDWgf4idWhw6ggARrOLSV6JvA1RIcFQAPX/KdLYLsuv9hGgHj9lA
-	 cb+SrYu4gA5ER/o/BFFeWEko2A6E4lM4tFRpisrx132DkOGcVJtQvGZuCVGHrXgaVcVcn
-	 XjUEhgAJ3XRvraX+m271sjXz+ruGPt152CuLMr9/XoYldNKgg0wcopBxdui+ERmHoaXf1
-	 kfgE5YBewC3bp/MAftsk1sJFEPgEdDvS1Fx5e4dj4DqwAgR8l+4RkrnS770couHyo3w==
+	t=1797963873;
+	b=cDzb4w16gBmXpxUohR9TNnlRwF4OEVDlHQbJbAUKG/sm0ExFIB7YtzOewWGGJwquec5d
+	 K3Z0DwQC8jz0PZ0rHGPg5skmEVMM4cpyUonYR2MPKj3OqXUtHGY53WG5M0tyQY6N0lglH
+	 ttHH1j7lVHG1Mcvn2Gs+7Dl6YgzKAh4r89I4C/XBgx/GZ/jdLYOgevPc0mR4eJ8Vj4oFO
+	 SEw+8q37CF4FAPcQ/xMHtqZdqlybCuYh+MoBSo2cR1z+H2Z4T7WkdY9UZctDgBYNdyHl4
+	 lb5lh7b7mwsgjICJ+LnXdY5YUgEqVdHLD2O0n6v5dEZ3OtVozWQV6wCvLrKcskK92hQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797956258;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ciYv9hcpVbrcHLsa334QqpT0WWDIEZvQ9xNqImOMT/k=;
-	b=HdVbmomtF+DNqr7gpU4ms/bqk8mvkvXu+OF8wL6QTh9Fff9tGUD3nx5kxulIPotqbdQd
-	 1kA+MWNgE2KKYJi4tpnX1iWPN+rVoV6IKx4Ck0xd4uPXZ8y9chK3x92uy+boJYWyYH8Fl
-	 Gc0MDh0DsbmhtXtB3xN6bG/HAb+5zQ9e8170kyxcohcZp21DLotMdXmnRBzxcLOFtVDZ/
-	 GyCrXnJOlzbUgED+9bpC0S+Dgv6dK2iRHaKo9o8zalcfLoLgfwSmHv5Iso81mYvv1mvDG
-	 nFcbLMSeUrjq4pfBsqybgL7spoC0iJHBqvSnHNJnQ6QoiB9ZWcZZpTtHZkL8m9O7shg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797963873;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=KJ0AnbkyKvX/lYzcpCdIkv/JbfW2NHn4zL0yvv77sy8=;
+	b=SiR1UTkkHMQuaW4WL2zc5H4Iw2UO4madmD0TMma08YvOJ0u9TIMtF8yp3CYQYW3gjvI/
+	 gRpJlG2m3anJUr/PFjVF1tsh0S5mhQvK/AfJx/CHp/wAzKqATeEXnUuiCfqnx0K6xv2h6
+	 nDCfmLGRDu2AFUa1akZYKkgsmAVXdiu90ablJVHybKJW/wep6O3E1o0EQwdqHSBJtc/4C
+	 Ev/b7WTgcN6S6N/JqCt5vgpLbJVOY92QtOZpp1wLqHszFG/288EsiHlb7AqoUAFJwSNHd
+	 DwA1jEQac2I6mkZztmb2xxYlex+k8+iwZd+3QHytLYnTpKfuP5LMgwEmFUCMwUnuBWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mrgW8TDH;
-	arc=none smtp.remote-ip=109.224.244.30
-Received: from mail-24430.protonmail.ch (mail-24430.protonmail.ch [109.224.244.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AqOx7+QZ;
+	arc=none smtp.remote-ip=209.85.210.72
+Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E365606A333
-	for <linux-efi@vger.kernel.org>; Tue, 22 Dec 2026 16:17:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E365606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A170606A333
+	for <linux-efi@vger.kernel.org>; Tue, 22 Dec 2026 18:24:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A170606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=mrgW8TDH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797956245; x=1798215445;
-	bh=ciYv9hcpVbrcHLsa334QqpT0WWDIEZvQ9xNqImOMT/k=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=mrgW8TDHpXBWXPOXmaC3sl7wKgFLl5uocl6oW4nfcHOhGcgwfNXba0zxNe7FDATJh
-	 dpngddLtmepmTbF/LHlH6un90UUwX9l5u2Z2guD866atC6aPioxdhLFzKQCC6cLBq0
-	 SnLoGd+FMNcYbVNvNtnYE6NOq20I5QokHt+WOx785+WVC2mGFwUIVk0JwKXQirspKg
-	 dE/c+qL+51rvTp+IY1wFwpx2AylA/JtMUj0xq50ImNRgjoaklivm2LahCGS2X+jBQQ
-	 QRg2PSYFmB8nHk/zpY98PIBL34M9alp/a83niw7fi3Oo2EjOaIASAERu5ti9kIlou2
-	 ZCsZxvouXylNw==
-Date: Tue, 22 Dec 2026 16:17:20 +0000
-To: Ard Biesheuvel <ardb@kernel.org>
-From: Zaid Al Shareef <zillowez@proton.me>
-Cc: x86@kernel.org, Ilias Apalodimas <ilias.apalodimas@linaro.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>, linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] x86/efi: Fix mixed mode boot with RAM above 4 GiB
-Message-ID: <RCJkZBjss1AfoAcntOFwkgdeFbZmgNoDLHGa9cDoWWwCO3JWmrHd6n0iMcBfxQ9zEg1yKuh2oUassAyyS8TNiOMAvCy-53ygieTM0UTDb-Q=@proton.me>
-In-Reply-To: <5e819918-bc00-4dff-add8-893a231257f4@app.fastmail.com>
-References: <20261222-x86-efi-mixed-fixes-v1-0-80ec5efaa978@proton.me> <5e819918-bc00-4dff-add8-893a231257f4@app.fastmail.com>
-Feedback-ID: 82360170:user:proton
-X-Pm-Message-ID: a5211c8aa90ab41f66ff42a4571261bbf31ccab2
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AqOx7+QZ
+Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-86658ca4dadso509713a34.2
+        for <linux-efi@vger.kernel.org>; Tue, 22 Dec 2026 10:24:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797963872; x=1798568672; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=KJ0AnbkyKvX/lYzcpCdIkv/JbfW2NHn4zL0yvv77sy8=;
+        b=AqOx7+QZxzx2w3TntuJWBWF7pCCwXdnvIsKs5OIbwH0JMov9QmfkUatx22/m56PRsy
+         vDqljlSNfcBn9g4RlAwBaM8XLWhPnRFxJW/6hTOGJ1nkjsY8H0aMINlqpc0cPVk+pY47
+         0kLdScvP+Zy8FYJnjt6+hngmqiLK7yv5DwkqwSHfk3obX+Xlgdr2OKqMZbX3cT6Q7Fyq
+         aUlrlfjzHgbjHSQPm9htkoVg9SFHZmwDNVYt80+x/HoEsap0zysEody4QowqiR4lBjAQ
+         +UmP13AdhhFoWVB0cINg4XQGBYXvvDJ0LzyUne9Ji7V4iRG7dEmaj8ZWeWm33f89nk+z
+         qFng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797963872; x=1798568672;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KJ0AnbkyKvX/lYzcpCdIkv/JbfW2NHn4zL0yvv77sy8=;
+        b=GpHmsd7tzXIYhONL6Z8Ks/4cmWoJjK+IgYmcOqXow0Oz8Fk35VdTRiODtMyqOTfnM6
+         h+KUr5FN795FeuuWC6nmhtKbWrDYpDl+6B2a3KWsYpE+xU2o8Hgu7REzsWEQl21ltD5M
+         pcI2o1Zf6PewZuh6Ggv8WuCfOCOhGL7kiPZ+bSaFcT2mK/5dOnWv41iFgCTs7qxY/ABx
+         psnerQ+Nk1XdW6JX/1B67RlvVBFCzy7Qf9/XmRtCcGWGJielpMLbILfB+murnCFE8ifU
+         /5zfoP85Re0TUxIIa8XO/ZAkNNPcHNQko8QNSP/f5a13u5UZNyNVjpxaWWmV/gTZ/fPC
+         hj4w==
+X-Forwarded-Encrypted: i=1; AL+hErHcEfz3A+Px3pqmvnGFENyeKh9wtMFiT+FKZ2Uo9KFrLTVbLS0dHroS9zao+iPC674HM9Vu0Mlcak0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAMdj1ucZcDxBGIqTvoTZ8njNeW+jnw0Lc0iGwRHGM8Bw9ItxL
+	X/UFYc2E7END6+tJELIkpIBofzfzDgFnp1DF7YckSrL/6ITKFGDBpKWFIitxu1Nj4V+RFR5uHpa
+	VPEAO/FaS8sBW7FjJ5gOScnhHYHid+wgErA==
+X-Received: from ilb13-n1.prod.google.com ([2002:a05:6e02:530d:10b0:555:2fa0:8426])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6808:308f:b0:4f9:6348:cd3b with SMTP id 5614622812f47-5899e4ba0a6mr2677637b6e.41.1797963872047;
+ Tue, 22 Dec 2026 10:24:32 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:24:30 +0000
+In-Reply-To: <20261222023748.299461-1-zhugl3@xiaopeng.com>
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -63,23 +78,30 @@ List-Subscribe: <mailto:linux-efi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261214082235.52793-1-zhugl3@xiaopeng.com> <20261222023748.299461-1-zhugl3@xiaopeng.com>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222182430.235525-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v3] efi/cper: bound the CXL protocol error dump by the
+ section length
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Guanglei Zhu <zhugl3@xiaopeng.com>, Liu Weibin <liuwb@xiaopeng.com>
+Cc: Ard Biesheuvel <ardb@kernel.org>, linux-efi@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, guozh23@xiaopeng.com
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 22 Dec 2026, at 19:04, Ard Biesheuvel wrote:
-> However, this issue only exists in artificial scenarios on virtual
-> machines, where you would arguably prefer 64 bit firmware anyway. Real,
-> crippled 64-bit machines shipping with 32-bit Windows would never have
-> enough memory to hit this.
+Hey Guanglei and Weibin,
+
+On Tue, 22 Dec 2026 10:37:48 +0800, Guanglei Zhu wrote:
+> From: Liu Weibin <liuwb@xiaopeng.com>
 >
-> So I don't think we should merge this.
+> cxl_cper_print_prot_err() dumps the DVSEC and the error log of a CXL
+> protocol error section, taking both sizes from the section itself:
 
-Understood. I only hit it in QEMU and have no real machine that shows
-it. The fix looked harmless to me on machines that aren't affected, so
-if you would still take it as hardening I'm happy to rework it;
-otherwise please consider the series dropped.
+Thanks for updating v3 to cover the err_len bound, direct dvsec_len
+check, and memcpy() into cxl_ras. Everything looks solid now.
 
-Thanks for the quick look.
+Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
 
-Zaid
+Thanks,
+Priyank
