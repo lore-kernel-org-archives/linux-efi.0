@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797950611;
-	b=yAgrRRK6DOMyfz6Bc6Pi7ZAG4oQAoFkHq1C8Pi1xeL5mf3e/CFDRDIjbrT2WIvxyAX44
-	 fY6HiX7m6OZkjM/k96uLw4HliRoiVQiYi0UzQWyF+NN15qPwDoTmqCPyQ59EU9gJaSC6G
-	 lIJK975Vrmp0dgcx5GITymAXfsnxG2PDPB++kbATrBVW3s52Wn52mOdzV/UB8JN87gsXj
-	 683ZYByuTbBESOsBquFTgN4p2sd72WpZx9j9YVlq/gnuUi4Bz7qnUpgjIMi9yOnqySrUj
-	 tY87zFr3AjEUN5OMFaSmuKX+BOWk1QzdDew+0LE3xJH80FC2sSXEFG4QhqEMwW57TTA==
+	t=1797950610;
+	b=LRzRUBEjvA3QkFdeV6HBpHuLaMp1veA3/carnJa6Iymr3ynZP/GB9D6CHFgFvxMWAeQk
+	 ziJ1yHK/O7z/yMOnpJ0PgD9iJsC/4djCoV/d4X/VyIhpsXQ139f9LfSnetX62XOzbc961
+	 A0gbOpkZgmefCwwUz2OPSetpA63HR+0hQtF52uDaI/wXIKs5Zm0U6Nun4rsXFjKBlUVv7
+	 4Ey1/maujk7qa9WMemMRE5Wx2/YDcwgvhVr2HzpjSu4pqWrH2IFlqIWBUcUzjpX2o7ldY
+	 TuMVSYgbPQ7Fx8KdCfY5C15Z+HnFY0NlszlYTVBWbceohbtfaGQxRMSRv6DUKRw1JLQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797950611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950610;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CWSLKP16+T/rqt3rg7fzK1F146ZHY3v26OONU8TDFMc=;
-	b=Y26TP84Au9rWw4ZKcybKqYPrypE+y3AhjC45SJ2nqLDBZYXPNLLxPR4Z34BMBtdOSniT
-	 xlQW8eTeWHfpNminTaHGAdYLGx9z1DtjEA5t+dt8CgcVU0KpXlsUUSEh1ro5RYty5c9p0
-	 kHeHFKuQA3MPI/c/2ib2vtIxjw4WOZVAH65yxztUhNbU/74N9jGME1ZWKizEBGC8HXeNR
-	 w6rRbHpTd3t6I+jGZKsgu5BpAL0mMB04spE9TGW862L9eXxWEh5Jt6HIUE6WW4ALm8DDE
-	 HME5RpB8JTyAF5/enzumZk0ww9xmn9Q4bhwACLhaxMSTqBiuDz84/vHFsounKOqzlnw==
+	bh=pwoO4aDNwWviexH/q+aAdXbXay1s/hEKpkjf6OcyTPg=;
+	b=VtgyicIb8q3vO7aX7HCrNv1U9JqIuv1qt3G3yOhXjNaoUUT+ZkPJNJvxzFM9SaBhNJ4h
+	 vXnFz7TiPq2aXnPXPty/bt0CaCCPCV1ZOTxPBAPOo4u/yqb6goHaytBjmarFORepPSryu
+	 4CwywazAtyYVKHjxJrHHrbQw3gyxp+4JBCHzVFJhhJvu3qFpYv5DTHoIaIY6F3HIvEUgG
+	 SyX1X5LFysgT0YNwnQYeY/nTh8m+75twZtYd9UsYfQhSn2BuBu0gjh7qE+n4oDKFa2JDw
+	 cnC5EPKJjs+4BeLD9TZhJ9tJclsbS2FOtW3wiVkyhQs/qQw+glFb/Mb8H7ZohdgM2Ag==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jsiu/aRC";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZzoeOcj;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D44606A6A0;
-	Tue, 22 Dec 2026 14:43:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA6F606A68C;
+	Tue, 22 Dec 2026 14:43:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jsiu/aRC
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jZzoeOcj
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797950610;
-	b=0+vQvRsPjyroeIjIr0/iiuiKTMdK8tiHkMJ8NNVpWJz+aeKg/9xjr9h/V9gkRioAYqMY
-	 WS9CMiO7YBeflNjEa6Ax9Lgbf+GuI/egZ1Tq2K4jHtdOT7fO1STF/p2/mbmZDZ2fKp2eQ
-	 7I/EUhOt9NF9P2YegNY3d1k5nwMg3sbyFvTg4CK3Cdo8cFw49jELN9pwDiWdWT9Er7vEh
-	 qdepNaZf9kdOsrjcoWX/0GougCqYsCREKiJe7eILOHwwykJ5WltAudS0ktnhIIDL0+ceq
-	 +G2bzgkqD+VpDhpu0SDAqVqPadSBEq+8yFiv+oON/pnOK5J9DTDw8z6/vZrwe6R/vuw==
+	b=JXkJyNktTyJcZLE4ac9ATR/TWhTH8aeM/YF30WRUNhRaf8PQVghNTwXR38GQZJiDXY0J
+	 PH1sSB0459UzbhK+iE4wcPnTfj4luBx/tRJ+Q3GgLBvUI0yWh0iEQUUo7XlmiOF6A8WRJ
+	 FLudU+TnwJK3EskV00rLuHekUYYM2QN9kwLHzUK2Ra0DNmyUIm1qyA4sRoShL3vz3b2e7
+	 1S+gbDuiYFJsi8wY3tTKIua2y3iyORWg8wr2qw08CnLpjBN7YqoZ/iUHdBalRk+vORnX+
+	 SBW7eKyarJjBPmPz1GfRdJM6jpd5Mif1NG0AaO4RgK0CLmwx438kYF/uRb+/cb9RgsQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797950610;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CWSLKP16+T/rqt3rg7fzK1F146ZHY3v26OONU8TDFMc=;
-	b=ehLL5vYriC02NuipObM8ouARyPATxepgtGmNUO7FleM/I0OGBlWTAfHA/CLCa1L4WjSd
-	 cVQ7V6QLNa33ciWa1XLoWop54l+yKB5tfY9ntNNMN46AP0Pd8vvFVLFEQ8sapOYsjXzBf
-	 0hlRCj5MF1zWvSRDIle++PMYLifB1a39HAw/CFFiqeGD8ortTLmhGUXE9ihXY7IP6b2lE
-	 J6wmjB91kq+l/9im6XcTrau4rbPdn3qkUuD/fdUqXbzXTzy18aKph8FexLdZNF3/kdJer
-	 +VC6KIUzOCRXexdKOl7bL2p0EqjCE5+zAvjVriij61N4zxMGxe2RrQdWGFzASCdzc+A==
+	bh=pwoO4aDNwWviexH/q+aAdXbXay1s/hEKpkjf6OcyTPg=;
+	b=2OJaMkufKVMpcdSTQE7Ej7VLhoAjMydzTwC66gs38v3fQr/eJO9ma3EAb/e/y7RMFVNo
+	 aHDzVT285NpZ+8m3jArtzskffjISi+aDPk9vq7tfpPWm2GzvkYTSs159spOq1FQFSW0MJ
+	 dz6mYOnTZVWb7Ji6ECd11IcFXHSoXuXnFkiAJP7EHsv458++828/qCUhJbsg2wvOYgyKP
+	 wtSPWPC3NOrjp/Zsfh5wMSRiKelb7oEyM2O5QAxGnTU1LPiymdtjBSovcnCGtJzkaJuTL
+	 JBjSBBoZDvA9Dopa+E9CRZNPMGtjj9rJvsZbwPsvmyDb99P81AQdxJOlXyhPDGmZ1EA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 02F6E1F000DA;
-	Tue, 22 Dec 2026 14:43:30 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B9A251F000E4;
+	Tue, 22 Dec 2026 14:43:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797950610;
-	bh=CWSLKP16+T/rqt3rg7fzK1F146ZHY3v26OONU8TDFMc=;
+	bh=pwoO4aDNwWviexH/q+aAdXbXay1s/hEKpkjf6OcyTPg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jsiu/aRCDobMWnD1cpqKPxAnMW2MRYyvWo8/3esUkLSnx7PKdndlMC5HWX37ydk8z
-	 VaHOwqZHyAjaHq4w0uLcskHAdim7LileDNjmu/A56/PqQHFL6sRcoHP0EKrwdTOxQM
-	 v6Q4ufvpe1ruq9nPxQl2jBEgxhAXdXYpSn8j0HCVJf6q2h/KMxXfkLw7hxuhp9RABJ
-	 rFnajFqRCoUBiz+ASTIHcEg8DqA8yVv/NQ3J/TFohTzYVHE59uYevc8+56b/DaSHkP
-	 90KigHAz/T+x0F0b/1sRUJCI4M/va8Z6KBDiHa9u+9pXcy4gwRjWc+6L7kU0jkcF/k
-	 o17RubKiHnekw==
+	b=jZzoeOcjo8EvpOgZYYGinE23XI0QndBqNf4A3mBVsyFKaxh6SnLQFztFnonMfiKMq
+	 ydj0aeX0CkUuEHkuUbbgBRi/ZTjaJ/NiBdxp2S+UtKBVrcQoQwpwtKv6NndK23bNQN
+	 DKx/vLOZZVZxXzAs4/t9WKCPtnCgiQ3y6g+n8/htTu44vGlb9/rGybV+XM4TC1fGvs
+	 7/P0Xc7+ZIT1pliv9EUloi3GEI967SWhYeu22oiSwLj5pnPsPXgOQh21tUSbVPJY/+
+	 5GiCe8wcMjKD8rKaGgRmTDq+BKJfLcp5FhYbn1y8sWn9nAh/m3RTilaYt+sX0qi+To
+	 PrFd4f3ISEETQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 801885684B;
+	by lkml.kernel.org (Postfix) with ESMTP id 4204456842;
 	Tue, 22 Dec 2026 14:43:29 +0000 (UTC)
 From: Zaid Al Shareef via B4 Relay <devnull+zillowez.proton.me@kernel.org>
-Date: Tue, 22 Dec 2026 17:43:16 +0300
-Subject: [PATCH 2/2] x86/boot/KASLR: Keep the kernel below 4 GiB on 32-bit
- EFI firmware
+Date: Tue, 22 Dec 2026 17:43:15 +0300
+Subject: [PATCH 1/2] x86/efi: Allocate the runtime memory map below 4 GiB
+ in mixed mode
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-x86-efi-mixed-fixes-v1-2-80ec5efaa978@proton.me>
+Message-Id: <20261222-x86-efi-mixed-fixes-v1-1-80ec5efaa978@proton.me>
 References: <20261222-x86-efi-mixed-fixes-v1-0-80ec5efaa978@proton.me>
 In-Reply-To: <20261222-x86-efi-mixed-fixes-v1-0-80ec5efaa978@proton.me>
 To: Ard Biesheuvel <ardb@kernel.org>, x86@kernel.org
@@ -95,13 +95,13 @@ Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
  linux-kernel@vger.kernel.org, Zaid Al Shareef <zillowez@proton.me>, 
  stable@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2754; i=zillowez@proton.me;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2209; i=zillowez@proton.me;
  h=from:subject:message-id;
- bh=6v1fPe2PcjUwr+bDC+5fsBA5KXKXwffgGR9tSxHBvEQ=;
- b=owGbwMvMwCW2Q1y7tq7yKhvjabUkhmytnv6eQ+y/Oo8cO5duveyPwfIdIn+bPfZ4/U5QV008e
- VmvSFi+o5SFQYyLQVZMkUX+6nL3W4HSgbpl/Vowc1iZQIYwcHEKwEQyrzL8j7nYxWUlPm/JNeeP
- oksbstIP6yyNuc7897rtFpGTU2fdPsbwV+RSMaPX490ztvCIxaYzsapPu3/zdcmswy0/dI84X2L
- T4wMA
+ bh=icnAiC03c5rZIR8kIq3o4HWB7oX63LjyqpwWB6Iidas=;
+ b=owGbwMvMwCW2Q1y7tq7yKhvjabUkhmytnv7UR723s0/8mOzVtC778i1mn3/VWn91sh6d+mur3
+ CSa8qqko5SFQYyLQVZMkUX+6nL3W4HSgbpl/Vowc1iZQIYwcHEKwEQuhzD805T8ZrF2vuTugocn
+ /aR6Wu8qsAdXJ67f1lEV5pJ8/EqAJMP/wGPWi9sL70T3vPr2fknLU5MJ99RONN4QkN3wiSUhblU
+ oOwA=
 X-Developer-Key: i=zillowez@proton.me; a=openpgp;
  fpr=1FD5A747DA511B512D768F2AB8172B7D7E79D506
 X-Endpoint-Received: by B4 Relay for zillowez@proton.me/default with
@@ -112,72 +112,61 @@ Content-Transfer-Encoding: 7bit
 
 From: Zaid Al Shareef <zillowez@proton.me>
 
-In EFI mixed mode, __efi64_thunk() gives the 32-bit firmware the physical
-address of the kernel's return trampoline to return to, of which only the
-low 32 bits fit. The kernel image therefore has to be below 4 GiB.
+__efi_enter_virtual_mode() passes the physical address of the map built
+by efi_map_regions() to SetVirtualAddressMap(). In mixed mode, the thunk
+passes only the low 32 bits of each argument to the 32-bit firmware, but
+realloc_pages() allocates the map with GFP_KERNEL, so on a machine with
+RAM above 4 GiB it usually ends up where the firmware cannot reach it.
+The firmware then takes whatever is at the truncated address for the
+map.
 
-When the boot loader does not go through the EFI stub, the decompressor
-picks the physical address, anywhere up to MAXMEM. GRUB 2.16's i386-efi
-linux loader does so. With RAM above 4 GiB, the kernel may land there,
-and the first call, SetVirtualAddressMap(), returns to the truncated
-address:
+As mixed mode maps the runtime regions 1:1, firmware can get away with
+this: the pointers it fails to convert are already right. Debian's IA32
+OVMF, an EDK2 release build, boots. Builds with assertions enabled do
+not: with QEMU's IA32 OVMF (edk2-i386-code.fd, a debug build), a guest
+with 4 GiB of RAM or more hangs in SetVirtualAddressMap():
 
-  kernel tried to execute NX-protected page - exploit attempt? (uid: 0)
-  BUG: unable to handle page fault for address: 000000000482c479
-  RIP: 0008:0x482c479
-  Kernel panic - not syncing: Attempted to kill the idle task!
+  ASSERT_EFI_ERROR (Status = Not Found)
+  ASSERT .../ReportStatusCodeRouterRuntimeDxe.c(358)
 
-This happens before a console is up, so the screen just stays black.
+It boots with 3 GiB, or with mem=3G.
 
-In QEMU with IA32 OVMF and 8 GiB of RAM, 5 of 9 boots crashed: the 5 that
-had placed the kernel above 4 GiB, and none of the other 4. With nokaslr,
-9 of 9 boots worked.
-
-Limit the physical address to 4 GiB when the firmware is 32-bit.
+Allocate the map with __GFP_DMA32 in mixed mode, as
+efi_setup_page_tables() already does for the mixed mode stack.
 
 The cause was found, and the patch and this changelog were written, with
 the help of an AI coding assistant (Claude Opus 5.5 in Claude Code),
 while debugging a distribution's 32-bit UEFI boot test.
 
-Fixes: ed9f007ee684 ("x86/KASLR: Extend kernel image physical address randomization to addresses larger than 4G")
+Fixes: 4f9dbcfc4029 ("x86/efi: Add mixed runtime services support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Zaid Al Shareef <zillowez@proton.me>
 ---
- arch/x86/boot/compressed/kaslr.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ arch/x86/platform/efi/efi.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/arch/x86/boot/compressed/kaslr.c b/arch/x86/boot/compressed/kaslr.c
-index 29015381..ee3c0326 100644
---- a/arch/x86/boot/compressed/kaslr.c
-+++ b/arch/x86/boot/compressed/kaslr.c
-@@ -857,6 +857,19 @@ static unsigned long find_random_virt_addr(unsigned long minimum,
- 	return random_addr * CONFIG_PHYSICAL_ALIGN + minimum;
- }
+diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
+index f569d9a7..f5ec2128 100644
+--- a/arch/x86/platform/efi/efi.c
++++ b/arch/x86/platform/efi/efi.c
+@@ -571,9 +571,17 @@ static void __init efi_merge_regions(void)
  
-+/*
-+ * Whether 32-bit EFI firmware booted the kernel. Runtime services calls then
-+ * return to the kernel's physical address, which 32-bit firmware only knows
-+ * the low 32 bits of, so the kernel has to stay below 4 GiB.
-+ */
-+static bool booted_from_efi32(void)
-+{
-+	char *signature = (char *)&boot_params_ptr->efi_info.efi_loader_signature;
-+
-+	return IS_ENABLED(CONFIG_EFI_MIXED) &&
-+	       !strncmp(signature, EFI32_LOADER_SIGNATURE, 4);
-+}
-+
- /*
-  * Since this function examines addresses much more numerically,
-  * it takes the input and output pointers as 'unsigned long'.
-@@ -878,6 +891,8 @@ void choose_random_location(unsigned long input,
+ static void *realloc_pages(void *old_memmap, int old_shift)
+ {
++	gfp_t gfp = GFP_KERNEL;
+ 	void *ret;
  
- 	if (IS_ENABLED(CONFIG_X86_32))
- 		mem_limit = KERNEL_IMAGE_SIZE;
-+	else if (booted_from_efi32())
-+		mem_limit = SZ_4G;
- 	else
- 		mem_limit = MAXMEM;
+-	ret = (void *)__get_free_pages(GFP_KERNEL, old_shift + 1);
++	/*
++	 * The physical address of this map is passed to the firmware, and
++	 * 32-bit firmware only takes the low 32 bits of it.
++	 */
++	if (efi_is_mixed())
++		gfp |= __GFP_DMA32;
++
++	ret = (void *)__get_free_pages(gfp, old_shift + 1);
+ 	if (!ret)
+ 		goto out;
  
 
 -- 
