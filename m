@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969285;
-	b=r1Jnu8mSj33qfBTAFVEH1GXkdhIdj36iNhUcEYM515dzi52ikE5M+Ria0LeSjI1lyAI7
-	 gkuTWdnUGIy9b3iyuGwk0OPp8KgqUIRnVl2XQIB93Q29S3qshdgyesgvNvqbavqCxo29n
-	 RaM51zoi/bSpsgbWgyQ9AZroD5T6jKm4ZPNtRkW3aA++j7YCwmbNnke3vFDQZcVqia43g
-	 omFuh1HPvSdzWVnY9A9Ra6e1KeWQSUhiqiF5teUXPO4pRnpDcbrUOt/IVRA0d9rxivFvD
-	 Oh+SQFwt2LD5lULK9y9alB3MuHOVPaaKO0FWOl2kVPXwy3Q6gi1qacXY8nBwLov/WGw==
+	t=1797974448;
+	b=txQkDmG4QWv13pRLKOTcoujJiL14aNWWRUTZEMS1kKvMiF7/QyEHxgb/X37hBNAd+0wW
+	 FdeZDISxHg9shvNbS+Jv7Ay7lhFl+RgWTBmVXalA5MIdoEbVXqnNr8CPtBS9sLOgKK8uV
+	 b0ecyPYZXBnR81mOhmTRPm7yz3hmgBYuDcVbXyWhcmTMp/6+tawAZl4dM/And/Z3HNzw/
+	 hrnFRmR+a0znhGjH6Z6LTBh7oppjclGRIGVjt2rowhvXdkAnvaAmTm6ONxKJHg495N1Sq
+	 9oJUM21MquyNPsAgZs3s0N+cFo2Ivp3hZLDgybWqr1YWYhvWy8U2OdOsm7lyrHgaIaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969285;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=8x6UTThseOUv0iaB8FhyzIpSbsOdteGYFNWmROO9EVc=;
-	b=3fSlhuJFv3knsmVglK0JKdFNL48Ni+Tp0JFLL1miNntQu5wEwIHmow8zUVdUkniOtEei
-	 t+p9onvDV/6xx7+5ZuhFfTesT/ohy3DhQ0OHP1KwUeR6wiyCCvFSl1hjwVb5+Y7/myIZ3
-	 tNSQXPe3XpHc+S+XETaHhc5Oblyq1ayzh2CQNCF5MiIAl9qw/smbH2EEdQbMeVxXUfI/K
-	 eph/BH96W2Lzzdf5twIjvV1Fo72EznU+9Fh/sFECzyMV4XGE6i/XZEmPukdu8meTJPBeF
-	 AG1fM+myoKDI8Z2SRKs952KLIaLvMHppzB2HgubAnZ+f30l/F/hq+6GaU3dV6gWKmtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974448;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=0X7GNLn91YjqviYS7SMC6Hrnh3ILNh5orBAaqQyP2ec=;
+	b=f6wU0/o2zU9GmwSugt35kuLR9BmNfr7B0GaudLG//bJSSOpIZSdJdr9t6XZhuzdlylXF
+	 OFQjmg/rxQW8tuzomySABVZ6Xi9vJ8LmWuhopDhXjcIZiDYh/Wf58E3jwUS5GzR5YZr0I
+	 Vit3RZtSYDppGF3KZIWpUgh4TaDZijT215MSzKUYBdTkVg7emZI+m5z+eTsScVDfmgP+T
+	 VQt6f+uRqJNHGVMW/xweeKXo38kCNHEgNYLnPDgl2kiDCWeCZKtlapr3Q3IvEME1mCdZa
+	 I4SUnU4g8QJBHwoWFI082XaA7Bj6bGHk3He26jkbXM6BEzgfEmNPUPZEkCAqDad8kBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=VmJSg6JZ;
-	arc=none smtp.remote-ip=109.224.244.25
-Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=anzskgwa;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF22606A333;
-	Tue, 22 Dec 2026 19:54:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF22606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA3EE606A68A
+	for <linux-efi@vger.kernel.org>; Tue, 22 Dec 2026 21:20:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA3EE606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=VmJSg6JZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797969282; x=1798228482;
-	bh=8x6UTThseOUv0iaB8FhyzIpSbsOdteGYFNWmROO9EVc=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=VmJSg6JZFF0lAMiMYCrfv4ZH+FTlV63tSPCGNaXAb5gZyT0juqt8hnpkQMUpac5KB
-	 YGRZifeOGoQ3cmzIX52UKT3H+sNIT8KgqWrQFwdax6FJMV/lgD/GhFj0oo4D8UDVxn
-	 SJv7UNm4k2njJVX0rl5uRmYX8x3ynyJ2fZFnczI5ZikrXak1SFl3cjrGJz8GCCzt1J
-	 unYsH0Bj1Nct6FPr27LdPb8DUisu1WmFB2DTKkf+y5+4ri2/eJTEfkmcsPL16yFftI
-	 r1+DJ5TpFc+JNN30ZS2kGu7JBb9mW7HxPlcvp9FHwI4zvAQeAvSywvtfO15yHOZXAj
-	 930cYDkh+IY+A==
-Date: Tue, 22 Dec 2026 19:54:36 +0000
-To: "H. Peter Anvin" <hpa@zytor.com>
-From: Zaid Al Shareef <zillowez@proton.me>
-Cc: Ard Biesheuvel <ardb@kernel.org>, x86@kernel.org, Ilias Apalodimas <ilias.apalodimas@linaro.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 0/2] x86/efi: Fix mixed mode boot with RAM above 4 GiB
-Message-ID: <59804LfFMmLZFrmIKwle1NzfnDY3I5Hi7sRZIxXRPUVVnNuWdynm6EpFjXPF-7lZi2Csrz_6Bbt08k2KacFYP4O2XA79F-ZsL4dBy3qdwek=@proton.me>
-In-Reply-To: <95e58246-a940-458b-9363-e1e099e99b0e@zytor.com>
-References: <20261222-x86-efi-mixed-fixes-v1-0-80ec5efaa978@proton.me> <5e819918-bc00-4dff-add8-893a231257f4@app.fastmail.com> <95e58246-a940-458b-9363-e1e099e99b0e@zytor.com>
-Feedback-ID: 82360170:user:proton
-X-Pm-Message-ID: d5fa63854c58c7e057083d5b60b765e82ee7a48f
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=anzskgwa
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-ce4049e7ab8so1135245a12.3
+        for <linux-efi@vger.kernel.org>; Tue, 22 Dec 2026 13:20:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797974447; x=1798579247; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0X7GNLn91YjqviYS7SMC6Hrnh3ILNh5orBAaqQyP2ec=;
+        b=anzskgwa7pRXeNNDwJVAnat/l3cxgQq9j8rzTcg4T4z2UuO7ksg9O/Cm8CeQ13whv4
+         P76s8P7OGKK1RIT4A+a8l8UTw/9wnbQ0pTb8N0nGLnZ51dsCHSN0JjZbHRNDdInfF5Wj
+         I6NzCC/3vEHidgqFElGW0vvmc/+M9D2fB6CeOufdQ9KgzQXhLG6PgHxYrje97NYsa+wW
+         FMfqP82QL8BLs21bl3lQeMLRpzx1Y7wzoRYGz4PJiIzQJkY5d0ReGJfsQcWpLmoFca0R
+         mwwqa4j8qid3WYa4eGLBqyXIQJ5miZjluX5HrE2QOkq8h4jPAl5yb9yNV8aG7zEUGyvM
+         fmqA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797974447; x=1798579247;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0X7GNLn91YjqviYS7SMC6Hrnh3ILNh5orBAaqQyP2ec=;
+        b=GhYmht3Z8uy6s40/PAVOGquhXw2seZebdoP5yyLUVJJ2ZqN66vIIUZsrParDRz1SVA
+         /n0NVUvn+pz9d5u2/+TTt2Bi4ZQn3ZRb8u0o9lroNNKwaa+rUZTLBcViB52rjewKumXQ
+         5IYx8hp+dbuQBUZOD74kShBTdsyZAgsu2psqkeSZCzVaU89cXiNIG0FO28NMD2qpuzYD
+         6SUqvcREK4Z8M9cDSo6TO6beb9IV9IB8yHFVyE9Eq/Z5KcRi8b1VYs/stTrmmo0O4wv8
+         ez92xDMifuVzV/sAsWbZkuHc71T1VFgCRhDIxCkMkLcWsxCH//lY2mldBJVLo2IJuqIc
+         kCGg==
+X-Forwarded-Encrypted: i=1; AL+hErGrIc3pYxenlgspOt4DRdqJpYuYXiANkhBRyiUXayWmVRxovq37MYd5T9w6Rolcs5K45ET7hPRinJI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/JA21le1OE8jfprGR+uvBM39XSKK6gNUsj85DTRN5nZZL28ss
+	RsmlhVKWxTU4wYeflJcQhnjsU8pmntXTjZ76gNYDTgy1HjunsBV1KqVjWzQSnkrKrEBDUvnNeD8
+	s3kpYBgLFex8DzQOxcQVwIaybrxjrH4J4+g==
+X-Received: from pgbeq14.prod.google.com ([2002:a05:6a02:268e:b0:ce4:3d55:2730])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6300:218d:b0:40a:4e99:50f6 with SMTP id adf61e73a8af0-430de5e872emr3396368637.69.1797974446922;
+ Tue, 22 Dec 2026 13:20:46 -0800 (PST)
+Date: Tue, 22 Dec 2026 21:20:46 +0000
+In-Reply-To: <20261221-kbug-l2405-v2-1-cad4488f5af0@illinois.edu>
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
 List-Post: <mailto:linux-efi@vger.kernel.org>
@@ -63,19 +78,30 @@ List-Subscribe: <mailto:linux-efi+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261221-kbug-l2405-v2-1-cad4488f5af0@illinois.edu>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
+Message-ID: <20261222212046.604718-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v2] efi: pstore: Skip variable names that do not fit the
+ read buffer
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Weidong Wang <weidongw@illinois.edu>
+Cc: Ard Biesheuvel <ardb@kernel.org>, Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+	linux-efi@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-22, H. Peter Anvin wrote:
-> It would kind of make sense to simply filter out memory ranges > 4 GiB on
-> UEFI32. That's pretty minimal, and odds are than UEFI32 got it wrong in t=
-he
-> first place is pretty high.
+Hey Weidong,
 
-Yeah, that's better than what I did. Patch 1 can go away then, and KASLR
-just needs the same limit since it runs before the e820 map is used.
+On Mon, 21 Dec 2026 16:42:27 -0600, Weidong Wang wrote:
+> +	if (ucs2_strnlen(varname, DUMP_NAME_LEN) == DUMP_NAME_LEN ||
+> +	    ucs2_utf8size(varname) >= DUMP_NAME_LEN)
+> +		return 0;
 
-Ard, would you take a v2 like that? I'd test it in QEMU first.
++1 on Sashiko's finding.
 
-Zaid
+The length check itself (gating ucs2_utf8size() behind ucs2_strnlen() and
+rejecting >= DUMP_NAME_LEN) looks solid once that is addressed.
+
+Thanks,
+Priyank
