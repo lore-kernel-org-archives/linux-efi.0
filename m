@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798115035;
-	b=Rf7UZudFTTyqqVsCsLaZkZqFqj41QnScPLNJd4pXxwXlzOvX81f592+Pdy4VUFOuIakd
-	 cwwZLmFhxwaVvLAAI9PmEnk5GuPaaENKdh5P9jhtJUN+FbK6XK9l3b0cUjcdxniEewfGs
-	 EsT7gUGgajhEnJr6L2jv1lnXA4vLDjG2KeG9WRbzqUhpBauaZlj1UDAQ6H0jcnaqndudu
-	 XAsJmGru97vfkQzfdXRA59/1qZrk/DVZ8eVZNP0X6clD7ukZGYxeiEKQRD8I01XXRhEx5
-	 BoXVWHmLlUInS7GueUUf0ZoM+pCVE2e4AqjKGOROhm4Xhm/ffYK37CeXIrPjESQ9T3A==
+	t=1798115084;
+	b=CpIXlYTVGOyPDWcdmFzGBNnAxDcMNT5sgoODUYXHjZbbVeIBwmQrXESGAljeigJeErrj
+	 7DDZUmrEeWyjWOZKxN2ZpyGQmg1iKqfaxycfOJ4k1RjKjzuiFZ+P39jZFCBIvJ44DxYgm
+	 G1CpDEMRUJa7vmkimEkPGc8V+lIvLNyemmKuggTkCE4cCqoB2GK4sxNHKLqAV4Jlz1Ms/
+	 MPPsp3JfH6XcFKsbExmB43t4hTFzFTU/HMcUcvbBifcLYTCAeMx0v9mlPqDNiWp3H3QkY
+	 kV1BpmcrCdge9lggSKIQj3s0MVuXQ54xugHlgmyQ58BrkM7EtODYreutsrE61RDdU/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798115035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798115084;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
 	bh=6O8rdKJf3LCvSAbJTYAt9lfc7HvT3fvlI020awCrSAM=;
-	b=KdgPhtl84H89B2uo8ee92Lg4ja223vU4bkAO+acXHBu9a2ix36hy0Z2v9DKUIMqja/Mk
-	 8hdUf8Ju6/45i+Ov0oqd7CnsN9GWiz70dkvvQCFJABWGcErmHyLCRhxLadv+xnxz/vwHa
-	 DqNFCc+6qiX1wXD//P85udQpgIPwQuoRJzm3IPTVE8stSukOOH1kiyO62TpUSWeuFyDz4
-	 HjfL5yCH+4GNU1nR5ycXGeIrnswxnhswd7KjMQryItC2JS1X9pSOKimZi8T/McDcjQZvY
-	 tlN+1nLi2cqK9q8LrBzIB7W+jssdNDrrBkE49t4w/5dcWilZQRJq+fBn6aPiRLY63ug==
+	b=C+gjDDt0Li7UYd6RHdgd+6Nzry4keyvFfSa6g0Ty5NLP3T18jRsoihqqw+od4sPKsYOd
+	 OyuJmI19/L0qJq0TYOlnH7KYTX7XJwe7wHsgXOlKYzUeEZnbys2/sxBXIYS74BPEbcoOJ
+	 LPwKwQ1lS/2WWmIQbucm2FZ8mHQ2r6vdLXjEiysXz6gvU9QjlKhJQds1h4l6DLtpLRcWa
+	 O+3VA6IhYRfAZwqiJlLdbhkrXjbDHl25GJCggarEzyU5SqTc/nxCsedPVhcFOmeED0eIk
+	 fBuG7aOBLC5QZFtAKH4vvriO8dDOSYJO7zZuZeAAFrN19GOcJXnIUFBtPj3b8QTJDCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxCmG3kj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnHSTUQI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 02918606A31F;
-	Thu, 24 Dec 2026 12:23:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 04D25606A31A;
+	Thu, 24 Dec 2026 12:24:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cxCmG3kj
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0992B1F000DA;
-	Thu, 24 Dec 2026 12:23:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnHSTUQI
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1991C1F000D9;
+	Thu, 24 Dec 2026 12:24:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798115034;
+	s=k20260515; t=1798115083;
 	bh=6O8rdKJf3LCvSAbJTYAt9lfc7HvT3fvlI020awCrSAM=;
 	h=From:To:Cc:Subject:Date;
-	b=cxCmG3kjttE1IvHDiJBMcVu1dRWs+ecA3nN7tv75AxDWXZWvUbIY+hc4yisKOX2DM
-	 7pmssRvNA5YFs1lmY16kgOaD7zfaB3rU2e2mV2EDQNXqolKQrqS2kA9btVXy67bIk5
-	 QD+TnGKZTtN7tOuC7Q/eD2IfX/BdgwdrC+2q2dvTfGZal4VKWWnlW5ZC6qnyvtESzh
-	 buXxvwo+u/IOuf+4ihMQetk+qlUVDtPBks/B5ctdE5yQ5bhueOeohjsLZL2dUIKp+d
-	 In5i6moZm5w64uDdmaZZ/kV+ALhlZXevm565qe5Gcf4ASTuOUKsZmMrIDPYm0Stwab
-	 xgChhuHwIejIg==
+	b=OnHSTUQI/Ml6o78prTS5oxHhHBif6of6V8j5CvOSBYIq+FpxSzWMwHc8qozsOrDbZ
+	 g9POrEExS6AhLHwfAGsyfCCTFs4pJ3skt+u4CUH6iThg6NaSlCjDjSL4+pHqG5Y8k4
+	 7sB71BAXSTCtLyUZq7hd3itn5RYuC0mINE+5sHry1fjCqD8ByegDzi7FnOhLZlTZdx
+	 bGFFiq+AM3qlT9q38gg7J1e5nVSKZ7CwkXUZcO22O3Y+7bDnaNx2P18XhvBJwtNUqb
+	 2fgiReEjJj98FxhQCZctSgVBqki3605wfeINn/iMc22LS192lA2FWBoaOJm4USPgMw
+	 uU7UyACmUrevg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -57,9 +57,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-riscv@lists.infradead.org,
 	x86@kernel.org
-Subject: [PATCH v4 00/10] tpm: vtpm_proxy: Wait for responses on proxy_dev->wq
-Date: Thu, 24 Dec 2026 14:23:29 +0200
-Message-ID: <20261224122339.2024392-1-jarkko@kernel.org>
+Subject: [PATCH v4 00/10] tpm: vtpm_proxy: vTPM proxy driver refurbishment
+Date: Thu, 24 Dec 2026 14:24:24 +0200
+Message-ID: <20261224122434.2024757-1-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-efi@vger.kernel.org
 List-Id: <linux-efi.vger.kernel.org>
@@ -170,6 +170,6 @@ Jarkko Sakkinen (10):
 
 
 base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
--- 
+--
 2.47.3
 
