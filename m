@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798116224;
-	b=ng7aGcB/YRtG6Oc2NsinKUjI7X4POIZobdjgFrJOpd4eG7Lq5mRNvw1MgvX5WgkkS0c1
-	 gwlc6W01SvA2DG20NlXb6NL83JQSWV0YTGKrshS5/KVIewZgXDDiUVzbtrTI3gfQMBjTJ
-	 tbdOwC+fMKRmiR7hE6HitJpfpzuUBfuR2XZDopu/KKfdIkV/eq5uG5Ave81lQhzcSOF5a
-	 P5l0OlKjFtaucSbhhHzQS2dBI4riulg8a4YWnq+gn7hlOg6KuYK4XVSKyIiOWN+a1+u7J
-	 wcoWdUsv3f4vHsZFlaB8N+pvYXquG9IqXmvOxw3U+h/2SrTTNN4RiJu20IsT/yTJfEA==
+	t=1798116617;
+	b=22xvOUHR0MDgShDxJZRfxFmzNLfY60QlCGw4lrte0x8amXGn5KEyJ9rtfEoqc0+BJxQ2
+	 +QoaX3ApzmlkydQpcx7uaWqoiR9wFsrVYmTlBChdY2EE1x+f39RxcegXA5yiyyqFsX5xQ
+	 FmXL9OhWSyjkKV9AxRj3vg7YqwE5bXdfDaXjVW0/YfzCGFuSIp1/5W6uJ5vLEOXYr3J6m
+	 LJmQnNveDReUZwbBtRDygeFH4YF64n4P3IH1SJzzdaLbE2Gm8TNbgBJheyHpR17yDH1BL
+	 LbPUN0uE+LP2Jq4ZfMXLVg8+FtPMrd1QbY0A+ZfToYFpN2w69JqnSs1M7Zz0Tn79qdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798116224;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798116617;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3O0GewGe4s4AdWZg74KJxfmvsdGcPy9MuCsZ9hvIPCA=;
-	b=QJHYGB+BBmnszYN2+sOoivx411EOftzck+VMcRgTYsBnhCGMRI3G7FDEsiNCjGrkUmjG
-	 25YLIYw/ikZayQkSzCajuZhvIJgJQ5vlCuKvx4FSbIAEhX03F8x+MsidvMrYVuehR1tOK
-	 Ljlng0M4CX8g/Qv9Oa+uTcrNc39+7uICLtMd9IrSBpu2dIiz/OxuyA2PDbNERa6jCJf8Y
-	 WVewNMybCdWaLLy+RG0wrE4aksYAqq9O6mRvQU1Xdl6OmM4ku3ComGy/giFSS0DRiY7mN
-	 +twVsl7kKHS+EUmhlujU8kh5Pgk7C3CyjYhpcj6GR5JeteAWWhSCql6j0ZwkTtTcAcg==
+	bh=TxFRGvUCsEf5tD7L/Hlk3yIBMurHNspWV+ek7YK7psA=;
+	b=I2E/beyBkkF0aaD7in9JfqT1P8XA2NJ/cBMCc+twQkpQZSEgSmEuS/EFf2FmIWcYTt5l
+	 Bj323SkbYIghgfPgpDRPCiaYQv2K+mYKdVA7TdUA2lK9kwOxCuNGHx0PmJycXgO9EkGzX
+	 fjtDIg3cO7TdAdZ1yDt/uREiM1ux55dm7vdnf2cW4z6VEt1z2eVoviBktRNG3eedPLkjf
+	 GmpXx5Vjk6XQzpVODkDYr8ASMzf9F/o0X+izzwCxeFlQsuOCAOyQJOVKTaG9Rh3jobtOL
+	 TXTEciO/jDG+2CepMiGLFGkNsCMFIcTDPw4wgjpglD6ibqM8s09EqtKcu0F/so7jX4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RX1J51xp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K91woTIA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 578DC606A31A
-	for <linux-efi@vger.kernel.org>; Thu, 24 Dec 2026 12:43:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0AC4606A31A
+	for <linux-efi@vger.kernel.org>; Thu, 24 Dec 2026 12:50:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RX1J51xp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 609421F000D9;
-	Thu, 24 Dec 2026 12:43:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K91woTIA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBDF41F000D9;
+	Thu, 24 Dec 2026 12:50:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798116223;
-	bh=3O0GewGe4s4AdWZg74KJxfmvsdGcPy9MuCsZ9hvIPCA=;
+	s=k20260515; t=1798116617;
+	bh=TxFRGvUCsEf5tD7L/Hlk3yIBMurHNspWV+ek7YK7psA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RX1J51xpeti30Fg3qj7Ize9jJ9cnG968AIjZvJOv1LKCTaNZtwhD5SwWUOOlaUUFY
-	 /pmngUPNN/XAcVNhF+aieaksn3DaUvHjqivhKjSY6KR2HZzPR/BnNqtdMQ9OlQMnPC
-	 d0VqAL9lZBW1L0WpFowIG4JlEe6bFWnuUNHQ0gGz6WvlhYwnJh2lOfjOTVy0suikuW
-	 y/jPu3WOCUkbD70YIu8mmQaVNJxRmjMdualA7yAEhMiAleLYeG1/VYcMA6BwS4XEtk
-	 lMcdp4AZ0BhLvJ+m8JkqTzJBTg/WvLaAGjD6vFpn8yp2C20nerparb2RvYQZDYrpkl
-	 HhKouucmbzTOA==
-Message-ID: <sashiko-outbox-287325@kernel.org>
+	b=K91woTIAXrK1dxzua8KawBoAjQyrVYAQJmwBqb1+Y+jmXWkjCErUqUzwRqp+LFp96
+	 3sRBIRZIJwEg1ygCwZo7jl7LUZ9B1rkUx7yO9bpinwfNIIrpRQ5yyM/K7bP8zeIEpX
+	 VhEftSLEZullOrwiCXtSmR4t6cpqxcBPaiG1urcIi4mn2MnAQruTHZO6J+GxyMnMlX
+	 NB48qlYQYnap6U7PgcphJZp2qKVM2wguhRi4uxNa5hRdcPrwJlnft6DgRazbRip5kl
+	 H86OZ4Id/GpavwO5rKOjO+SZ2PMvRLje5Vszvcglrjcrv0tJ9F9qIkwtwlBmLD0ROD
+	 F3T4UnvLf46Gg==
+Message-ID: <sashiko-outbox-287328@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RFC v4 08/10] efi/libstub: Install the
- LINUX_EFI_VTPM_GUID configuration table
+Subject: Re: [PATCH RFC v4 10/10] tpm: vtpm_proxy: Register tpm0
+ synchronously in vtpm_module_init()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jarkko Sakkinen" <jarkko@kernel.org>
 Cc: "David Howells" <dhowells@redhat.com>, "Eric Biggers" <ebiggers@kernel.org>, "James
  Bottomley" <James.Bottomley@HansenPartnership.com>, "James Morris" <jmorris@namei.org>, "Jason
  Gunthorpe" <jgg@ziepe.ca>, "Mimi Zohar" <zohar@linux.ibm.com>, "Paul Moore" <paul@paul-moore.com>, "Serge
  E. Hallyn" <serge@hallyn.com>, "Stefan Berger" <stefanb@linux.ibm.com>, linux-efi@vger.kernel.org, x86@kernel.org
-In-Reply-To: <20261224122500.2024904-9-jarkko@kernel.org>
+In-Reply-To: <20261224122500.2024904-11-jarkko@kernel.org>
 References: <20261224122500.2024904-1-jarkko@kernel.org>
- <20261224122500.2024904-9-jarkko@kernel.org>
+ <20261224122500.2024904-11-jarkko@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-efi@vger.kernel.org
@@ -64,108 +64,177 @@ List-Unsubscribe: <mailto:linux-efi+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-efi+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 12:43:42 +0000
+Date: Thu, 24 Dec 2026 12:50:16 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 4 potential
 issues to consider:
-- [High] efi/libstub: efi_vtpm_proxy_load() rejects non-Secure-Boot UEFI
-  firmware
-- [Low] efi/libstub: efi_parse_options() rejects duplicate
-  vtpm_proxy_elf=3D overrides
+- [Medium] tpm: vtpm_module_init() defers helper.server fput() past
+  init_ima()
+- [Low] tpm: vtpm_proxy_prepare_root() creates /dev/null with mode 0644
+- [Low] tpm: vtpm_proxy_init_helper() leaves emulator running as UID/GID
+  0
+- [Low] tpm: vtpm_proxy: vtpm_proxy_prepare_root() sets SB_KERNMOUNT on
+  user root
 --
 
-commit 6998d9278d6919df0d5f41477c2db7bb500504c8
+commit 84d56681d59f8e1942cb3f366c9f4a04e30f81c8
 Author: Jarkko Sakkinen <jarkko@kernel.org>
 
-efi/libstub: Install the LINUX_EFI_VTPM_GUID configuration table
+tpm: vtpm_proxy: Register tpm0 synchronously in vtpm_module_init()
 
-This commit adds the vtpm_proxy_elf=3D kernel parameter to the EFI stub to
-load a vTPM 2.0 emulator ELF from the kernel's EFI volume into a
-LINUX_EFI_VTPM_GUID configuration table when Secure Boot is disabled.
+This commit adds CONFIG_TCG_VTPM_PROXY_EFI support to launch a statically
+linked TPM 2.0 emulator from the EFI table in a private ramfs root and
+register tpm0 synchronously during vtpm_module_init() before IMA runs.
 
-> diff --git a/drivers/firmware/efi/libstub/efi-stub-helper.c b/drivers/fir=
-mware/efi/libstub/efi-stub-helper.c
-> index e50deec996865..31dc21d7ba103 100644
-> --- a/drivers/firmware/efi/libstub/efi-stub-helper.c
-> +++ b/drivers/firmware/efi/libstub/efi-stub-helper.c
+> diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtp=
+m_proxy.c
+> index fddc79e917fb9..b4515d11f217e 100644
+> --- a/drivers/char/tpm/tpm_vtpm_proxy.c
+> +++ b/drivers/char/tpm/tpm_vtpm_proxy.c
 
 [ ... ]
 
-> @@ -72,6 +75,19 @@ efi_status_t efi_parse_options(char const *cmdline)
->  		if (!val && !strcmp(param, "--"))
->  			break;
+> @@ -612,6 +618,132 @@ static struct miscdevice vtpmx_miscdev =3D {
+>  	.fops =3D &vtpmx_fops,
+>  };
 > =20
 > +#ifdef CONFIG_TCG_VTPM_PROXY_EFI
-> +		if (!strcmp(param, "vtpm_proxy_elf")) {
-> +			if (*efi_vtpm_proxy_path || !val ||
-> +			    (*val !=3D '/' && *val !=3D '\\'))
-> +				return EFI_INVALID_PARAMETER;
-> +			len =3D strnlen(val, sizeof(efi_vtpm_proxy_path));
-> +			if (len =3D=3D sizeof(efi_vtpm_proxy_path))
-> +				return EFI_INVALID_PARAMETER;
-> +			memcpy(efi_vtpm_proxy_path, val, len + 1);
-> +			continue;
-> +		}
-> +#endif
+> +struct vtpm_proxy_helper {
+> +	struct file *server;
+> +	struct pid *pid;
+> +	struct delayed_work timeout;
+> +};
+> +
+> +static int __init vtpm_proxy_prepare_root(const char *path)
+> +{
+> +	const struct linux_efi_vtpm *table =3D __va(efi_vtpm.base);
+> +	struct file_system_type *type;
+> +	struct path root;
+> +	struct file *file;
+> +	loff_t pos =3D 0;
+> +	ssize_t len;
+> +	int rc;
+> +
+> +	type =3D get_fs_type("ramfs");
+> +	if (!type)
+> +		return -ENODEV;
+> +	root.mnt =3D vfs_kern_mount(type, SB_KERNMOUNT, "ramfs", NULL);
 
 [Severity: Low]
-Does rejecting a non-empty efi_vtpm_proxy_path break command-line overrides
-for vtpm_proxy_elf=3D?
+Should vfs_kern_mount() take 0 instead of SB_KERNMOUNT here?
 
-With CONFIG_CMDLINE_BOOL and without CONFIG_CMDLINE_OVERRIDE,
-efi_stub_entry() calls parse_options() on CONFIG_CMDLINE and then on the
-bootloader command line, aborting boot on error.  A bootloader
-vtpm_proxy_elf=3D then fails boot instead of overriding the built-in value.
+Passing SB_KERNMOUNT makes vfs_create_mount() set MNT_INTERNAL on the
+mount, which is meant for kernel-internal mounts rather than a userspace
+root (compare init_mount_tree()).  With MNT_INTERNAL set, Landlock's
+get_path_from_fd() rejects any LANDLOCK_RULE_PATH_BENEATH rule targeting
+an fd on this root with -EBADFD, AppArmor's d_namespace_path() skips
+unlinked-dentry mediation, and mntput_queue_cleanup() runs cleanup_mnt()
+synchronously on the final mntput().
 
-[ ... ]
-
-> diff --git a/drivers/firmware/efi/libstub/file.c b/drivers/firmware/efi/l=
-ibstub/file.c
-> index b2601e2846959..024fe8693ac7a 100644
-> --- a/drivers/firmware/efi/libstub/file.c
-> +++ b/drivers/firmware/efi/libstub/file.c
-
-[ ... ]
-
-> @@ -93,6 +91,80 @@ static efi_status_t efi_open_volume(efi_loaded_image_t=
- *image,
->  	return status;
->  }
-> =20
-> +#ifdef CONFIG_TCG_VTPM_PROXY_EFI
-> +efi_status_t efi_vtpm_proxy_load(efi_loaded_image_t *image)
-> +{
-> +	static efi_guid_t guid =3D LINUX_EFI_VTPM_GUID;
-> +	unsigned long max_chunk =3D efi_nochunk ? ULONG_MAX : EFI_READ_CHUNK_SI=
-ZE;
-> +	unsigned long size, addr, alloc_size;
-> +	efi_file_protocol_t *volume, *file;
-> +	struct linux_efi_vtpm *table;
-> +	struct finfo fi;
-> +	efi_status_t status;
-> +	u8 secure_boot;
-> +	u8 *data;
+> +	put_filesystem(type);
+> +	if (IS_ERR(root.mnt))
+> +		return PTR_ERR(root.mnt);
+> +	root.dentry =3D root.mnt->mnt_root;
+> +	set_fs_root(current->fs, &root);
+> +	set_fs_pwd(current->fs, &root);
+> +	mntput(root.mnt);
 > +
-> +	/* efi_get_secureboot() also honors shim's insecure mode. */
-> +	size =3D sizeof(secure_boot);
-> +	status =3D get_efi_var(L"SecureBoot", &EFI_GLOBAL_VARIABLE_GUID, NULL,
-> +			     &size, &secure_boot);
-> +	if (status !=3D EFI_SUCCESS || size !=3D sizeof(secure_boot) || secure_=
-boot)
-> +		return EFI_SECURITY_VIOLATION;
+> +	rc =3D init_mkdir("/dev", 0755);
+> +	if (rc)
+> +		return rc;
+> +	rc =3D init_mknod("/dev/null", S_IFCHR | 0666,
+> +			new_encode_dev(MKDEV(MEM_MAJOR, 3)));
 
-[Severity: High]
-Does this reject UEFI firmware that does not implement Secure Boot?
+[Severity: Low]
+Does the active umask turn /dev/null into mode 0644 here?
 
-On firmware without Secure Boot support (such as default non-Secure-Boot
-OVMF/QEMU images), the SecureBoot variable does not exist and get_efi_var()
-returns EFI_NOT_FOUND.  efi_vtpm_proxy_load() then returns
-EFI_SECURITY_VIOLATION, causing efi_stub_entry() to abort boot.
+call_usermodehelper_exec_async() sets current->fs->umask =3D 0022 before
+calling sub_info->init(), and ramfs sets neither SB_POSIXACL nor
+SB_I_NOUMASK, so mode_strip_umask() masks 0666 down to 0644.  An emulator
+that drops to a non-root UID would then get -EACCES when opening
+/dev/null for writing.  Clearing the umask or calling
+init_chmod("/dev/null", 0666) avoids this.
 
-It also ignores SetupMode =3D=3D 1 if SecureBoot is non-zero.  Calling
-efi_get_secureboot_mode() directly handles both cases while still ignoring
-shim's MokSBState insecure mode.
+[ ... ]
+
+> +static int __init vtpm_proxy_init_helper(struct subprocess_info *info,
+> +					 struct cred *cred)
+> +{
+> +	struct vtpm_proxy_new_dev dev =3D { .flags =3D VTPM_PROXY_FLAG_TPM2 };
+> +	struct vtpm_proxy_helper *helper =3D info->data;
+> +	struct file *file;
+> +	int rc;
+> +
+> +	rc =3D vtpm_proxy_prepare_root(info->path);
+> +	if (rc)
+> +		return rc;
+> +
+> +	file =3D vtpm_proxy_create_device(&dev);
+> +	if (IS_ERR(file))
+> +		return PTR_ERR(file);
+> +	if (dev.fd || dev.tpm_num) {
+> +		put_unused_fd(dev.fd);
+> +		fput(file);
+> +		return -EBUSY;
+> +	}
+> +
+> +	/* Pin the proxy until registration finishes even if the helper exits. =
+*/
+> +	helper->server =3D get_file(file);
+> +	fd_install(dev.fd, file);
+> +	cred->cap_bset =3D CAP_EMPTY_SET;
+> +	cred->cap_inheritable =3D CAP_EMPTY_SET;
+
+[Severity: Low]
+Does leaving the helper with UID and GID 0 weaken the confinement
+intended by clearing cap_bset and cap_inheritable?
+
+call_usermodehelper_exec_async() creates cred via prepare_kernel_cred(),
+inheriting UID and GID 0 from init_cred in the initial namespaces.  Even
+with CAP_EMPTY_SET, a UID 0 process can still send arbitrary signals such
+as SIGKILL to root-owned daemons via cred_ids_allow_signal(), and
+authenticate as UID 0 over abstract AF_UNIX sockets via SO_PEERCRED.
+
+[ ... ]
+
+> @@ -627,6 +760,25 @@ static int __init vtpm_module_init(void)
+>  		pr_err("couldn't create vtpmx device\n");
+>  		destroy_workqueue(workqueue);
+>  	}
+> +out:
+> +#ifdef CONFIG_TCG_VTPM_PROXY_EFI
+> +	if (efi_vtpm.size) {
+> +		struct linux_efi_vtpm *table =3D __va(efi_vtpm.base);
+> +		size_t len =3D PAGE_ALIGN(struct_size(table, data, efi_vtpm.size));
+> +		struct vtpm_proxy_helper helper =3D {};
+> +		int err =3D rc ?: vtpm_proxy_start_helper(&helper);
+> +
+> +		/* UMH_WAIT_EXEC has finished copying the executable to ramfs. */
+> +		free_reserved_area(table, (void *)table + len, -1, "vTPM");
+> +		if (!err)
+> +			err =3D vtpm_proxy_register_efi_chip(&helper);
+> +		if (err)
+> +			pr_err("Cannot start EFI vTPM emulator: %d\n", err);
+> +		if (helper.server)
+> +			fput(helper.server);
+
+[Severity: Medium]
+Can fput(helper.server) defer server teardown past init_ima()?
+
+vtpm_module_init() runs as a built-in device_initcall in PID 1
+(kernel_init), which does not have PF_KTHREAD set.  When helper.server
+holds the last reference, fput() -> __fput_deferred() queues ____fput()
+as TWA_RESUME task_work on PID 1, which does not run before late_initcall
+(init_ima()).
+
+If the emulator exits or closes fd 0 before this fput(), delaying
+vtpm_proxy_fops_release() leaves a dead tpm0 registered with
+STATE_OPENED_FLAG set, so init_ima() stalls on TPM commands until -ETIME.
+On failure paths where the helper exits first, tpm_dev_release() ->
+idr_remove(&dev_nums_idr, 0) is also deferred past remaining initcalls.
+Using __fput_sync(helper.server), matching vtpm_proxy_prepare_root(),
+would run teardown before vtpm_module_init() returns.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224122500.2024=
-904-1-jarkko@kernel.org?part=3D8
+904-1-jarkko@kernel.org?part=3D10
